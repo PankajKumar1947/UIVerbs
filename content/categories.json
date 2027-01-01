@@ -132,6 +132,10 @@
       "layouts": {
         "name": "Layouts",
         "intro": "Resize and reorder blocks to compare grid structures."
+      },
+      "design-details": {
+        "name": "Design Details",
+        "intro": "Adjust a single property across an interface."
       }
     }
   }

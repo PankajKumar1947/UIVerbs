@@ -1,0 +1,26 @@
+{
+  "name": "Layered Shadows",
+  "category": "styles",
+  "subcategory": "design-details",
+  "aliases": [
+    "elevation"
+  ],
+  "tags": [
+    "design-details",
+    "adjust",
+    "layered",
+    "shadows"
+  ],
+  "description": "A contact shadow and a soft ambient shadow give the panel depth.",
+  "howItWorks": "Adjust both shadow distances in proportion to elevation.",
+  "useCase": "Compare floating card treatments.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Adjust",
+    "props": {
+      "variant": "layered-shadows",
+      "family": "styledetails"
+    }
+  },
+  "prompt": "Build a responsive Layered Shadows pattern. A contact shadow and a soft ambient shadow give the panel depth. Adjust both shadow distances in proportion to elevation. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

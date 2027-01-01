@@ -1,0 +1,26 @@
+{
+  "name": "Border Radius",
+  "category": "styles",
+  "subcategory": "design-details",
+  "aliases": [
+    "rounded corners"
+  ],
+  "tags": [
+    "design-details",
+    "adjust",
+    "border",
+    "radius"
+  ],
+  "description": "A single corner scale shapes the card and its controls.",
+  "howItWorks": "Change the outer radius and derive smaller radii for nested elements.",
+  "useCase": "Unify the geometry of a component family.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Adjust",
+    "props": {
+      "variant": "border-radius",
+      "family": "styledetails"
+    }
+  },
+  "prompt": "Build a responsive Border Radius pattern. A single corner scale shapes the card and its controls. Change the outer radius and derive smaller radii for nested elements. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

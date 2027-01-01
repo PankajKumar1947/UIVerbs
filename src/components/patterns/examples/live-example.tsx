@@ -1,3 +1,4 @@
+import Styledetails from "./styledetails";
 import Stylelayout from "./stylelayout";
 import Styletype from "./styletype";
 import Stylebg from "./stylebg";
@@ -24,6 +25,7 @@ import type { ExampleProps } from "./types";
 import { families } from "@/lib/example-families";
 import Text from "./text";
 const components: Record<string, ComponentType<ExampleProps>> = {
+  styledetails: Styledetails,
   stylelayout: Stylelayout,
   styletype: Styletype,
   stylebg: Stylebg,

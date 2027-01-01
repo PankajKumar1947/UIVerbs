@@ -1,0 +1,26 @@
+{
+  "name": "Spacing Scale",
+  "category": "styles",
+  "subcategory": "design-details",
+  "aliases": [
+    "whitespace"
+  ],
+  "tags": [
+    "design-details",
+    "adjust",
+    "spacing",
+    "scale"
+  ],
+  "description": "A single spacing unit governs gaps and padding.",
+  "howItWorks": "Vary the base unit and keep internal spacing proportional.",
+  "useCase": "Balance information density.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Adjust",
+    "props": {
+      "variant": "spacing-scale",
+      "family": "styledetails"
+    }
+  },
+  "prompt": "Build a responsive Spacing Scale pattern. A single spacing unit governs gaps and padding. Vary the base unit and keep internal spacing proportional. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

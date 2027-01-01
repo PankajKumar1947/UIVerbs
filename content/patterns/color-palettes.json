@@ -1,0 +1,26 @@
+{
+  "name": "Color Palettes",
+  "category": "styles",
+  "subcategory": "design-details",
+  "aliases": [
+    "color scheme"
+  ],
+  "tags": [
+    "design-details",
+    "adjust",
+    "color",
+    "palettes"
+  ],
+  "description": "A coordinated palette colors a sample event card.",
+  "howItWorks": "Shift the base hue while preserving lightness contrast across accents.",
+  "useCase": "Choose a consistent accent family.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Adjust",
+    "props": {
+      "variant": "color-palettes",
+      "family": "styledetails"
+    }
+  },
+  "prompt": "Build a responsive Color Palettes pattern. A coordinated palette colors a sample event card. Shift the base hue while preserving lightness contrast across accents. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}
