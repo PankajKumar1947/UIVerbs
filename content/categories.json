@@ -98,6 +98,10 @@
       "forms": {
         "name": "Forms",
         "intro": "Edit sample inputs and inspect feedback."
+      },
+      "mobile": {
+        "name": "Mobile",
+        "intro": "Drag a surface or use its button equivalent."
       }
     }
   },

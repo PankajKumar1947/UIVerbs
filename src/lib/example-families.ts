@@ -1,5 +1,6 @@
 // Registered demo variants. Each JSON entry selects a family and a variant.
 export const families: Record<string, string[]> = {
+  mobile: ["swipe-actions", "bottom-sheet", "pull-to-refresh", "spring-drawer"],
   forms: [
     "floating-label",
     "inline-validation",

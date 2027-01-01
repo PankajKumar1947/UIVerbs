@@ -1,0 +1,26 @@
+{
+  "name": "Spring Drawer",
+  "category": "components",
+  "subcategory": "mobile",
+  "aliases": [
+    "side drawer"
+  ],
+  "tags": [
+    "mobile",
+    "drag",
+    "spring",
+    "drawer"
+  ],
+  "description": "A side panel opens with a slight overshoot.",
+  "howItWorks": "Drag from the left edge and settle into place with spring easing.",
+  "useCase": "Access secondary navigation.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Drag",
+    "props": {
+      "variant": "spring-drawer",
+      "family": "mobile"
+    }
+  },
+  "prompt": "Build a responsive Spring Drawer pattern. A side panel opens with a slight overshoot. Drag from the left edge and settle into place with spring easing. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}
