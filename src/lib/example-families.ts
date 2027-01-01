@@ -1,5 +1,10 @@
 // Registered demo variants. Each JSON entry selects a family and a variant.
 export const families: Record<string, string[]> = {
+  features: [
+    "bento-features",
+    "sticky-feature-walkthrough",
+    "tabbed-product-tour",
+  ],
   hero: [
     "floating-orb",
     "floating-ui-cards",

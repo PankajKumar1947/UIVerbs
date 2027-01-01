@@ -1,3 +1,4 @@
+import Features from "./features";
 import Hero from "./hero";
 import Spatial from "./spatial";
 import Actions from "./actions";
@@ -8,6 +9,7 @@ import type { ExampleProps } from "./types";
 import { families } from "@/lib/example-families";
 import Text from "./text";
 const components: Record<string, ComponentType<ExampleProps>> = {
+  features: Features,
   hero: Hero,
   spatial: Spatial,
   actions: Actions,

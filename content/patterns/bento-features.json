@@ -1,0 +1,25 @@
+{
+  "name": "Bento Features",
+  "category": "sections",
+  "subcategory": "features",
+  "aliases": [
+    "feature tiles"
+  ],
+  "tags": [
+    "features",
+    "select",
+    "bento"
+  ],
+  "description": "An asymmetric tile grid pairs product features with a live chart.",
+  "howItWorks": "Select a tile to change the highlighted metric and reshape the bars.",
+  "useCase": "Summarize a product dashboard.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Select",
+    "props": {
+      "variant": "bento-features",
+      "family": "features"
+    }
+  },
+  "prompt": "Build a responsive Bento Features pattern. An asymmetric tile grid pairs product features with a live chart. Select a tile to change the highlighted metric and reshape the bars. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

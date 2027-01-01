@@ -48,6 +48,10 @@
       "services": {
         "name": "Services",
         "intro": "Reveal studio capabilities through scroll and hover interactions."
+      },
+      "features": {
+        "name": "Features",
+        "intro": "Explore product capabilities in a live preview."
       }
     }
   },

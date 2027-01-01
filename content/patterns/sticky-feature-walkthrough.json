@@ -1,0 +1,27 @@
+{
+  "name": "Sticky Feature Walkthrough",
+  "category": "sections",
+  "subcategory": "features",
+  "aliases": [
+    "sticky showcase"
+  ],
+  "tags": [
+    "features",
+    "scroll",
+    "sticky",
+    "feature",
+    "walkthrough"
+  ],
+  "description": "A pinned chart stays beside scrolling steps.",
+  "howItWorks": "Snap each metric into view to update the chart without moving it.",
+  "useCase": "Guide visitors through a reporting workflow.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Scroll",
+    "props": {
+      "variant": "sticky-feature-walkthrough",
+      "family": "features"
+    }
+  },
+  "prompt": "Build a responsive Sticky Feature Walkthrough pattern. A pinned chart stays beside scrolling steps. Snap each metric into view to update the chart without moving it. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}
