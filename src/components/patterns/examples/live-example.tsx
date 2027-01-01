@@ -1,3 +1,4 @@
+import Styleart from "./styleart";
 import Styleui from "./styleui";
 import Charts from "./charts";
 import Mobile from "./mobile";
@@ -20,6 +21,7 @@ import type { ExampleProps } from "./types";
 import { families } from "@/lib/example-families";
 import Text from "./text";
 const components: Record<string, ComponentType<ExampleProps>> = {
+  styleart: Styleart,
   styleui: Styleui,
   charts: Charts,
   mobile: Mobile,

@@ -1,0 +1,25 @@
+{
+  "name": "Grainy Illustration",
+  "category": "styles",
+  "subcategory": "illustration",
+  "aliases": [
+    "textured sun"
+  ],
+  "tags": [
+    "illustration",
+    "adjust",
+    "grainy"
+  ],
+  "description": "Fine procedural noise overlays a layered landscape.",
+  "howItWorks": "Tune grain opacity over a sun and hills and switch palettes.",
+  "useCase": "Add a print texture to an illustration.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Adjust",
+    "props": {
+      "variant": "grainy-illustration",
+      "family": "styleart"
+    }
+  },
+  "prompt": "Build a responsive Grainy Illustration pattern. Fine procedural noise overlays a layered landscape. Tune grain opacity over a sun and hills and switch palettes. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

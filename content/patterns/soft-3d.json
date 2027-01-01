@@ -1,0 +1,26 @@
+{
+  "name": "Soft 3D",
+  "category": "styles",
+  "subcategory": "illustration",
+  "aliases": [
+    "soft sphere"
+  ],
+  "tags": [
+    "illustration",
+    "adjust",
+    "soft",
+    "3d"
+  ],
+  "description": "Radial gradients create a softly lit sphere above a shadow.",
+  "howItWorks": "Move the highlight across the sphere and cycle materials.",
+  "useCase": "Illustrate a playful product feature.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Adjust",
+    "props": {
+      "variant": "soft-3d",
+      "family": "styleart"
+    }
+  },
+  "prompt": "Build a responsive Soft 3D pattern. Radial gradients create a softly lit sphere above a shadow. Move the highlight across the sphere and cycle materials. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

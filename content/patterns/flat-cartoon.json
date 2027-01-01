@@ -1,0 +1,26 @@
+{
+  "name": "Flat Cartoon",
+  "category": "styles",
+  "subcategory": "illustration",
+  "aliases": [
+    "vector mascot"
+  ],
+  "tags": [
+    "illustration",
+    "adjust",
+    "flat",
+    "cartoon"
+  ],
+  "description": "A smiling sun uses flat color and simple geometry.",
+  "howItWorks": "Vary ray length and switch palettes on a vector character.",
+  "useCase": "Illustrate a friendly welcome.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Adjust",
+    "props": {
+      "variant": "flat-cartoon",
+      "family": "styleart"
+    }
+  },
+  "prompt": "Build a responsive Flat Cartoon pattern. A smiling sun uses flat color and simple geometry. Vary ray length and switch palettes on a vector character. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

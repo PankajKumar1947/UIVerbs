@@ -1,0 +1,25 @@
+{
+  "name": "Isometric",
+  "category": "styles",
+  "subcategory": "illustration",
+  "aliases": [
+    "axonometric cube"
+  ],
+  "tags": [
+    "illustration",
+    "adjust",
+    "isometric"
+  ],
+  "description": "Three shaded planes meet at a shared vertex.",
+  "howItWorks": "Adjust the projection height and cycle the face colors.",
+  "useCase": "Represent a modular system.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Adjust",
+    "props": {
+      "variant": "isometric",
+      "family": "styleart"
+    }
+  },
+  "prompt": "Build a responsive Isometric pattern. Three shaded planes meet at a shared vertex. Adjust the projection height and cycle the face colors. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}
