@@ -1,0 +1,26 @@
+{
+  "name": "Infinite Marquee",
+  "category": "sections",
+  "subcategory": "testimonials",
+  "aliases": [
+    "quote ticker"
+  ],
+  "tags": [
+    "testimonials",
+    "drag · pause",
+    "infinite",
+    "marquee"
+  ],
+  "description": "A duplicated row of reviews loops continuously.",
+  "howItWorks": "Move the track left by one full set and wrap seamlessly, pausing on focus or drag.",
+  "useCase": "Show a stream of customer stories.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Drag · Pause",
+    "props": {
+      "variant": "infinite-marquee",
+      "family": "reviews"
+    }
+  },
+  "prompt": "Build a responsive Infinite Marquee pattern. A duplicated row of reviews loops continuously. Move the track left by one full set and wrap seamlessly, pausing on focus or drag. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

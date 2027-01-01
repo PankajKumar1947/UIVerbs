@@ -1,5 +1,6 @@
 // Registered demo variants. Each JSON entry selects a family and a variant.
 export const families: Record<string, string[]> = {
+  reviews: ["infinite-marquee", "quote-carousel", "stacked-reviews"],
   pricing: ["billing-toggle", "plan-comparison", "expandable-pricing-table"],
   features: [
     "bento-features",

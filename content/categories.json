@@ -56,6 +56,10 @@
       "pricing": {
         "name": "Pricing",
         "intro": "Compare plans and switch billing periods."
+      },
+      "testimonials": {
+        "name": "Testimonials",
+        "intro": "Browse customer quotes by hand or pause a moving rail."
       }
     }
   },

@@ -1,0 +1,26 @@
+{
+  "name": "Stacked Reviews",
+  "category": "sections",
+  "subcategory": "testimonials",
+  "aliases": [
+    "review deck"
+  ],
+  "tags": [
+    "testimonials",
+    "drag",
+    "stacked",
+    "reviews"
+  ],
+  "description": "Offset quote cards form a compact stack.",
+  "howItWorks": "Cycle the front review to the back with a swipe or button.",
+  "useCase": "Fit multiple stories into a small section.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Drag",
+    "props": {
+      "variant": "stacked-reviews",
+      "family": "reviews"
+    }
+  },
+  "prompt": "Build a responsive Stacked Reviews pattern. Offset quote cards form a compact stack. Cycle the front review to the back with a swipe or button. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}
