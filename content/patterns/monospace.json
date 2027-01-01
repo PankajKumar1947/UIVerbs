@@ -1,0 +1,25 @@
+{
+  "name": "Monospace",
+  "category": "styles",
+  "subcategory": "typography",
+  "aliases": [
+    "fixed width"
+  ],
+  "tags": [
+    "typography",
+    "type",
+    "monospace"
+  ],
+  "description": "Every character occupies the same horizontal space.",
+  "howItWorks": "Edit the sample and adjust tracking between fixed width letters.",
+  "useCase": "Style developer tools and technical copy.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Type",
+    "props": {
+      "variant": "monospace",
+      "family": "styletype"
+    }
+  },
+  "prompt": "Build a responsive Monospace pattern. Every character occupies the same horizontal space. Edit the sample and adjust tracking between fixed width letters. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

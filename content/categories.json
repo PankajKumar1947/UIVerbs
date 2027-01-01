@@ -124,6 +124,10 @@
       "ui": {
         "name": "UI",
         "intro": "Compare visual treatments on the same interface."
+      },
+      "typography": {
+        "name": "Typography",
+        "intro": "Edit a headline and explore its letterforms."
       }
     }
   }

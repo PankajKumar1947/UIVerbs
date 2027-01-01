@@ -1,0 +1,25 @@
+{
+  "name": "Variable Type",
+  "category": "styles",
+  "subcategory": "typography",
+  "aliases": [
+    "variable font"
+  ],
+  "tags": [
+    "typography",
+    "type",
+    "variable"
+  ],
+  "description": "A single headline interpolates between light and heavy weights.",
+  "howItWorks": "Map intensity to the font weight axis and edit the text in place.",
+  "useCase": "Preview a variable typeface.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Type",
+    "props": {
+      "variant": "variable-type",
+      "family": "styletype"
+    }
+  },
+  "prompt": "Build a responsive Variable Type pattern. A single headline interpolates between light and heavy weights. Map intensity to the font weight axis and edit the text in place. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

@@ -1,5 +1,12 @@
 // Registered demo variants. Each JSON entry selects a family and a variant.
 export const families: Record<string, string[]> = {
+  styletype: [
+    "oversized-display",
+    "variable-type",
+    "outline-text",
+    "editorial-serif",
+    "monospace",
+  ],
   stylebg: [
     "aurora",
     "noise",

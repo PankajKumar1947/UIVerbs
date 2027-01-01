@@ -1,0 +1,26 @@
+{
+  "name": "Oversized Display",
+  "category": "styles",
+  "subcategory": "typography",
+  "aliases": [
+    "giant headline"
+  ],
+  "tags": [
+    "typography",
+    "type",
+    "oversized",
+    "display"
+  ],
+  "description": "A bold word fills the available width.",
+  "howItWorks": "Scale the editable headline and tighten its tracking.",
+  "useCase": "Give a short message visual impact.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Type",
+    "props": {
+      "variant": "oversized-display",
+      "family": "styletype"
+    }
+  },
+  "prompt": "Build a responsive Oversized Display pattern. A bold word fills the available width. Scale the editable headline and tighten its tracking. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

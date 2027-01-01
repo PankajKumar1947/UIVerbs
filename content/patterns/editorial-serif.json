@@ -1,0 +1,26 @@
+{
+  "name": "Editorial Serif",
+  "category": "styles",
+  "subcategory": "typography",
+  "aliases": [
+    "magazine headline"
+  ],
+  "tags": [
+    "typography",
+    "type",
+    "editorial",
+    "serif"
+  ],
+  "description": "A high contrast serif lends a headline a literary tone.",
+  "howItWorks": "Edit the text and vary its tracking.",
+  "useCase": "Set an article title.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Type",
+    "props": {
+      "variant": "editorial-serif",
+      "family": "styletype"
+    }
+  },
+  "prompt": "Build a responsive Editorial Serif pattern. A high contrast serif lends a headline a literary tone. Edit the text and vary its tracking. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

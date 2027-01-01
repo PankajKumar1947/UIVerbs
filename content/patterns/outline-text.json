@@ -1,0 +1,26 @@
+{
+  "name": "Outline Text",
+  "category": "styles",
+  "subcategory": "typography",
+  "aliases": [
+    "stroke text"
+  ],
+  "tags": [
+    "typography",
+    "type",
+    "outline",
+    "text"
+  ],
+  "description": "A transparent letter fill exposes the background.",
+  "howItWorks": "Tune stroke thickness on an editable word.",
+  "useCase": "Create graphic display lettering.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Type",
+    "props": {
+      "variant": "outline-text",
+      "family": "styletype"
+    }
+  },
+  "prompt": "Build a responsive Outline Text pattern. A transparent letter fill exposes the background. Tune stroke thickness on an editable word. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}
