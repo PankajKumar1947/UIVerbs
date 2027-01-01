@@ -48,7 +48,8 @@ export default function Lenses({
       role="group"
       tabIndex={0}
       aria-label="Move or use the arrow keys"
-      className="relative isolate size-full touch-none overflow-hidden bg-[#15121b] text-white select-none focus-visible:outline-2 -outline-offset-2"
+      className="relative isolate size-full overflow-hidden bg-[#15121b] text-white select-none focus-visible:outline-2 -outline-offset-2"
+      style={{ touchAction: draw ? "none" : "pan-y" }}
       onKeyDown={(e) => {
         if (!e.key.startsWith("Arrow")) return;
         e.preventDefault();
@@ -210,7 +211,11 @@ export default function Lenses({
                 backgroundImage: "url(" + printAt(5) + ")",
                 backgroundSize: "180cqw 240cqw",
                 backgroundPosition:
-                  17.5 - x * 1.8 + "cqw " + (17.5 + 88 - 1.8 * y) + "cqw",
+                  17.5 -
+                  x * 1.8 +
+                  "cqw " +
+                  (17.5 - (120 - 90 / 1.56) - 1.8 * y) +
+                  "cqw",
               }}
             />
           ) : (

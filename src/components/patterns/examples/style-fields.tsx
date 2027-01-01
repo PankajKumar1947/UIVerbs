@@ -163,7 +163,7 @@ export default function StyleFields({
         ref={ref}
         tabIndex={0}
         aria-label="Steer the effect with arrow keys or touch"
-        className="size-full touch-none -outline-offset-2"
+        className="size-full touch-pan-y -outline-offset-2"
         style={{ imageRendering: v === "dither-shader" ? "pixelated" : "auto" }}
         onPointerMove={(e) => {
           const r = e.currentTarget.getBoundingClientRect();

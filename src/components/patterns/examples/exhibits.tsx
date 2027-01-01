@@ -43,7 +43,8 @@ export default function Exhibits({
         tabIndex={0}
         role="group"
         aria-label="Drag or use arrow keys to browse prints"
-        className="absolute inset-0 cursor-grab touch-none overflow-hidden active:cursor-grabbing focus-visible:outline-2 -outline-offset-2"
+        className="absolute inset-0 cursor-grab overflow-hidden active:cursor-grabbing focus-visible:outline-2 -outline-offset-2"
+        style={{ touchAction: grid ? "none" : "pan-y" }}
         onKeyDown={(e) => {
           if (!e.key.startsWith("Arrow")) return;
           e.preventDefault();
