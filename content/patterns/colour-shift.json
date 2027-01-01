@@ -1,0 +1,17 @@
+{
+  "name": "Colour Shift",
+  "category": "animations",
+  "subcategory": "scroll",
+  "aliases": ["color shift", "background changes color"],
+  "tags": ["colour", "color", "gradient", "transition"],
+  "description": "The background, typography and graphic change palette together.",
+  "useCase": "Mark transitions between chapters without a hard cut.",
+  "demo": {
+    "component": "Scroll",
+    "instruction": "Scroll",
+    "props": {
+      "effect": "colour-shift"
+    }
+  },
+  "prompt": "Interpolate the section background from lavender through coral to amber. Use a separate coordinated color track for an oversized flower and dark headline. Keep text contrast high, interpolate continuously and clamp both endpoints. Support reverse scrolling, touch and keyboard input. Respect reduced motion and keep essential content accessible."
+}

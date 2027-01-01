@@ -1,0 +1,127 @@
+---
+interface Props {
+  effect:
+    | "unfolding-rows"
+    | "diagonal-entrance"
+    | "horizontal-row-expansion"
+    | "stacking-rows"
+    | "vertical-parallax-reveal";
+}
+const { effect } = Astro.props;
+const vertical = effect === "vertical-parallax-reveal";
+const horizontal = effect === "horizontal-row-expansion";
+const stacking = effect === "stacking-rows";
+const diagonal = effect === "diagonal-entrance";
+const services = [
+  ["Strategy", "Positioning & research"],
+  ["Identity", "Logos & design systems"],
+  ["Digital", "Websites & applications"],
+];
+---
+
+<div
+  class:list={[
+    "h-full px-[7cqw] pt-[14cqw] perspective-[110cqw]",
+    diagonal
+      ? "bg-[#161716] text-white"
+      : vertical
+        ? "bg-[#fde5ce]"
+        : horizontal
+          ? "bg-[#f7f7fb]"
+          : stacking
+            ? "bg-[#292438]"
+            : "bg-[#dae5fb]",
+  ]}
+>
+  {services.map(([name, copy], i) => (
+    <div
+      class:list={[
+        "origin-top overflow-hidden",
+        horizontal && "border-t border-indigo-300",
+        vertical && "border-t border-orange-900/25",
+        diagonal && "border-t border-white/40",
+        stacking &&
+          "absolute left-[7cqw] h-[42cqw] w-[86cqw] rounded-[3cqw] shadow-lg",
+        effect === "unfolding-rows" && "border border-[#2e427b22]",
+      ]}
+      style={{
+        "--step": "clamp(0, var(--p) * 2 - " + i * 0.5 + ", 1)",
+        background: stacking
+          ? ["#c3a4ff", "#ffad74", "#b7f4de"][i]
+          : effect === "unfolding-rows"
+            ? ["#ffffff", "#ecf2ff", "#d3deff"][i]
+            : undefined,
+        width: horizontal ? "calc(40% + var(--step) * 60%)" : undefined,
+        transform: diagonal
+          ? "translate(calc((1 - var(--step)) * 14%),calc((1 - var(--step)) * 28%)) scale(calc(.78 + var(--step) * .22))"
+          : effect === "unfolding-rows"
+            ? "rotateX(calc(50deg * (1 - var(--step))))"
+            : undefined,
+        translate: stacking
+          ? "0 calc(" +
+            i +
+            " * 10cqw + 28cqw * clamp(0," +
+            i +
+            " - var(--p) * 2,1))"
+          : undefined,
+      }}
+    >
+      <div
+        class:list={[
+          "flex w-[86cqw] items-center gap-[3cqw] whitespace-nowrap",
+          vertical ? "h-[9cqw]" : "h-[14cqw]",
+          stacking && "h-[10cqw]! px-[4cqw]",
+          effect === "unfolding-rows" && "px-[4cqw]",
+        ]}
+      >
+        <span
+          class:list={[
+            horizontal
+              ? "text-[9cqw] tracking-tighter text-[#2447f7]"
+              : "text-[3cqw]",
+          ]}
+        >
+          0{i + 1}
+        </span>
+        <b class="text-[5cqw] font-semibold tracking-tight">{name}</b>
+        {horizontal ? (
+          <span class="ml-auto text-[3cqw]">{copy}</span>
+        ) : (
+          <span class="ml-auto text-[5cqw]">↗</span>
+        )}
+      </div>
+      {stacking && (
+        <div class="px-[4cqw] pt-[5cqw] text-[7cqw] leading-none tracking-tighter">
+          {copy}
+        </div>
+      )}
+      {vertical && (
+        <div
+          class="overflow-hidden"
+          style="height:calc(2cqw + var(--step) * 4cqw)"
+        >
+          <svg
+            viewBox="0 0 300 70"
+            class="w-full"
+            style={{
+              background: ["#f95420", "#6349c2", "#1a9080"][i],
+              translate: "0 calc(-25% * var(--step))",
+            }}
+            aria-hidden="true"
+          >
+            {Array.from({ length: 20 }, (_, j) => (
+              <circle
+                cx={15 * j}
+                cy={15 + Math.sin(j + i) * 12}
+                r="18"
+                stroke="#fff2d0"
+                stroke-width="3"
+                fill="none"
+              />
+            ))}
+          </svg>
+        </div>
+      )}
+    </div>
+  ))}
+</div>

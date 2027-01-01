@@ -1,0 +1,17 @@
+{
+  "name": "Sticky Header",
+  "category": "animations",
+  "subcategory": "scroll",
+  "aliases": ["navigation stays at the top", "fixed menu"],
+  "tags": ["navigation", "sticky", "header"],
+  "description": "A compact navigation bar stays at the top as the article moves beneath it.",
+  "useCase": "Keep context visible on long pages.",
+  "demo": {
+    "component": "Scroll",
+    "instruction": "Scroll",
+    "props": {
+      "effect": "sticky-header"
+    }
+  },
+  "prompt": "Place a slim navigation bar in a scrollable editorial page. Use position sticky with top zero. Shift from a translucent surface to an opaque header with a divider as the cover passes. Reserve the bar height so the content does not jump. Support reverse scrolling, touch and keyboard input. Respect reduced motion and keep essential content accessible."
+}

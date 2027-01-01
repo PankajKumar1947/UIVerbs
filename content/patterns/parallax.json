@@ -1,0 +1,17 @@
+{
+  "name": "Parallax",
+  "category": "animations",
+  "subcategory": "scroll",
+  "aliases": ["different speeds when scrolling", "mountains move in layers"],
+  "tags": ["depth", "landscape", "movement"],
+  "description": "Distant peaks move slowly while nearby ridges pass quickly.",
+  "useCase": "Give a landscape hero a sense of depth.",
+  "demo": {
+    "component": "Scroll",
+    "instruction": "Scroll",
+    "props": {
+      "effect": "parallax"
+    }
+  },
+  "prompt": "Pin an illustrated landscape for one viewport of scroll. Keep the sky stationary. Move the sun, far peaks and nearest ridge upward by 4%, 12% and 28% of the scene height. Extend the artwork below the fold to prevent gaps. Support reverse scrolling, touch and keyboard input. Respect reduced motion and keep essential content accessible."
+}

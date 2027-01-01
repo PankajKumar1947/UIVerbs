@@ -1,0 +1,192 @@
+---
+interface Props {
+  effect:
+    | "sticky-header"
+    | "footer-reveal"
+    | "scale-up-headline"
+    | "expanding-media"
+    | "colour-shift"
+    | "reading-progress"
+    | "scroll-text-fill";
+}
+const { effect } = Astro.props;
+const phrase = "Good design makes the next step feel obvious.";
+---
+
+{effect === "sticky-header" && (
+  <div class="size-full bg-[#fff5d9]">
+    <div
+      class="absolute top-[14cqw] z-1 flex w-full items-center justify-between px-[7cqw] py-[2cqw] text-[3cqw] shadow-sm"
+      style="background:rgb(255 246 216 / calc(.6 + var(--p)))"
+    >
+      <b class="text-[5cqw] tracking-tighter">Forma®</b>Work　 About　 ☰
+    </div>
+    <div
+      class="absolute inset-x-0 top-[23cqw] overflow-hidden"
+      style="height:41cqw"
+    >
+      <div style="translate:0 calc(-70cqw * var(--p))">
+        {["Studio", "Archive", "People"].map((v, i) => (
+          <div
+            class="flex h-[37cqw] items-end justify-between px-[7cqw] pb-[3cqw] text-[9cqw] font-bold tracking-tighter"
+            style={{ background: ["#ffbd56", "#ec7b53", "#efbde7"][i] }}
+          >
+            {v}
+            <span>↗</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+)}
+{effect === "footer-reveal" && (
+  <div class="relative size-full bg-[#442bb5] text-white">
+    <div class="absolute bottom-0 flex h-[38cqw] w-full flex-col justify-center px-[8cqw]">
+      <b class="text-[11cqw] tracking-tighter">Let’s talk ↗</b>
+      <span class="text-[3.5cqw]">hello@example.com</span>
+    </div>
+    <div
+      class="absolute inset-0 grid place-content-center rounded-b-[4cqw] bg-[#e0dbff] text-center text-[#392795] shadow-xl"
+      style="translate:0 calc(-38cqw * var(--p))"
+    >
+      <span class="text-[3cqw] font-medium">PROJECT INDEX</span>
+      <b class="text-[12cqw] tracking-tighter">Selected work</b>
+    </div>
+  </div>
+)}
+{effect === "scale-up-headline" && (
+  <div class="grid h-full place-items-center bg-[#ff602e]">
+    <span
+      class="text-[26cqw] leading-none font-black"
+      style="scale:calc(.4 + .6 * var(--p));letter-spacing:calc(.04em - .1em * var(--p))"
+    >
+      BOLD
+    </span>
+  </div>
+)}
+{effect === "expanding-media" && (
+  <div class="grid h-full place-items-center bg-[#0b353f]">
+    <svg
+      class="size-full bg-linear-to-b from-[#74bde7] to-[#ffecad]"
+      viewBox="0 0 400 256"
+      aria-hidden="true"
+      style="clip-path:inset(calc(19% * (1 - var(--p))) calc(22% * (1 - var(--p))) round calc(7cqw * (1 - var(--p))))"
+    >
+      <circle
+        cx="202"
+        cy="127"
+        r="47"
+        fill="#fff1ac"
+        style="translate:0 calc(-23% * var(--p))"
+      />
+      {["#28aca9", "#087885", "#05445d"].map((fill, i) => (
+        <path
+          d="M-200 165 Q-140 135 -80 165 T40 165 T160 165 T280 165 T400 165 T520 165 T640 165 V280 H-200Z"
+          fill={fill}
+          style={{
+            translate:
+              "calc(" +
+              (i % 2 ? 130 : -110) +
+              "px * var(--p)) " +
+              i * 24 +
+              "px",
+          }}
+        />
+      ))}
+    </svg>
+  </div>
+)}
+{effect === "colour-shift" && (
+  <div
+    class="flex h-full items-center justify-center gap-[3cqw]"
+    style="background:color-mix(in srgb,color-mix(in srgb,#b8aeff,#ff9086 clamp(0%,var(--p) * 200%,100%)),#ffcf50 clamp(0%,var(--p) * 200% - 100%,100%))"
+  >
+    <svg
+      class="w-[24cqw]"
+      viewBox="-50 -50 100 100"
+      aria-hidden="true"
+      style="fill:color-mix(in srgb,#5038d9,#e44f19 calc(100% * var(--p)))"
+    >
+      {Array.from({ length: 9 }, (_, i) => (
+        <ellipse
+          cx="0"
+          cy="25"
+          rx="11"
+          ry="24"
+          transform={"rotate(" + i * 40 + ")"}
+        />
+      ))}
+      <circle r="11" fill="#fff9c2" />
+    </svg>
+    <b
+      class="text-[14cqw] tracking-tighter"
+      style="color:color-mix(in srgb,#221d4b,#562015 calc(100% * var(--p)))"
+    >
+      Bloom
+    </b>
+  </div>
+)}
+{effect === "reading-progress" && (
+  <div class="h-full bg-[#fffaf0] px-[9cqw] pt-[15cqw]">
+    <b
+      data-number
+      class="absolute top-[4cqw] right-[20cqw] text-[4cqw] tabular-nums"
+    >
+      0%
+    </b>
+    <div class="mb-[3cqw] h-[1.4cqw] overflow-hidden rounded-full bg-[#e7e0d1]">
+      <div
+        class="size-full origin-left bg-[#ea5021]"
+        style="scale:var(--p) 1"
+      ></div>
+    </div>
+    <div class="h-[40cqw] overflow-hidden">
+      <div
+        class="flex h-[120cqw] flex-col justify-between pb-[1cqw]"
+        style="translate:0 calc(-80cqw * var(--p))"
+      >
+        {[
+          [
+            "The art of space",
+            "An empty margin gives the eye a moment to rest. Look at the spaces between the letters.",
+          ],
+          [
+            "A quiet rhythm",
+            "Repeat a few distances across the page. The gaps tell us which elements belong together.",
+          ],
+          [
+            "Room to read",
+            "Shorter lines make it easier to find the next one. Adjust the measure before shrinking the type.",
+          ],
+        ].map(([title, text]) => (
+          <div>
+            <b class="text-[6cqw] tracking-tight">{title}</b>
+            <div class="mt-[1cqw] text-[3.9cqw] leading-snug">{text}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+)}
+{effect === "scroll-text-fill" && (
+  <div class="grid h-full place-items-center bg-[#16151a] px-[10cqw] text-[8cqw] leading-[1.1] font-bold tracking-tight">
+    <div class="text-balance">
+      <span class="sr-only">{phrase}</span>
+      {phrase.split(" ").map((word, i, words) => (
+        <span
+          aria-hidden="true"
+          style={{
+            color:
+              "color-mix(in srgb,#777582,white clamp(0%, (var(--p) * " +
+              words.length +
+              " - " +
+              i +
+              ") * 100%,100%))",
+          }}
+        >
+          {word}{" "}
+        </span>
+      ))}
+    </div>
+  </div>
+)}

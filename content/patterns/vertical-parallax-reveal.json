@@ -1,0 +1,17 @@
+{
+  "name": "Vertical Parallax Reveal",
+  "category": "sections",
+  "subcategory": "services",
+  "aliases": ["rows open vertically to reveal projects", "services parallax"],
+  "tags": ["services", "vertical", "reveal", "parallax"],
+  "description": "A service row opens vertically while an illustration shifts inside its crop.",
+  "useCase": "Show project artwork alongside the service it represents.",
+  "demo": {
+    "component": "Scroll",
+    "instruction": "Scroll",
+    "props": {
+      "effect": "vertical-parallax-reveal"
+    }
+  },
+  "prompt": "Build three compact service labels. Expand an image strip beneath each label in sequence and pan the oversized artwork inside its crop more slowly than the opening edge. Retain the previous labels and expose all three images at the end. Support reverse scrolling, touch and keyboard input. Respect reduced motion and keep essential content accessible."
+}

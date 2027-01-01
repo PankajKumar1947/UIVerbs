@@ -2,21 +2,6 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 function init(stage: HTMLElement) {
   const button = stage.querySelector<HTMLElement>(".surface")!;
   const type = stage.dataset.demo!;
-  if (type === "Timeline") {
-    const track = stage.querySelector<HTMLElement>(".track")!;
-    const update = () => {
-      const progress =
-        track.scrollTop / Math.max(1, track.scrollHeight - track.clientHeight);
-      track.style.setProperty("--fill", progress * 100 + "%");
-      track
-        .querySelectorAll("p")
-        .forEach((p, i, rows) =>
-          p.classList.toggle("lit", progress >= i / (rows.length - 1) - 0.01),
-        );
-    };
-    track.onscroll = update;
-    new ResizeObserver(update).observe(track);
-  }
   if (type === "Layers") {
     let pinned = false;
     button.onpointerenter = (e) => {

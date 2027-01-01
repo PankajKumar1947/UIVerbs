@@ -1,0 +1,20 @@
+{
+  "name": "Horizontal Row Expansion",
+  "category": "sections",
+  "subcategory": "services",
+  "aliases": [
+    "large numbers beside rows that stretch open",
+    "services expand sideways"
+  ],
+  "tags": ["services", "expand", "horizontal", "numbers"],
+  "description": "Service rows widen from the left, exposing a description beside each number.",
+  "useCase": "Pair oversized service numbers with concise descriptions.",
+  "demo": {
+    "component": "Scroll",
+    "instruction": "Scroll",
+    "props": {
+      "effect": "horizontal-row-expansion"
+    }
+  },
+  "prompt": "Anchor oversized blue numbers to the left edge of three service rows. Widen each row in turn from about one third to full width, clipping the service description until there is enough space. Keep the text size constant. Support reverse scrolling, touch and keyboard input. Respect reduced motion and keep essential content accessible."
+}

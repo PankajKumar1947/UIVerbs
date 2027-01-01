@@ -1,0 +1,17 @@
+{
+  "name": "Expanding Media",
+  "category": "animations",
+  "subcategory": "scroll",
+  "aliases": ["expanding video", "small window grows to full screen"],
+  "tags": ["media", "expand", "reveal", "live", "scene"],
+  "description": "A small rounded scene grows to fill the frame while the artwork inside moves.",
+  "useCase": "Transition from a thumbnail to an immersive product scene.",
+  "demo": {
+    "component": "Scroll",
+    "instruction": "Scroll",
+    "props": {
+      "effect": "expanding-media"
+    }
+  },
+  "prompt": "Create a live illustrated scene of a sun above ocean waves. Expand its clipping window from a centered rounded rectangle to the full viewport while reducing the radius to zero. Move the sun and water independently. Use SVG artwork and preserve its proportions. Support reverse scrolling, touch and keyboard input. Respect reduced motion and keep essential content accessible."
+}

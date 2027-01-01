@@ -1,0 +1,17 @@
+{
+  "name": "Pinned Horizontal Slide",
+  "category": "animations",
+  "subcategory": "scroll",
+  "aliases": ["the page goes sideways when I scroll down", "horizontal scroll"],
+  "tags": ["horizontal", "panels", "pin", "gallery"],
+  "description": "Vertical scrolling moves a strip of posters sideways while the frame stays in place.",
+  "useCase": "Walk visitors through a sequence of projects.",
+  "demo": {
+    "component": "Scroll",
+    "instruction": "Scroll",
+    "props": {
+      "effect": "pinned-horizontal-slide"
+    }
+  },
+  "prompt": "Use a sticky viewport and a horizontal strip of three equal posters. Map vertical progress to the negative difference between strip and viewport width. Recalculate on resize, stop on the last poster and release the viewport back into normal flow. Support reverse scrolling, touch and keyboard input. Respect reduced motion and keep essential content accessible."
+}

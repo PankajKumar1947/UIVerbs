@@ -1,0 +1,17 @@
+{
+  "name": "Sticky Stacking Cards",
+  "category": "animations",
+  "subcategory": "scroll",
+  "aliases": ["cards pile up as I scroll", "overlapping cards"],
+  "tags": ["stack", "sticky", "cards", "overlap"],
+  "description": "Cards slide up and settle over earlier cards, leaving their top edges visible.",
+  "useCase": "Present a short collection in a compact space.",
+  "demo": {
+    "component": "Scroll",
+    "instruction": "Scroll",
+    "props": {
+      "effect": "sticky-stacking-cards"
+    }
+  },
+  "prompt": "Give three cards successive sticky offsets. Move the next card upward into the stack and scale the preceding card down to 92%. Keep each title strip exposed, with the newest card on top. Release the stack after the third card. Support reverse scrolling, touch and keyboard input. Respect reduced motion and keep essential content accessible."
+}

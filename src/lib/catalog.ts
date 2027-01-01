@@ -1,4 +1,5 @@
 import categories from "../../content/categories.json";
+import { effects } from "./scroll-effects";
 import { z } from "astro/zod";
 
 type Group = { name: string; intro: string };
@@ -13,7 +14,6 @@ const demos = [
   "Globe",
   "Deck",
   "Lines",
-  "Timeline",
   "Mesh",
   "Ripple",
 ] as const;
@@ -27,20 +27,30 @@ const schema = z.object({
   prompt: text,
   aliases: z.array(text),
   tags: z.array(text),
-  demo: z.strictObject({
-    component: z.enum(demos),
-    instruction: text,
-    props: z
-      .strictObject({
-        accent: z
-          .string()
-          .regex(/^#[0-9a-f]{6}$/i)
-          .optional(),
-        steps: z.number().int().min(2).max(4).optional(),
-      })
-      .optional(),
-  }),
+  demo: z.discriminatedUnion("component", [
+    z.strictObject({ component: z.enum(demos), instruction: text }),
+    z.strictObject({
+      component: z.literal("Timeline"),
+      instruction: text,
+      props: z.strictObject({
+        steps: z.number().int().min(2).max(4),
+        accent: z.string().regex(/^#[0-9a-f]{6}$/i),
+      }),
+    }),
+    z.strictObject({
+      component: z.literal("Scroll"),
+      instruction: text,
+      props: z.strictObject({ effect: z.enum(effects) }),
+    }),
+  ]),
 });
+function rank(p: Pattern) {
+  if (p.demo.component === "Scroll")
+    return demos.length + effects.indexOf(p.demo.props.effect);
+  if (p.demo.component === "Timeline")
+    return demos.length + effects.indexOf("reading-progress") - 0.5;
+  return demos.indexOf(p.demo.component);
+}
 export type Pattern = z.infer<typeof schema> & { slug: string };
 const files = import.meta.glob("../../content/patterns/*.json", {
   eager: true,
@@ -55,13 +65,9 @@ export const patterns: Pattern[] = Object.entries(files)
       !groups[p.category]?.subcategories[p.subcategory]
     )
       throw new Error("Invalid slug or category in " + file);
-    if (p.demo.props && p.demo.component !== "Timeline")
-      throw new Error("Unexpected demo props in " + file);
     return { ...p, slug };
   })
-  .sort(
-    (a, b) => demos.indexOf(a.demo.component) - demos.indexOf(b.demo.component),
-  );
+  .sort((a, b) => rank(a) - rank(b));
 
 export const sections = Object.entries(groups).flatMap(([key, group]) => {
   const items = patterns.filter((p) => p.category === key);
@@ -98,7 +104,11 @@ export const libraryPages = [
   },
   ...sections.map((s) => ({
     ...s,
-    name: s.sub ? s.name + " " + groups[s.category].name : s.name,
+    name: s.sub
+      ? s.sub === "services"
+        ? "Service Sections"
+        : s.name + " " + groups[s.category].name
+      : s.name,
     url: categoryUrl(s.category, s.sub),
   })),
 ];

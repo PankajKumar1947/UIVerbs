@@ -1,0 +1,87 @@
+---
+interface Props {
+  effect: "sticky-stacking-cards" | "cards-fan-out" | "card-flip-in";
+}
+const { effect } = Astro.props;
+const colors = ["#d9ccff", "#ff8f67", "#ddf568", "#9cbcff", "#ffbdd4"];
+---
+
+{effect === "sticky-stacking-cards" && (
+  <div class="relative size-full bg-[#ebe9e5]">
+    {["Strategy", "Design", "Launch"].map((name, i) => (
+      <div
+        class="absolute top-[14cqw] left-[12%] h-[33cqw] w-[76%] origin-top overflow-hidden rounded-[3cqw] p-[3cqw] shadow-xl"
+        style={{
+          background: colors[i],
+          translate:
+            "0 calc(" +
+            i +
+            " * (12cqw - 4cqw * var(--amount)) + 32cqw * clamp(0, " +
+            i +
+            " - 2 * var(--p), 1))",
+          scale: "calc(1 - 0.08 * clamp(0, 2 * var(--p) - " + i + ", 1))",
+        }}
+      >
+        <div class="flex justify-between text-[3.3cqw] leading-none font-semibold">
+          <span>0{i + 1} / 03</span>
+          {name}
+        </div>
+        <svg
+          viewBox="0 0 100 100"
+          class="mx-auto mt-[2cqw] size-[23cqw]"
+          aria-hidden="true"
+        >
+          {Array.from({ length: 12 }, (_, j) => (
+            <rect
+              x="44"
+              y="2"
+              width="12"
+              height="44"
+              rx={i * 3}
+              transform={"rotate(" + j * 30 + " 50 50)"}
+              fill="currentColor"
+            />
+          ))}
+        </svg>
+      </div>
+    ))}
+  </div>
+)}
+{effect === "cards-fan-out" && (
+  <div class="grid h-full place-items-center bg-[#154e41]">
+    {["♠", "♥", "♣", "♦", "♠"].map((suit, i) => (
+      <div
+        class="absolute top-[18cqw] flex h-[32cqw] w-[23cqw] origin-[50%_130%] flex-col rounded-[2.5cqw] border border-black/10 bg-[#fffbef] p-[2cqw] text-[5cqw] leading-none font-bold shadow-lg"
+        style={{
+          color: i % 2 ? "#e23c3e" : "#15231e",
+          zIndex: 3 - Math.abs(i - 2),
+          rotate:
+            "calc(" + (i - 2) + " * (8deg + 14deg * var(--p) * var(--amount)))",
+        }}
+      >
+        {["10", "J", "Q", "K", "A"][i]}
+        <span class="self-center text-[12cqw]">{suit}</span>
+        <span class="rotate-180 text-[5cqw]">{suit}</span>
+      </div>
+    ))}
+  </div>
+)}
+{effect === "card-flip-in" && (
+  <div class="flex size-full items-center justify-center gap-[2cqw] bg-[#272239] perspective-[220cqw]">
+    {["01", "02", "03"].map((n, i) => (
+      <div
+        class="grid h-[37cqw] w-[25cqw] origin-bottom place-items-center rounded-[3cqw] text-[10cqw] font-bold tracking-tighter shadow-xl backface-hidden"
+        style={{
+          background: colors[i],
+          "--phase": "clamp(0, (var(--p) - " + i * 0.2 + ") / .6, 1)",
+          transform:
+            "translateY(calc(5cqw * (1 - var(--phase)))) rotateX(calc(-1deg * (36 + " +
+            i * 17 +
+            ") * var(--amount) * (1 - var(--phase))))",
+        }}
+      >
+        {n}
+      </div>
+    ))}
+  </div>
+)}

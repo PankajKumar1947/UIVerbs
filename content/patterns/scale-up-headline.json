@@ -1,0 +1,17 @@
+{
+  "name": "Scale-up Headline",
+  "category": "animations",
+  "subcategory": "scroll",
+  "aliases": ["headline gets bigger", "zoom text"],
+  "tags": ["text", "scale", "zoom", "reveal"],
+  "description": "A short word grows from the center until it fills the frame.",
+  "useCase": "Emphasize a single word between sections.",
+  "demo": {
+    "component": "Scroll",
+    "instruction": "Scroll",
+    "props": {
+      "effect": "scale-up-headline"
+    }
+  },
+  "prompt": "Center a bold one-word headline in a pinned frame. Scale it from 40% to its maximum fitting size with a central transform origin. Tighten letter spacing gradually. Measure the final width so the first and last letters stay visible on mobile. Support reverse scrolling, touch and keyboard input. Respect reduced motion and keep essential content accessible."
+}

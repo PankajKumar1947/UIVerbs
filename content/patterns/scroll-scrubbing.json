@@ -1,0 +1,17 @@
+{
+  "name": "Scroll Scrubbing",
+  "category": "animations",
+  "subcategory": "scroll",
+  "aliases": ["scroll controls animation", "scrub a scene"],
+  "tags": ["scrub", "sequence", "orbit", "movement"],
+  "description": "Scroll forward or backward to move a satellite along its orbital path.",
+  "useCase": "Let the reader control the pace of an illustrated sequence.",
+  "demo": {
+    "component": "Scroll",
+    "instruction": "Scroll",
+    "props": {
+      "effect": "scroll-scrubbing"
+    }
+  },
+  "prompt": "Pin a planet and its orbital tracks. Drive the angle of a satellite and its trail from 0 to 360 degrees using normalized scroll progress. Show the current angle. Use SVG or CSS geometry with no autoplay or video. Support reverse scrolling, touch and keyboard input. Respect reduced motion and keep essential content accessible."
+}

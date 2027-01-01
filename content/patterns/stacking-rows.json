@@ -1,0 +1,17 @@
+{
+  "name": "Stacking Rows",
+  "category": "sections",
+  "subcategory": "services",
+  "aliases": ["rows slide over each other", "sticky services"],
+  "tags": ["services", "sticky", "rows", "stack"],
+  "description": "Each new service panel slides up over the previous one.",
+  "useCase": "Keep an index of services visible during a walkthrough.",
+  "demo": {
+    "component": "Scroll",
+    "instruction": "Scroll",
+    "props": {
+      "effect": "stacking-rows"
+    }
+  },
+  "prompt": "Stack three contrasting service panels. Move each new panel up over the previous panel while leaving its numbered title strip visible. Give each panel a service name and short description. Stop after the last description is readable. Support reverse scrolling, touch and keyboard input. Respect reduced motion and keep essential content accessible."
+}

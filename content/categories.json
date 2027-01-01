@@ -24,6 +24,10 @@
       "hero": {
         "name": "Hero",
         "intro": "Give a landing page a focal point that responds to visitors."
+      },
+      "services": {
+        "name": "Services",
+        "intro": "Scroll through five ways to reveal a studio’s services, from unfolding rows to stacked panels."
       }
     }
   },

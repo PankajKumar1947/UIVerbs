@@ -1,0 +1,22 @@
+export const effects = [
+  "parallax",
+  "pinned-horizontal-slide",
+  "skew-scroll",
+  "scroll-scrubbing",
+  "sticky-stacking-cards",
+  "cards-fan-out",
+  "card-flip-in",
+  "sticky-header",
+  "footer-reveal",
+  "scale-up-headline",
+  "expanding-media",
+  "colour-shift",
+  "reading-progress",
+  "scroll-text-fill",
+  "unfolding-rows",
+  "diagonal-entrance",
+  "horizontal-row-expansion",
+  "stacking-rows",
+  "vertical-parallax-reveal",
+] as const;
+export type Effect = (typeof effects)[number] | "timeline-fill";

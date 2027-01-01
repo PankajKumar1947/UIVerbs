@@ -1,0 +1,17 @@
+{
+  "name": "Card Flip In",
+  "category": "animations",
+  "subcategory": "scroll",
+  "aliases": ["turn cards toward me", "flip on scroll"],
+  "tags": ["perspective", "cards", "entrance", "flip"],
+  "description": "Three tiles rotate into view one after another.",
+  "useCase": "Introduce feature tiles in reading order.",
+  "demo": {
+    "component": "Scroll",
+    "instruction": "Scroll",
+    "props": {
+      "effect": "card-flip-in"
+    }
+  },
+  "prompt": "Place three tiles in a perspective container. Start each tilted back by 74 degrees around its lower edge. Rotate to face the reader and lift to a common baseline, staggering each start by 20% of the scroll track. Keep the backs hidden. Support reverse scrolling, touch and keyboard input. Respect reduced motion and keep essential content accessible."
+}

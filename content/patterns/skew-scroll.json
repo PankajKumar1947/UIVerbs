@@ -1,0 +1,17 @@
+{
+  "name": "Skew Scroll",
+  "category": "animations",
+  "subcategory": "scroll",
+  "aliases": ["content leans as I scroll", "tilt on scroll"],
+  "tags": ["velocity", "typography", "skew", "movement"],
+  "description": "A column of labels tilts with scroll speed and straightens when movement stops.",
+  "useCase": "Add directional feedback to an editorial index.",
+  "demo": {
+    "component": "Scroll",
+    "instruction": "Scroll",
+    "props": {
+      "effect": "skew-scroll"
+    }
+  },
+  "prompt": "Scroll a vertical type specimen. Compute signed velocity from successive scroll positions and elapsed time. Clamp skewY to ±10 degrees, smooth it and return to zero on idle. Keep enough horizontal padding to prevent clipping. Support reverse scrolling, touch and keyboard input. Respect reduced motion and keep essential content accessible."
+}

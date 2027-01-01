@@ -1,0 +1,143 @@
+---
+import { Mouse, RotateCcw } from "lucide-react";
+import type { Effect } from "@/lib/scroll-effects";
+import Movement from "./movement.astro";
+import Cards from "./cards.astro";
+import Reveal from "./reveal.astro";
+import Services from "./services.astro";
+interface Props {
+  steps?: number;
+  accent?: string;
+  effect: Effect;
+  name: string;
+  detail?: boolean;
+}
+const { effect, name, detail, steps = 4, accent = "#b8e635" } = Astro.props;
+const controls: Partial<Record<Effect, string>> = {
+  parallax: "Depth",
+  "pinned-horizontal-slide": "Scroll distance",
+  "skew-scroll": "Tilt",
+  "scroll-scrubbing": "Orbit length",
+  "sticky-stacking-cards": "Overlap",
+  "cards-fan-out": "Spread",
+  "card-flip-in": "Rotation",
+};
+const control = controls[effect];
+const badge =
+  "absolute top-3 z-10 flex items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-md";
+---
+
+<div data-effect={effect} class="min-w-0">
+  <div class="@container relative isolate aspect-[1.56] overflow-hidden rounded-[17px] bg-zinc-100 select-none">
+    <div
+      class:list={[
+        badge,
+        "pointer-events-none left-3 h-6 gap-1 px-2.5 text-[11px] font-medium",
+      ]}
+    >
+      <Mouse size={13} />
+      Scroll
+    </div>
+    <button
+      class:list={[badge, "right-3 size-7 hover:bg-black/70"]}
+      data-reset
+      aria-label={"Reset " + name}
+      title="Reset demo"
+    >
+      <RotateCcw size={14} />
+    </button>
+    <div
+      class="absolute inset-0 overflow-x-hidden overflow-y-auto -outline-offset-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      role="region"
+      tabindex="0"
+      aria-label={name + " demo. Scroll or use arrow keys."}
+      data-scroll
+    >
+      <div
+        class="sticky top-0 h-full overflow-hidden text-zinc-950 [--p:0] [--amount:1] [--tilt:0deg]"
+        data-scene
+      >
+        {effect === "timeline-fill" ? (
+          <div class="size-full bg-[#222226] pt-[17cqw] pl-[20cqw] text-white">
+            <div
+              class="relative flex h-[40cqw] flex-col justify-between border-l-[.7cqw] border-[#55555b]"
+              style={{ "--lime": accent }}
+            >
+              <div
+                class="absolute top-0 -left-[.7cqw] h-full w-[.7cqw] origin-top bg-(--lime)"
+                style="scale:1 var(--p)"
+              ></div>
+              {["Research", "Wireframes", "Visual design", "Handoff"]
+                .slice(0, steps)
+                .map((label, i) => (
+                  <div class="relative flex h-0 items-center pl-[6cqw] text-[4.5cqw] font-medium">
+                    <span
+                      class="absolute -left-[.35cqw] size-[3.5cqw] -translate-x-1/2 rounded-full bg-[#5b5b65] ring-[1cqw] ring-[#222226]"
+                      style={{
+                        "--lit":
+                          "clamp(0,(var(--p) - " +
+                          i / (steps - 1) +
+                          " + .035) * 30,1)",
+                        background:
+                          "color-mix(in srgb,#5b5b65,var(--lime) calc(var(--lit) * 100%))",
+                        scale: "calc(1 + .2 * var(--lit))",
+                      }}
+                    ></span>
+                    {label}
+                  </div>
+                ))}
+            </div>
+          </div>
+        ) : effect === "parallax" ||
+          effect === "pinned-horizontal-slide" ||
+          effect === "skew-scroll" ||
+          effect === "scroll-scrubbing" ? (
+          <Movement effect={effect} />
+        ) : effect === "sticky-stacking-cards" ||
+          effect === "cards-fan-out" ||
+          effect === "card-flip-in" ? (
+          <Cards effect={effect} />
+        ) : effect === "unfolding-rows" ||
+          effect === "diagonal-entrance" ||
+          effect === "horizontal-row-expansion" ||
+          effect === "stacking-rows" ||
+          effect === "vertical-parallax-reveal" ? (
+          <Services effect={effect} />
+        ) : (
+          <Reveal effect={effect} />
+        )}
+      </div>
+      <div data-distance class="h-[180%]" aria-hidden="true"></div>
+    </div>
+  </div>
+  {detail && (
+    <div class="mt-4 grid gap-3 text-sm text-muted-foreground">
+      <label class="flex items-center gap-3">
+        Progress
+        <input
+          class="min-w-0 flex-1 accent-brand"
+          type="range"
+          data-progress
+          min="0"
+          max="100"
+          value="0"
+        />
+        <output class="w-11 text-right tabular-nums">0%</output>
+      </label>
+      {control && (
+        <label class="flex items-center gap-3">
+          {control}
+          <input
+            class="min-w-0 flex-1 accent-brand"
+            type="range"
+            data-amount
+            min="50"
+            max="120"
+            value="100"
+          />
+        </label>
+      )}
+    </div>
+  )}
+</div>
+<script src="../../../lib/scroll-demos.ts"></script>

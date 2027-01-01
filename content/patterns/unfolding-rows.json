@@ -1,0 +1,17 @@
+{
+  "name": "Unfolding Rows",
+  "category": "sections",
+  "subcategory": "services",
+  "aliases": ["services unfold", "accordion scroll"],
+  "tags": ["services", "rows", "fold"],
+  "description": "Service rows unfold around their top edges in sequence.",
+  "useCase": "Present an agency offering as a folded list.",
+  "demo": {
+    "component": "Scroll",
+    "instruction": "Scroll",
+    "props": {
+      "effect": "unfolding-rows"
+    }
+  },
+  "prompt": "Build a service list with three numbered rows. Start each compressed and tilted backward around its top edge, then unfold it into a flat readable row with a short, staggered delay. Use perspective and subtle alternating tones to show the folds. Support reverse scrolling, touch and keyboard input. Respect reduced motion and keep essential content accessible."
+}

@@ -1,0 +1,128 @@
+---
+interface Props {
+  effect:
+    "parallax" | "pinned-horizontal-slide" | "skew-scroll" | "scroll-scrubbing";
+}
+const { effect } = Astro.props;
+const posters = [
+  ["Dawn", "#ff8345", "#76223e"],
+  ["Noon", "#e3f676", "#225143"],
+  ["Dusk", "#b89cff", "#2e166e"],
+];
+---
+
+{effect === "parallax" && (
+  <svg
+    viewBox="0 0 400 256"
+    class="size-full bg-linear-to-b from-[#fc9268] to-[#ffdd9d]"
+    aria-hidden="true"
+  >
+    <circle
+      cx="268"
+      cy="99"
+      r="52"
+      fill="#fff4bc"
+      style="translate:0 calc(-4% * var(--p) * var(--amount))"
+    />
+    <path
+      fill="#e86548"
+      d="M0 116L74 57 99 82 128 71 245 157 343 105 400 124V410H0Z"
+      style="translate:0 calc(-12% * var(--p) * var(--amount))"
+    />
+    <text
+      x="200"
+      y="150"
+      text-anchor="middle"
+      font-weight="750"
+      letter-spacing="10"
+      font-size="36"
+      fill="#fff9ef"
+      style="translate:0 calc(-22% * var(--p) * var(--amount))"
+    >
+      RIDGE
+    </text>
+    <path
+      fill="#a43b48"
+      d="M0 115L72 160 142 176 211 163 263 171 346 118 400 89V420H0Z"
+      style="translate:0 calc(-20% * var(--p) * var(--amount))"
+    />
+    <path
+      fill="#4c203b"
+      d="M0 157Q140 164 234 226L400 161V420H0Z"
+      style="translate:0 calc(-28% * var(--p) * var(--amount))"
+    />
+    <path
+      fill="#23162b"
+      d="M0 227Q173 260 400 173V420H0Z"
+      style="translate:0 calc(-38% * var(--p) * var(--amount))"
+    />
+  </svg>
+)}
+{effect === "pinned-horizontal-slide" && (
+  <div class="h-full bg-[#19191c] pt-[14cqw] pb-[5cqw]">
+    <div class="flex h-full" style="translate:calc(-120% * var(--p)) 0">
+      {posters.map(([name, bg, ink], i) => (
+        <div
+          class="relative ml-[4%] flex w-[68%] shrink-0 flex-col justify-end overflow-hidden rounded-[3cqw] p-[4cqw]"
+          style={{ background: bg, color: ink }}
+        >
+          <svg
+            viewBox="0 0 120 120"
+            class="absolute -top-[11cqw] -right-[14cqw] w-[54cqw]"
+            aria-hidden="true"
+          >
+            {Array.from({ length: 18 }, (_, j) => (
+              <ellipse
+                cx="60"
+                cy="60"
+                rx="56"
+                ry={8 + 5 * i}
+                fill="none"
+                stroke-width="1.7"
+                stroke="currentColor"
+                transform={"rotate(" + j * 10 + " 60 60)"}
+              />
+            ))}
+          </svg>
+          <span class="text-[3cqw]">0{i + 1} / 03</span>
+          <b class="text-[10cqw] leading-none tracking-tighter">{name}</b>
+        </div>
+      ))}
+    </div>
+  </div>
+)}
+{effect === "skew-scroll" && (
+  <div class="h-full bg-[#d8fe52] pt-[14cqw]">
+    <div
+      class="px-[8cqw] transition-transform duration-100 motion-reduce:transition-none"
+      style="transform:translateY(calc(-54cqw * var(--p))) skewY(var(--tilt))"
+    >
+      {["FORM", "SHAPE", "TYPE", "TONE", "LINE", "SPACE"].map((word, i) => (
+        <div class="flex h-[17cqw] items-center justify-between border-t border-black/35 text-[13cqw] font-extrabold tracking-tighter">
+          {word}
+          <span class="text-[4cqw] tracking-normal">0{i + 1}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+)}
+{effect === "scroll-scrubbing" && (
+  <div class="grid h-full place-items-center bg-[#10162b] text-white">
+    <div class="relative grid size-[46cqw] place-items-center rounded-full border border-indigo-200/40">
+      <div class="absolute size-[55cqw] rounded-full border border-indigo-200/15"></div>
+      <div class="size-[28cqw] rounded-full bg-radial-[at_30%_20%] from-[#fff3ce] via-[#f47c59] to-[#4c1c64] shadow-[0_0_8cqw_#f4685538]"></div>
+      <div
+        class="absolute size-full"
+        style="rotate:calc(var(--p) * 360deg * var(--amount))"
+      >
+        <div class="absolute top-0 left-1/2 size-[5cqw] -translate-1/2 rounded-full bg-cyan-100 shadow-[0_0_5cqw_#48fff9]"></div>
+      </div>
+    </div>
+    <span
+      data-number
+      class="absolute right-[5cqw] bottom-[4cqw] text-[4cqw] tabular-nums"
+    >
+      0°
+    </span>
+  </div>
+)}

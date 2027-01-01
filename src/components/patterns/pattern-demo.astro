@@ -8,12 +8,14 @@ import {
   Pause,
   Play,
 } from "lucide-react";
+import ScrollDemo from "@/components/patterns/scroll/scroll-demo.astro";
 import type { Pattern } from "@/lib/catalog";
 
 interface Props {
   p: Pattern;
   href?: string;
   floating?: boolean;
+  detail?: boolean;
 }
 const { p, href, floating } = Astro.props;
 const Surface = href ? "a" : "button";
@@ -35,58 +37,47 @@ const pill =
 const slider = ["Lines", "Mesh", "Globe"].includes(id);
 ---
 
-<div
-  data-demo={id}
-  class:list={[
-    "stage @container relative isolate aspect-[1.56] select-none rounded-[17px] text-[#17171b]",
-    id,
-    floating ? "bg-none!" : "overflow-hidden",
-    {
-      "bg-[#ffccdf]": id === "Lines",
-      "bg-[#c0f6df]": id === "Ripple",
-      "bg-[#222226] text-white!": id === "Timeline",
-    },
-  ]}
->
-  {!floating && (
-    <div
-      class:list={[
-        badge,
-        "hint pointer-events-none left-[13px] px-[9px]",
-        ["Globe", "Timeline", "Scramble"].includes(id)
-          ? "bg-white/10 text-white"
-          : "bg-white/65",
-      ]}
-    >
-      <Cue />
-      <span>{instruction}</span>
-      {instruction === "Hover" && <span class="tap">Tap</span>}
-    </div>
-  )}
-  {id === "Timeline" ? (
-    <div
-      class:list={[
-        surface,
-        "track overflow-auto pt-[14cqw] pr-[13cqw] pb-[16cqw] pl-[17cqw] [scrollbar-width:thin]",
-      ]}
-      style={{ "--fill-color": p.demo.props?.accent }}
-      tabindex="0"
-      role="region"
-      aria-label="Scroll through project stages"
-    >
-      <div class="relative flex min-h-[62cqw] flex-col justify-between gap-[15cqw]">
-        {["Research", "Wireframes", "Visual design", "Handoff"]
-          .slice(0, p.demo.props?.steps ?? 4)
-          .map((label, i) => (
-            <p class="relative flex h-[6cqw] items-center justify-between pl-[6cqw] text-[4.6cqw] font-[550]">
-              <i></i>
-              {label}
-              <small class="text-[3cqw] text-[#aaa]">0{i + 1}</small>
-            </p>
-          ))}
+{p.demo.component === "Scroll" ? (
+  <ScrollDemo
+    effect={p.demo.props.effect}
+    name={p.name}
+    detail={Astro.props.detail}
+  />
+) : p.demo.component === "Timeline" ? (
+  <ScrollDemo
+    effect="timeline-fill"
+    name={p.name}
+    detail={Astro.props.detail}
+    {...p.demo.props}
+  />
+) : (
+  <div
+    data-demo={id}
+    class:list={[
+      "stage @container relative isolate aspect-[1.56] select-none rounded-[17px] text-[#17171b]",
+      id,
+      floating ? "bg-none!" : "overflow-hidden",
+      {
+        "bg-[#ffccdf]": id === "Lines",
+        "bg-[#c0f6df]": id === "Ripple",
+      },
+    ]}
+  >
+    {!floating && (
+      <div
+        class:list={[
+          badge,
+          "hint pointer-events-none left-[13px] px-[9px]",
+          ["Globe", "Scramble"].includes(id)
+            ? "bg-white/10 text-white"
+            : "bg-white/65",
+        ]}
+      >
+        <Cue />
+        <span>{instruction}</span>
+        {instruction === "Hover" && <span class="tap">Tap</span>}
       </div>
-    </div>
-  ) : (
+    )}
     <Surface
       href={href}
       class:list={[
@@ -229,20 +220,20 @@ const slider = ["Lines", "Mesh", "Globe"].includes(id);
         </span>
       )}
     </Surface>
-  )}
-  {id === "Globe" && (
-    <button
-      class:list={[
-        badge,
-        "pause right-3 w-7 bg-white/10 text-white [&:not(.paused)_svg+svg]:hidden [&.paused_svg:first-child]:hidden",
-      ]}
-      aria-label="Pause globe"
-    >
-      <Pause />
-      <Play />
-    </button>
-  )}
-</div>
+    {id === "Globe" && (
+      <button
+        class:list={[
+          badge,
+          "pause right-3 w-7 bg-white/10 text-white [&:not(.paused)_svg+svg]:hidden [&.paused_svg:first-child]:hidden",
+        ]}
+        aria-label="Pause globe"
+      >
+        <Pause />
+        <Play />
+      </button>
+    )}
+  </div>
+)}
 <script src="../../lib/demos.ts"></script>
 
 <style>
@@ -353,26 +344,6 @@ const slider = ["Lines", "Mesh", "Globe"].includes(id);
     translate: -50% -50%;
     border-radius: 50%;
     background: #fff6;
-  }
-  .track > div {
-    background: linear-gradient(
-        var(--fill-color, #b8e635) var(--fill, 0%),
-        #45454a 0
-      )
-      left center / 3px 100% no-repeat;
-  }
-  .track i {
-    position: absolute;
-    width: 4cqw;
-    aspect-ratio: 1;
-    left: calc(1.5px - 2cqw);
-    border-radius: 100%;
-    background: #595960;
-    box-shadow: 0 0 0 1cqw #222226;
-  }
-  .track .lit i,
-  .track p:first-child i {
-    background: var(--fill-color, #b8e635);
   }
   @media (prefers-reduced-motion: reduce) {
     .stage * {

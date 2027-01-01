@@ -1,0 +1,17 @@
+{
+  "name": "Footer Reveal",
+  "category": "animations",
+  "subcategory": "scroll",
+  "aliases": ["footer is hiding behind the page", "uncover footer"],
+  "tags": ["footer", "reveal", "mask"],
+  "description": "The last page slides away to uncover a stationary footer underneath.",
+  "useCase": "Close a portfolio with a contact invitation.",
+  "demo": {
+    "component": "Scroll",
+    "instruction": "Scroll",
+    "props": {
+      "effect": "footer-reveal"
+    }
+  },
+  "prompt": "Anchor a contrasting contact footer beneath the final opaque project panel. Translate the panel upward by exactly the footer height as the reader reaches the end. Reveal the footer from the bottom up and make its links focusable when visible. Support reverse scrolling, touch and keyboard input. Respect reduced motion and keep essential content accessible."
+}

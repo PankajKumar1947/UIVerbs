@@ -1,0 +1,20 @@
+{
+  "name": "Scroll Text Fill",
+  "category": "animations",
+  "subcategory": "scroll",
+  "aliases": [
+    "words turn bright as I read",
+    "text changes colour while scrolling"
+  ],
+  "tags": ["text", "fill", "typography", "reading"],
+  "description": "Words brighten in reading order as the paragraph stays in place.",
+  "useCase": "Pace a short statement alongside a product story.",
+  "demo": {
+    "component": "Scroll",
+    "instruction": "Scroll",
+    "props": {
+      "effect": "scroll-text-fill"
+    }
+  },
+  "prompt": "Keep a short paragraph centered in a dark sticky panel. Split the visible text into words and animate each from muted gray to white during its share of scroll progress. Maintain natural wrapping and a single readable text alternative. Support reverse scrolling, touch and keyboard input. Respect reduced motion and keep essential content accessible."
+}

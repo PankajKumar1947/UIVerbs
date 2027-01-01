@@ -1,0 +1,17 @@
+{
+  "name": "Diagonal Entrance",
+  "category": "sections",
+  "subcategory": "services",
+  "aliases": ["rows slide in diagonally", "diagonal services"],
+  "tags": ["services", "diagonal", "slide"],
+  "description": "Rows slide up and across into a shared column.",
+  "useCase": "Introduce a short studio capabilities list.",
+  "demo": {
+    "component": "Scroll",
+    "instruction": "Scroll",
+    "props": {
+      "effect": "diagonal-entrance"
+    }
+  },
+  "prompt": "Place three service rows on a dark field. Begin each slightly smaller, below and to the right of its resting position. Move and scale each into alignment on a staggered scroll timeline. Keep the row numbers aligned at the end. Support reverse scrolling, touch and keyboard input. Respect reduced motion and keep essential content accessible."
+}
