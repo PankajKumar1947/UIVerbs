@@ -1,3 +1,4 @@
+import Charts from "./charts";
 import Mobile from "./mobile";
 import Forms from "./forms";
 import Loaders from "./loaders";
@@ -18,6 +19,7 @@ import type { ExampleProps } from "./types";
 import { families } from "@/lib/example-families";
 import Text from "./text";
 const components: Record<string, ComponentType<ExampleProps>> = {
+  charts: Charts,
   mobile: Mobile,
   forms: Forms,
   loaders: Loaders,

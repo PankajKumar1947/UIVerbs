@@ -1,5 +1,12 @@
 // Registered demo variants. Each JSON entry selects a family and a variant.
 export const families: Record<string, string[]> = {
+  charts: [
+    "animated-bars",
+    "line-draw",
+    "number-counter",
+    "radial-progress",
+    "flow-diagram",
+  ],
   mobile: ["swipe-actions", "bottom-sheet", "pull-to-refresh", "spring-drawer"],
   forms: [
     "floating-label",

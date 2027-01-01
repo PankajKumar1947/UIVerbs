@@ -102,6 +102,10 @@
       "mobile": {
         "name": "Mobile",
         "intro": "Drag a surface or use its button equivalent."
+      },
+      "data-visualization": {
+        "name": "Data Visualization",
+        "intro": "Change the dataset and inspect values."
       }
     }
   },

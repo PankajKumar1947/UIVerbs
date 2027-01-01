@@ -1,0 +1,26 @@
+{
+  "name": "Flow Diagram",
+  "category": "components",
+  "subcategory": "data-visualization",
+  "aliases": [
+    "node graph"
+  ],
+  "tags": [
+    "data-visualization",
+    "select",
+    "flow",
+    "diagram"
+  ],
+  "description": "Linked nodes visualize a four stage funnel.",
+  "howItWorks": "Size nodes by volume and highlight the selected stage.",
+  "useCase": "Inspect conversion between stages.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Select",
+    "props": {
+      "variant": "flow-diagram",
+      "family": "charts"
+    }
+  },
+  "prompt": "Build a responsive Flow Diagram pattern. Linked nodes visualize a four stage funnel. Size nodes by volume and highlight the selected stage. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

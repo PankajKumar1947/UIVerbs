@@ -1,0 +1,26 @@
+{
+  "name": "Radial Progress",
+  "category": "components",
+  "subcategory": "data-visualization",
+  "aliases": [
+    "donut chart"
+  ],
+  "tags": [
+    "data-visualization",
+    "select",
+    "radial",
+    "progress"
+  ],
+  "description": "A circular arc shows a selected percentage.",
+  "howItWorks": "Animate the arc length when the selected point or series changes.",
+  "useCase": "Compare targets visually.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Select",
+    "props": {
+      "variant": "radial-progress",
+      "family": "charts"
+    }
+  },
+  "prompt": "Build a responsive Radial Progress pattern. A circular arc shows a selected percentage. Animate the arc length when the selected point or series changes. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

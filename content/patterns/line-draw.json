@@ -1,0 +1,26 @@
+{
+  "name": "Line Draw",
+  "category": "components",
+  "subcategory": "data-visualization",
+  "aliases": [
+    "trend graph"
+  ],
+  "tags": [
+    "data-visualization",
+    "select",
+    "line",
+    "draw"
+  ],
+  "description": "A line draws through a set of samples.",
+  "howItWorks": "Animate stroke dash offset when the series changes and inspect individual points.",
+  "useCase": "Reveal a trend over time.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Select",
+    "props": {
+      "variant": "line-draw",
+      "family": "charts"
+    }
+  },
+  "prompt": "Build a responsive Line Draw pattern. A line draws through a set of samples. Animate stroke dash offset when the series changes and inspect individual points. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}
