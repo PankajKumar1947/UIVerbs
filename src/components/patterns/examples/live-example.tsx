@@ -1,3 +1,4 @@
+import StyleFields from "./style-fields";
 import Intros from "./intros";
 import Press from "./press";
 import Lettering from "./lettering";
@@ -30,6 +31,7 @@ import type { ExampleProps } from "./types";
 import { families } from "@/lib/example-families";
 import Text from "./text";
 const components: Record<string, ComponentType<ExampleProps>> = {
+  stylescapes: StyleFields,
   intros: Intros,
   press: Press,
   lettering: Lettering,

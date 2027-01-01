@@ -1,0 +1,31 @@
+{
+  "name": "Interactive Wave Lines",
+  "category": "styles",
+  "subcategory": "backgrounds",
+  "aliases": [
+    "line field",
+    "flow lines",
+    "wave mesh"
+  ],
+  "tags": [
+    "backgrounds",
+    "reels",
+    "instagram",
+    "motion",
+    "interactive",
+    "wave",
+    "lines"
+  ],
+  "description": "Fine parallel lines curl into a crest near the cursor.",
+  "howItWorks": "Displace every sampled point with a tapered wave whose height falls off with distance from the pointer.",
+  "useCase": "Illustrate a sound or data product.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Move · Pause",
+    "props": {
+      "variant": "interactive-wave-lines",
+      "family": "stylescapes"
+    }
+  },
+  "prompt": "Build a responsive Interactive Wave Lines interaction. Draw smooth fine lines across the entire frame. Retain even line spacing near the edges and build a local crest at the pointer. Displace every sampled point with a tapered wave whose height falls off with distance from the pointer. Set the initial effect intensity to {{level}}%. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

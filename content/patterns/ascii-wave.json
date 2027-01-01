@@ -1,0 +1,30 @@
+{
+  "name": "ASCII Wave",
+  "category": "styles",
+  "subcategory": "backgrounds",
+  "aliases": [
+    "ascii art",
+    "moving letters",
+    "code wave"
+  ],
+  "tags": [
+    "backgrounds",
+    "reels",
+    "instagram",
+    "motion",
+    "ascii",
+    "wave"
+  ],
+  "description": "Changing characters describe the ridges of a moving wave.",
+  "howItWorks": "Sample overlapping sine fields and map brightness to a ramp of increasingly dense glyphs.",
+  "useCase": "Set a technical mood behind a developer portfolio.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Move · Pause",
+    "props": {
+      "variant": "ascii-wave",
+      "family": "stylescapes"
+    }
+  },
+  "prompt": "Build a responsive ASCII Wave interaction. Draw a monospace character grid on canvas. Let pointer coordinates shift the wave phase and amplitude. Sample overlapping sine fields and map brightness to a ramp of increasingly dense glyphs. Set the initial effect intensity to {{level}}%. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

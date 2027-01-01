@@ -1,0 +1,30 @@
+{
+  "name": "Silk Waves",
+  "category": "styles",
+  "subcategory": "backgrounds",
+  "aliases": [
+    "flowing fabric",
+    "silk shader",
+    "cloth background"
+  ],
+  "tags": [
+    "backgrounds",
+    "reels",
+    "instagram",
+    "motion",
+    "silk",
+    "waves"
+  ],
+  "description": "Long luminous folds flow diagonally like fabric.",
+  "howItWorks": "Warp parallel waves at multiple frequencies and compress highlights into satin ridges.",
+  "useCase": "Give a fragrance or fashion page a soft backdrop.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Move · Pause",
+    "props": {
+      "variant": "silk-waves",
+      "family": "stylescapes"
+    }
+  },
+  "prompt": "Build a responsive Silk Waves interaction. Shade a continuous purple surface with narrow highlights and broad dark valleys. Let pointer movement bend the folds. Warp parallel waves at multiple frequencies and compress highlights into satin ridges. Set the initial effect intensity to {{level}}%. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

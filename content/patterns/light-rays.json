@@ -1,0 +1,30 @@
+{
+  "name": "Light Rays",
+  "category": "styles",
+  "subcategory": "backgrounds",
+  "aliases": [
+    "god rays",
+    "light beams",
+    "spotlight background"
+  ],
+  "tags": [
+    "backgrounds",
+    "reels",
+    "instagram",
+    "motion",
+    "light",
+    "rays"
+  ],
+  "description": "Luminous shafts fan out from a movable light source.",
+  "howItWorks": "Sample narrow angular bands at a shared origin and attenuate them with distance.",
+  "useCase": "Set a stage behind a music announcement.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Move · Pause",
+    "props": {
+      "variant": "light-rays",
+      "family": "stylescapes"
+    }
+  },
+  "prompt": "Build a responsive Light Rays interaction. Move the origin horizontally with the pointer. Use a dark indigo field with soft turquoise beams and a slow angular drift. Sample narrow angular bands at a shared origin and attenuate them with distance. Set the initial effect intensity to {{level}}%. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

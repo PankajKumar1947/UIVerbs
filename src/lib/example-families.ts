@@ -1,5 +1,14 @@
 // Registered demo variants. Each JSON entry selects a family and a variant.
 export const families: Record<string, string[]> = {
+  stylescapes: [
+    "ascii-wave",
+    "interactive-dot-grid",
+    "dither-shader",
+    "liquid-chrome",
+    "silk-waves",
+    "light-rays",
+    "interactive-wave-lines",
+  ],
   intros: [
     "counter-preloader",
     "logo-zoom-preloader",

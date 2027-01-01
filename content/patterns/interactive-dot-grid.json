@@ -1,0 +1,31 @@
+{
+  "name": "Interactive Dot Grid",
+  "category": "styles",
+  "subcategory": "backgrounds",
+  "aliases": [
+    "repelling dots",
+    "gravity dots",
+    "magnetic grid"
+  ],
+  "tags": [
+    "backgrounds",
+    "reels",
+    "instagram",
+    "motion",
+    "interactive",
+    "dot",
+    "grid"
+  ],
+  "description": "A regular dot field bends away from the pointer and reforms behind it.",
+  "howItWorks": "Compute radial displacement from each dot’s fixed home position and fade the force at the boundary.",
+  "useCase": "Give a minimal landing page tactile feedback.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Move · Pause",
+    "props": {
+      "variant": "interactive-dot-grid",
+      "family": "stylescapes"
+    }
+  },
+  "prompt": "Build a responsive Interactive Dot Grid interaction. Use a compact repulsion radius and vary brightness with force. Keep the points on a grid outside the affected area. Compute radial displacement from each dot’s fixed home position and fade the force at the boundary. Set the initial effect intensity to {{level}}%. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

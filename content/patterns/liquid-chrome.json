@@ -1,0 +1,30 @@
+{
+  "name": "Liquid Chrome",
+  "category": "styles",
+  "subcategory": "backgrounds",
+  "aliases": [
+    "kinetic metal flow",
+    "liquid metal",
+    "mercury"
+  ],
+  "tags": [
+    "backgrounds",
+    "reels",
+    "instagram",
+    "motion",
+    "liquid",
+    "chrome"
+  ],
+  "description": "Bands of high contrast light slide over a molten surface.",
+  "howItWorks": "Warp the reflection coordinates with nested waves and sample a striped metallic ramp.",
+  "useCase": "Frame a premium product launch.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Move · Pause",
+    "props": {
+      "variant": "liquid-chrome",
+      "family": "stylescapes"
+    }
+  },
+  "prompt": "Build a responsive Liquid Chrome interaction. Create alternating narrow white reflections, deep graphite shadows and cobalt edges. Steer the distortion with the pointer. Warp the reflection coordinates with nested waves and sample a striped metallic ramp. Set the initial effect intensity to {{level}}%. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

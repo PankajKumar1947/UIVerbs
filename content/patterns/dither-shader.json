@@ -1,0 +1,30 @@
+{
+  "name": "Dither Shader",
+  "category": "styles",
+  "subcategory": "backgrounds",
+  "aliases": [
+    "dither pixel shader",
+    "ordered dithering",
+    "retro pixel waves"
+  ],
+  "tags": [
+    "backgrounds",
+    "reels",
+    "instagram",
+    "motion",
+    "dither",
+    "shader"
+  ],
+  "description": "Two ink colors simulate a continuous animated gradient.",
+  "howItWorks": "Compare a moving brightness field to an ordered four-by-four threshold matrix.",
+  "useCase": "Create a retro game or hardware launch aesthetic.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Move · Pause",
+    "props": {
+      "variant": "dither-shader",
+      "family": "stylescapes"
+    }
+  },
+  "prompt": "Build a responsive Dither Shader interaction. Render a low-resolution Bayer dither field with nearest-neighbor scaling. Shift the field toward the pointer. Compare a moving brightness field to an ordered four-by-four threshold matrix. Set the initial effect intensity to {{level}}%. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}
