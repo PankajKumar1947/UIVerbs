@@ -30,6 +30,10 @@
       "microinteractions": {
         "name": "Microinteractions",
         "intro": "Try reversible responses to taps, toggles and actions."
+      },
+      "drawing": {
+        "name": "Drawing",
+        "intro": "Scrub line drawings and shape transitions in either direction."
       }
     }
   },
