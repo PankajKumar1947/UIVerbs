@@ -1,5 +1,21 @@
 // Registered demo variants. Each JSON entry selects a family and a variant.
 export const families: Record<string, string[]> = {
+  pointer: [
+    "tilt",
+    "spotlight",
+    "image-reveal",
+    "magnetic-pull",
+    "underline-sweep",
+    "background-inversion",
+    "cursor-trail",
+    "blob-cursor",
+    "cursor-image-reveal",
+    "magnetic-cursor",
+    "hover-inversion",
+    "subtle-content-shift",
+    "perspective-card",
+    "spotlight-card",
+  ],
   text: [
     "fade-in",
     "slide-up",

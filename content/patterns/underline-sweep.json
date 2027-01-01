@@ -1,0 +1,25 @@
+{
+  "name": "Underline Sweep",
+  "category": "animations",
+  "subcategory": "hover",
+  "aliases": [
+    "line grows under text"
+  ],
+  "tags": [
+    "hover",
+    "underline",
+    "sweep"
+  ],
+  "description": "An underline draws across a link.",
+  "howItWorks": "Scale a thin rule horizontally from its left edge on focus or hover.",
+  "useCase": "Signal that a headline opens a project.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Hover",
+    "props": {
+      "variant": "underline-sweep",
+      "family": "pointer"
+    }
+  },
+  "prompt": "Create a responsive Underline Sweep example. An underline draws across a link. Scale a thin rule horizontally from its left edge on focus or hover. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

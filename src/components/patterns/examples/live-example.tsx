@@ -1,9 +1,13 @@
+import Pointer from "./pointer";
 import { useEffect, useRef, useState } from "react";
 import type { ComponentType } from "react";
 import type { ExampleProps } from "./types";
 import { families } from "@/lib/example-families";
 import Text from "./text";
-const components: Record<string, ComponentType<ExampleProps>> = { text: Text };
+const components: Record<string, ComponentType<ExampleProps>> = {
+  pointer: Pointer,
+  text: Text,
+};
 interface Props {
   family: string;
   variant: string;

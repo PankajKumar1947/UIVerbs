@@ -14,6 +14,10 @@
       "scroll": {
         "name": "Scroll",
         "intro": "Connect movement and progress to scrolling."
+      },
+      "hover": {
+        "name": "Hover",
+        "intro": "Explore pointer-driven movement, lighting and reveal effects."
       }
     }
   },

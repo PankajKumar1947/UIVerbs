@@ -1,0 +1,25 @@
+{
+  "name": "Background Inversion",
+  "category": "animations",
+  "subcategory": "hover",
+  "aliases": [
+    "reverse background"
+  ],
+  "tags": [
+    "hover",
+    "background",
+    "inversion"
+  ],
+  "description": "A purple tile darkens under the pointer.",
+  "howItWorks": "Interpolate the surface toward near-black while retaining the white label.",
+  "useCase": "Distinguish an active tile in an index.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Hover",
+    "props": {
+      "variant": "background-inversion",
+      "family": "pointer"
+    }
+  },
+  "prompt": "Create a responsive Background Inversion example. A purple tile darkens under the pointer. Interpolate the surface toward near-black while retaining the white label. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}
