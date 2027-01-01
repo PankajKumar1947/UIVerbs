@@ -1,0 +1,53 @@
+---
+import { Search, ArrowRight } from "lucide-react";
+interface Props {
+  landing?: boolean;
+}
+const { landing = false } = Astro.props;
+---
+
+<form
+  role="search"
+  action="/patterns/"
+  class:list={[
+    "flex items-center gap-3 border bg-background text-muted-foreground transition-shadow focus-within:border-brand/70 focus-within:ring-4 focus-within:ring-brand/10",
+    landing
+      ? "mx-auto h-16 w-full max-w-[560px] rounded-[20px] pr-2 pl-5 shadow-[0_6px_26px_#3421800d,0_2px_5px_#2008640a] max-sm:h-14 max-sm:pl-3.5"
+      : "h-12 w-full rounded-xl px-4 shadow-xs min-[1241px]:w-[min(41%,450px)]",
+  ]}
+>
+  <Search size={landing ? 22 : 19} className="shrink-0" strokeWidth={1.8} />
+  <input
+    id="search"
+    name="q"
+    class:list={[
+      "min-w-0 flex-1 text-foreground outline-none placeholder:text-muted-foreground",
+      landing ? "text-[16px] max-sm:text-sm" : "text-sm",
+    ]}
+    type="search"
+    placeholder={landing ? "Describe a UI effect…" : "Search patterns…"}
+    aria-label="Search patterns"
+  />
+  {landing ? (
+    <button
+      aria-label="Search the pattern library"
+      class="grid size-12 shrink-0 place-items-center rounded-[14px] bg-brand text-white transition-colors hover:bg-violet-700 max-sm:size-10 dark:text-black"
+    >
+      <ArrowRight size={22} />
+    </button>
+  ) : (
+    <kbd class="rounded-md border bg-muted px-1.5 py-0.5 font-sans text-xs max-[1021px]:hidden">
+      ⌘ K
+    </kbd>
+  )}
+</form>
+<script>
+  const input = document.querySelector<HTMLInputElement>("#search")!;
+  window.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      input.focus();
+      input.select();
+    }
+  });
+</script>

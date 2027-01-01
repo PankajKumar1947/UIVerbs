@@ -1,0 +1,58 @@
+{
+  "animations": {
+    "name": "Animations",
+    "intro": "Explore how movement responds to scrolling, hovering and clicks.",
+    "subcategories": {
+      "3d": {
+        "name": "3D",
+        "intro": "Pull objects apart and explore depth in a flat interface."
+      },
+      "text": {
+        "name": "Text",
+        "intro": "Reveal words one character at a time."
+      },
+      "scroll": {
+        "name": "Scroll",
+        "intro": "Connect movement and progress to scrolling."
+      }
+    }
+  },
+  "sections": {
+    "name": "Sections",
+    "intro": "Try complete layouts for landing pages and product sites.",
+    "subcategories": {
+      "hero": {
+        "name": "Hero",
+        "intro": "Give a landing page a focal point that responds to visitors."
+      }
+    }
+  },
+  "components": {
+    "name": "Components",
+    "intro": "Try individual controls and reusable interface elements.",
+    "subcategories": {
+      "buttons": {
+        "name": "Buttons",
+        "intro": "Explore how buttons react before and after a press."
+      },
+      "cards": {
+        "name": "Cards",
+        "intro": "Try different ways to browse a collection of cards."
+      }
+    }
+  },
+  "styles": {
+    "name": "Styles",
+    "intro": "Experiment with illustrations, colors and surface treatments.",
+    "subcategories": {
+      "illustration": {
+        "name": "Illustration",
+        "intro": "Adjust geometric artwork directly in the browser."
+      },
+      "backgrounds": {
+        "name": "Backgrounds",
+        "intro": "Shape the colors behind your content."
+      }
+    }
+  }
+}

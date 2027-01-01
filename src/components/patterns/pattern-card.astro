@@ -1,0 +1,57 @@
+---
+import { Bookmark, Copy } from "lucide-react";
+import Demo from "@/components/patterns/pattern-demo.astro";
+import { groups, patternUrl, categoryUrl, type Pattern } from "@/lib/catalog";
+interface Props {
+  p: Pattern;
+}
+const { p } = Astro.props;
+const terms = [
+  p.name,
+  p.category,
+  p.subcategory,
+  p.description,
+  ...p.tags,
+  ...p.aliases,
+]
+  .join(" ")
+  .toLowerCase();
+---
+
+<article
+  data-pattern={p.slug}
+  data-terms={terms}
+  data-group={p.category + "/" + p.subcategory}
+>
+  <Demo p={p} />
+  <div class="flex items-center px-0.5 pt-3.5 max-[631px]:pt-2.5">
+    <div class="mr-auto">
+      <h2 class="text-[18px] font-[650] tracking-[-0.025em]">
+        <a href={patternUrl(p)}>{p.name}</a>
+      </h2>
+      <a
+        class="text-[13px] font-medium text-muted-foreground"
+        href={categoryUrl(p.category, p.subcategory)}
+      >
+        {groups[p.category].name} <span class="mx-0.5">·</span>{" "}
+        {groups[p.category].subcategories[p.subcategory].name}
+      </a>
+    </div>
+    <button
+      class="icon-action transition-colors hover:text-brand"
+      data-copy={p.prompt}
+      title="Copy prompt"
+      aria-label={"Copy prompt for " + p.name}
+    >
+      <Copy />
+    </button>
+    <button
+      class="icon-action transition-colors hover:text-brand"
+      data-save={p.slug}
+      title="Save pattern"
+      aria-label={"Save " + p.name}
+    >
+      <Bookmark />
+    </button>
+  </div>
+</article>

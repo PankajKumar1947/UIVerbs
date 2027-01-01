@@ -1,0 +1,67 @@
+---
+import LibraryLayout from "@/layouts/library-layout.astro";
+import Demo from "@/components/patterns/pattern-demo.astro";
+import Gallery from "@/components/patterns/pattern-gallery.astro";
+import { patterns, groups, categoryUrl, type Pattern } from "@/lib/catalog";
+import { Bookmark, Copy } from "lucide-react";
+interface Props {
+  p: Pattern;
+}
+const { p } = Astro.props;
+const group = groups[p.category];
+const score = (q: typeof p) =>
+  Number(q.category === p.category) * 2 +
+  Number(q.subcategory === p.subcategory) * 3 +
+  q.tags.filter((t) => p.tags.includes(t)).length;
+const related = patterns
+  .filter((q) => q !== p && q.slug !== p.slug)
+  .sort((a, b) => score(b) - score(a))
+  .slice(0, 3);
+---
+
+<LibraryLayout
+  title={p.name + " – Live Demo & AI Prompt | UIVerbs"}
+  description={p.description}
+>
+  <nav class="mb-8 flex flex-wrap gap-2.5 text-sm text-muted-foreground [&_a]:after:ml-2 [&_a]:after:opacity-45 [&_a]:after:content-['/']">
+    <a href="/patterns/">Explore</a>
+    <a href={categoryUrl(p.category)}>{group.name}</a>
+    <a href={categoryUrl(p.category, p.subcategory)}>
+      {group.subcategories[p.subcategory].name}
+    </a>
+    {p.name}
+  </nav>
+  <div class="detail grid items-center gap-6 min-[1241px]:grid-cols-[1.3fr_1fr] min-[1241px]:gap-[4%] [&_p]:mt-2.5 [&_p]:text-muted-foreground">
+    <Demo p={p} />
+    <section>
+      <h1 class="text-[clamp(30px,3vw,42px)] leading-[1.12] font-[650] tracking-[-0.045em]">
+        {p.name}
+      </h1>
+      <p>
+        {p.description} {p.useCase}
+      </p>
+      <h2 class="mt-5.5 text-[17px] font-semibold tracking-tight">AI prompt</h2>
+      <p class="rounded-2xl border bg-muted/50 p-5 text-[15px] leading-relaxed">
+        {p.prompt}
+      </p>
+      <div class="mt-5.5 flex items-center gap-3">
+        <button
+          class="flex items-center gap-2 rounded-full bg-foreground px-4 py-2.5 text-sm font-medium text-background [&_svg]:size-4.5"
+          data-copy={p.prompt}
+        >
+          <Copy />
+          Copy prompt
+        </button>
+        <button
+          class="icon-action"
+          data-save={p.slug}
+          aria-label="Save pattern"
+        >
+          <Bookmark />
+        </button>
+      </div>
+    </section>
+  </div>
+  <h2 class="mt-15 text-2xl font-semibold tracking-tight">More patterns</h2>
+  <Gallery items={related} />
+</LibraryLayout>

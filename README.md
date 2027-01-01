@@ -1,27 +1,15 @@
-# Astro Starter Kit: Minimal
+# UIVerbs
 
-```sh
-pnpm create astro@latest -- --template minimal
-```
+## Project structure
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Use kebab-case filenames and PascalCase component names in Astro templates. Keep the root of `src/components/` free of individual files.
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- `src/layouts/` contains page layouts.
+- `src/components/shared/` contains reusable controls and site navigation.
+- `src/components/home/` and `src/components/patterns/` contain feature-specific components.
+- `src/components/ui/` contains shadcn primitives.
+- `src/pages/` defines routes using Astro's filename conventions.
+- `src/lib/` contains catalog helpers and demo behavior.
 
 Any static assets, like images, can be placed in the `public/` directory.
 
@@ -41,3 +29,9 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## UIVerbs deployment
+
+Set `SITE_URL` to the public HTTPS origin before running `pnpm build`. Cloudflare Pages can also supply `CF_PAGES_URL`. Without either value the build omits absolute canonical links and the sitemap so local URLs never enter the search index through these tags.
+
+Pattern entries live in `content/patterns/`. Use an existing demo identifier from `src/lib/catalog.ts` or add a corresponding implementation in `src/components/patterns/pattern-demo.astro` and `src/lib/demos.ts`. The filename determines the permanent pattern URL.

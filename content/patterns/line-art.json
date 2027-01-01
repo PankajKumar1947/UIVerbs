@@ -1,0 +1,14 @@
+{
+  "name": "Line Art",
+  "category": "styles",
+  "subcategory": "illustration",
+  "aliases": ["spirograph", "line drawing", "generative art"],
+  "tags": ["stroke", "width", "geometric", "svg"],
+  "description": "Drag horizontally to change the stroke weight of a looping geometric drawing.",
+  "useCase": "Use this to tune a decorative graphic for a poster or hero.",
+  "demo": {
+    "component": "Lines",
+    "instruction": "Drag"
+  },
+  "prompt": "Draw a ring of overlapping rotated ellipses as a continuous-looking black line sculpture on pale pink. Allow horizontal drag and arrow keys to adjust line weight from fine to bold. Keep the drawing centered at every viewport size."
+}

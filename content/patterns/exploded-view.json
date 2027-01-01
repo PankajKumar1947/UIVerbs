@@ -1,0 +1,14 @@
+{
+  "name": "Exploded View",
+  "category": "animations",
+  "subcategory": "3d",
+  "aliases": ["layers separate", "product comes apart", "floating layers"],
+  "tags": ["stack", "purple", "glass", "isometric", "hover"],
+  "description": "Three translucent plates float apart to reveal the layers of a single object.",
+  "useCase": "Use this to explain a product assembly or software stack.",
+  "demo": {
+    "component": "Layers",
+    "instruction": "Hover"
+  },
+  "prompt": "Build three rounded square plates in an isometric stack on a lavender background. Use translucent violet glass, bright beveled rims and a soft shadow. On hover or focus, lift the top plate and lower the bottom one over 450ms. Let tap or Enter toggle the spread. Keep the center anchored and remove transitions for reduced motion."
+}

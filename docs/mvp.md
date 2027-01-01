@@ -17,7 +17,8 @@ Classify by what the prompt delivers. A reusable stacking effect belongs under *
 
 ## 2. Browse, try, copy
 
-- **Home** opens directly into search, category navigation and a responsive preview grid. Each card includes a live demo, name and interaction cue such as “Scroll to try”.
+- **Home** introduces UIVerbs with live examples, featured patterns and a link to the library.
+- **Library** combines search and a responsive preview grid with a sidebar for categories, subcategories and saved patterns. On mobile, use the Browse categories toggle. Each card includes a live demo, name and interaction cue such as “Scroll to try”.
 - **Search** matches names, aliases, plain-language descriptions and tags. Filter by category and subcategory. Searching “line fills as I scroll” should surface Timeline Fill.
 - **Pattern page** shows the same interactive demo at full size, a short explanation, when to use it, a visible prompt with a Copy button and related patterns. Confirm a successful copy. Let people replay motion and try scroll effects on touchscreens.
 
@@ -55,11 +56,13 @@ Each entry names a registered demo component. Use JSON properties to create vari
 
 | Page | Example URL |
 | --- | --- |
-| Category | `/animations/` |
-| Subcategory | `/animations/scroll/` |
-| Pattern | `/patterns/timeline-fill/` |
+| Landing page | `/` |
+| Library | `/patterns/` |
+| Category | `/patterns/animation/`, `/patterns/sections/`, `/patterns/components/`, `/patterns/styles/` |
+| Subcategory | `/patterns/animation/scroll/` |
+| Pattern | `/patterns/animation/timeline-fill/` |
 
-Keep pattern URLs independent of categories so reorganizing the library won’t break links. Give each category and subcategory a useful introduction and direct links to its patterns.
+Keep pattern URLs independent of subcategories. A category change requires a redirect from the previous URL. Reserve subcategory slugs within each category. Give each category and subcategory a useful introduction and direct links to its patterns.
 
 - Generate static HTML with a unique title, one H1, description, breadcrumbs, prompt and related links. For example, use “Timeline Fill on Scroll – Live Demo & AI Prompt | UIVerbs” for the demo above.
 - Generate canonical URLs and an XML sitemap. Keep search results, filter combinations and alias variants out of the index.

@@ -1,0 +1,14 @@
+{
+  "name": "Spinning Globe Hero",
+  "category": "sections",
+  "subcategory": "hero",
+  "aliases": ["globe spin", "rotating earth"],
+  "tags": ["3d", "globe", "world", "wireframe", "network"],
+  "description": "Drag a glowing wireframe globe to rotate it across a star field.",
+  "useCase": "Use this as the focal point of a global network landing page.",
+  "demo": {
+    "component": "Globe",
+    "instruction": "Drag"
+  },
+  "prompt": "Build a dark navy hero with a luminous cyan wireframe globe tilted on its axis. Draw latitude and longitude lines with glowing nodes against sparse stars. Rotate slowly until dragged, support arrow keys and provide a pause control. Start paused for reduced motion."
+}

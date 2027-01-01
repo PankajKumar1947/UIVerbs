@@ -1,0 +1,14 @@
+{
+  "name": "Mesh Gradient",
+  "category": "styles",
+  "subcategory": "backgrounds",
+  "aliases": ["moving colors", "gradient blur"],
+  "tags": ["aurora", "color", "mesh", "background"],
+  "description": "Move the center of a blended color field with a drag.",
+  "useCase": "Use this to experiment with the background of a hero section.",
+  "demo": {
+    "component": "Mesh",
+    "instruction": "Drag"
+  },
+  "prompt": "Layer soft radial gradients of apricot, pink, lavender and cobalt. Move the warm focal point with pointer drag or arrow keys. Fill the container edge to edge without hard color stops."
+}

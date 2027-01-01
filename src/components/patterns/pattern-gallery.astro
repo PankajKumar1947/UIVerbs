@@ -1,0 +1,22 @@
+---
+import Card from "@/components/patterns/pattern-card.astro";
+import type { Pattern } from "@/lib/catalog";
+interface Props {
+  items: Pattern[];
+  featured?: boolean;
+}
+const { items, featured } = Astro.props;
+---
+
+<div
+  class:list={[
+    "my-6 grid gap-x-5.5 gap-y-8 max-[631px]:mt-4.5 max-[631px]:gap-y-6.5",
+    featured
+      ? "min-[801px]:grid-cols-3"
+      : "min-[631px]:grid-cols-2 min-[1241px]:grid-cols-3",
+  ]}
+>
+  {items.map((p) => (
+    <Card p={p} />
+  ))}
+</div>

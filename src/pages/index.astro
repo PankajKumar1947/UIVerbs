@@ -1,17 +1,47 @@
 ---
-import "../styles/global.css";
+import Shell from "@/layouts/base-layout.astro";
+import LandingHero from "@/components/home/landing-hero.astro";
+import Gallery from "@/components/patterns/pattern-gallery.astro";
+import { patterns, categoriesWithPatterns, categoryUrl } from "@/lib/catalog";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
+const featured = patterns.filter((p) =>
+  ["magnetic-button", "text-scramble", "line-art"].includes(p.slug),
+);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1 class="text-red-500 text-2xl uppercase">Astro</h1>
-	</body>
-</html>
+<Shell
+  title="UIVerbs – Interactive UI Patterns, Animations & AI Prompts"
+  description="Find the UI pattern you can’t name. Try live animations, components, design styles and page sections, then copy a prompt to build them with AI."
+>
+  <LandingHero />
+  <section>
+    <div class="flex items-center justify-between gap-2">
+      <h2 class="text-[clamp(22px,2vw,30px)] font-[660] tracking-[-0.04em]">
+        Featured patterns
+      </h2>
+      <a
+        class="flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors hover:bg-muted"
+        href="/patterns/"
+      >
+        View all <ArrowRight size={17} />
+      </a>
+    </div>
+    <Gallery featured items={featured} />
+  </section>
+  <section class="mt-17">
+    <h2 class="text-[clamp(22px,2vw,30px)] font-[660] tracking-[-0.04em]">
+      Browse by category
+    </h2>
+    <div class="mt-5 grid gap-3 min-[481px]:grid-cols-2 min-[801px]:gap-6 min-[1021px]:grid-cols-4">
+      {categoriesWithPatterns.map((c) => (
+        <a class="border-t py-5" href={categoryUrl(c.category)}>
+          <strong class="flex items-center justify-between gap-2 text-[19px] font-semibold tracking-[-0.035em]">
+            {c.name}
+            <ArrowUpRight size={19} />
+          </strong>
+          <p class="mt-2 text-[15px] text-muted-foreground">{c.intro}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Shell>

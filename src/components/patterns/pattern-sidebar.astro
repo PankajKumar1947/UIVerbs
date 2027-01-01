@@ -1,0 +1,99 @@
+---
+import {
+  categoriesWithPatterns,
+  categoryUrl,
+  sections,
+  patterns,
+} from "@/lib/catalog";
+import {
+  LayoutGrid,
+  Bookmark,
+  Orbit,
+  PanelsTopLeft,
+  Box,
+  Palette,
+  Layers,
+  PanelLeft,
+  ChevronDown,
+} from "lucide-react";
+const icons: Record<string, typeof Layers> = {
+  animations: Orbit,
+  sections: PanelsTopLeft,
+  components: Box,
+  styles: Palette,
+};
+const link =
+  "flex min-h-10 items-center gap-2.5 rounded-lg px-3 text-sm font-semibold hover:bg-muted aria-[current=page]:bg-brand/10 aria-[current=page]:text-brand aria-[current=page]:font-semibold";
+const active = (url: string) =>
+  Astro.url.pathname === url ? "page" : undefined;
+---
+
+<aside class="self-start [scrollbar-width:thin] [&_svg]:size-[17px] min-[801px]:sticky min-[801px]:top-4.5 min-[801px]:max-h-[calc(100vh-36px)] min-[801px]:overflow-auto min-[801px]:pr-5.5">
+  <button
+    id="browse"
+    class="peer flex h-11 w-full items-center gap-2.5 rounded-lg bg-muted px-3 text-sm font-medium min-[801px]:hidden"
+    aria-expanded="false"
+    aria-controls="library-nav"
+  >
+    <PanelLeft />
+    Browse categories
+    <ChevronDown className="ml-auto" />
+  </button>
+  <nav
+    id="library-nav"
+    class="max-[801px]:py-2.5 max-[801px]:peer-aria-[expanded=false]:hidden [&_small]:ml-auto [&_small]:text-muted-foreground [&>div+div]:mt-3"
+    aria-label="Pattern library"
+  >
+    <a class={link} href="/patterns/" aria-current={active("/patterns/")}>
+      <LayoutGrid />
+      All patterns<small>{patterns.length}</small>
+    </a>
+    <a class={link} href="/patterns/#saved">
+      <Bookmark />
+      Saved
+    </a>
+    <h2 class="mt-6 mb-2 px-3 text-[11px] font-bold tracking-[0.12em] text-muted-foreground uppercase">
+      Categories
+    </h2>
+    {categoriesWithPatterns.map((group) => {
+      const Icon = icons[group.category] || Layers;
+      const url = categoryUrl(group.category);
+      return (
+        <div>
+          <a class={link} href={url} aria-current={active(url)}>
+            <Icon />
+            {group.name}
+            <small>{group.items.length}</small>
+          </a>
+          {sections
+            .filter((s) => s.category === group.category && s.sub)
+            .map((s) => {
+              const href = categoryUrl(group.category, s.sub);
+              return (
+                <a
+                  class="flex min-h-8 items-center rounded-lg pl-10 text-sm text-muted-foreground hover:bg-muted aria-[current=page]:bg-brand/10 aria-[current=page]:text-brand aria-[current=page]:font-semibold"
+                  href={href}
+                  aria-current={active(href)}
+                >
+                  {s.name}
+                </a>
+              );
+            })}
+        </div>
+      );
+    })}
+  </nav>
+</aside>
+<script>
+  const toggle = document.getElementById("browse")!;
+  const close = () => toggle.setAttribute("aria-expanded", "false");
+  toggle.onclick = () =>
+    toggle.setAttribute(
+      "aria-expanded",
+      String(toggle.getAttribute("aria-expanded") !== "true"),
+    );
+  document.getElementById("library-nav")!.onclick = close;
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") close();
+  });
+</script>

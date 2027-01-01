@@ -1,0 +1,393 @@
+---
+import {
+  MousePointer2,
+  ArrowUpRight,
+  Hand,
+  Mouse,
+  MousePointerClick,
+  Pause,
+  Play,
+} from "lucide-react";
+import type { Pattern } from "@/lib/catalog";
+
+interface Props {
+  p: Pattern;
+  href?: string;
+  floating?: boolean;
+}
+const { p, href, floating } = Astro.props;
+const Surface = href ? "a" : "button";
+const { component: id, instruction } = p.demo;
+const Cue =
+  instruction === "Drag"
+    ? Hand
+    : instruction === "Scroll"
+      ? Mouse
+      : instruction === "Click"
+        ? MousePointerClick
+        : MousePointer2;
+const badge =
+  "absolute top-[13px] z-2 flex h-[25px] items-center justify-center gap-1 rounded-full text-[11px] font-medium tracking-normal backdrop-blur-[10px] [&_svg]:size-[13px]";
+const surface =
+  "absolute inset-0 size-full rounded-[inherit] -outline-offset-4";
+const pill =
+  "flex items-center gap-[3cqw] px-[6.3cqw] py-[4.2cqw] text-[4.6cqw] font-semibold tracking-[-0.035em] text-white";
+const slider = ["Lines", "Mesh", "Globe"].includes(id);
+---
+
+<div
+  data-demo={id}
+  class:list={[
+    "stage @container relative isolate aspect-[1.56] select-none rounded-[17px] text-[#17171b]",
+    id,
+    floating ? "bg-none!" : "overflow-hidden",
+    {
+      "bg-[#ffccdf]": id === "Lines",
+      "bg-[#c0f6df]": id === "Ripple",
+      "bg-[#222226] text-white!": id === "Timeline",
+    },
+  ]}
+>
+  {!floating && (
+    <div
+      class:list={[
+        badge,
+        "hint pointer-events-none left-[13px] px-[9px]",
+        ["Globe", "Timeline", "Scramble"].includes(id)
+          ? "bg-white/10 text-white"
+          : "bg-white/65",
+      ]}
+    >
+      <Cue />
+      <span>{instruction}</span>
+      {instruction === "Hover" && <span class="tap">Tap</span>}
+    </div>
+  )}
+  {id === "Timeline" ? (
+    <div
+      class:list={[
+        surface,
+        "track overflow-auto pt-[14cqw] pr-[13cqw] pb-[16cqw] pl-[17cqw] [scrollbar-width:thin]",
+      ]}
+      style={{ "--fill-color": p.demo.props?.accent }}
+      tabindex="0"
+      role="region"
+      aria-label="Scroll through project stages"
+    >
+      <div class="relative flex min-h-[62cqw] flex-col justify-between gap-[15cqw]">
+        {["Research", "Wireframes", "Visual design", "Handoff"]
+          .slice(0, p.demo.props?.steps ?? 4)
+          .map((label, i) => (
+            <p class="relative flex h-[6cqw] items-center justify-between pl-[6cqw] text-[4.6cqw] font-[550]">
+              <i></i>
+              {label}
+              <small class="text-[3cqw] text-[#aaa]">0{i + 1}</small>
+            </p>
+          ))}
+      </div>
+    </div>
+  ) : (
+    <Surface
+      href={href}
+      class:list={[
+        surface,
+        "surface grid place-items-center",
+        slider && "cursor-grab touch-pan-y active:cursor-grabbing",
+        floating && id === "Magnet" && "rotate-10",
+      ]}
+      aria-label={
+        href
+          ? "Get started with patterns"
+          : p.name + " — " + instruction + (slider ? " or use arrow keys" : "")
+      }
+    >
+      {id === "Layers" && (
+        <span
+          class:list={[
+            "plates relative aspect-square w-[47%] drop-shadow-[0_5cqw_3cqw_#5422d84d]",
+            floating && "scale-110",
+          ]}
+        >
+          {[0, 1, 2].map(() => (
+            <i></i>
+          ))}
+        </span>
+      )}
+      {id === "Scramble" && (
+        <span class="word flex items-center gap-[2cqw] text-[11.5cqw] tracking-[-0.065em] text-white">
+          <b class="w-[49cqw] font-semibold whitespace-nowrap">Scramble</b>
+          <svg
+            class="w-[10cqw] fill-[#c1ff50] transition-[rotate] duration-600"
+            viewBox="-50 -50 100 100"
+          >
+            {Array.from({ length: 8 }, (_, i) => (
+              <rect
+                x="-5"
+                y="-49"
+                width="10"
+                height="98"
+                transform={"rotate(" + i * 22.5 + ")"}
+              />
+            ))}
+          </svg>
+        </span>
+      )}
+      {id === "Magnet" && (
+        <>
+          <span
+            class:list={[
+              pill,
+              "pill rounded-full [&_svg]:size-[5.6cqw]",
+              floating && "scale-118",
+            ]}
+          >
+            Get started <ArrowUpRight />
+          </span>
+          <MousePointer2
+            className={
+              "pointer absolute size-[8cqw] fill-[#17171c] stroke-white stroke-[1.6] drop-shadow-[0_2px_3px_#27110250] " +
+              (floating
+                ? "left-[68%] top-[58%] scale-125"
+                : "left-[64%] top-[55%]")
+            }
+          />
+        </>
+      )}
+      {id === "Globe" && (
+        <canvas class="size-full" width="840" height="540"></canvas>
+      )}
+      {id === "Deck" && (
+        <span class="deck relative aspect-[1.24] w-[46%]">
+          {["#fff8aa", "#fffacf", "#fff4bf"].map((sun, i) => (
+            <span
+              style={{
+                background: [
+                  "linear-gradient(#1482a2,#a4f1ce 68%)",
+                  "linear-gradient(#7a65ef,#ffc5cd 72%)",
+                  "linear-gradient(#ff7262,#ffce72 66%)",
+                ][i],
+              }}
+            >
+              <svg
+                class="size-full"
+                viewBox="0 0 200 150"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <circle cx={54 + 42 * i} cy={48 + i * 3} r="26" fill={sun} />
+                <path
+                  d="M0 76L15 71 30 76 54 66 62 66 83 54 94 64 100 63 116 76 127 72 132 73 147 65 175 75 200 57V150H0Z"
+                  fill={["#38a299", "#9a73c2", "#f56e50"][i]}
+                />
+                <path
+                  d="M0 58L18 76 40 79 49 86 59 86 88 99 113 97 128 90 141 92 174 74 200 69V150H0Z"
+                  fill={["#176675", "#5751a6", "#ab3856"][i]}
+                />
+                <path
+                  d="M0 82L20 85 39 94 55 96 75 107 88 110 104 119 121 112 151 102 179 84 200 80V150H0Z"
+                  fill={["#10435a", "#3c3188", "#612750"][i]}
+                />
+                <path
+                  d="M0 96Q38 105 91 133L112 127 145 117 200 94V150H0Z"
+                  fill="#211638"
+                />
+                <path
+                  d="M34 34q4-2 7 2 3-5 8-4M54 27q3-1 5 1 2-3 6-3"
+                  stroke="#352138"
+                  stroke-width="1.6"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+          ))}
+        </span>
+      )}
+      {id === "Lines" && (
+        <svg
+          class="drawing w-[70%] fill-none stroke-[#331127] stroke-[1.05]"
+          viewBox="-125 -125 250 250"
+        >
+          {Array.from({ length: 55 }, (_, i) => (
+            <ellipse
+              rx="75"
+              ry="33"
+              cx="31"
+              transform={"rotate(" + (i * 360) / 55 + ") rotate(35 31 0)"}
+            />
+          ))}
+        </svg>
+      )}
+      {id === "Ripple" && (
+        <span
+          class:list={[
+            pill,
+            "press relative overflow-hidden rounded-[3cqw] bg-[#152a26]",
+          ]}
+        >
+          Press me
+        </span>
+      )}
+    </Surface>
+  )}
+  {id === "Globe" && (
+    <button
+      class:list={[
+        badge,
+        "pause right-3 w-7 bg-white/10 text-white [&:not(.paused)_svg+svg]:hidden [&.paused_svg:first-child]:hidden",
+      ]}
+      aria-label="Pause globe"
+    >
+      <Pause />
+      <Play />
+    </button>
+  )}
+</div>
+<script src="../../lib/demos.ts"></script>
+
+<style>
+  .Layers {
+    background:
+      radial-gradient(ellipse at 40% 20%, #eeeaff, transparent 65%),
+      linear-gradient(145deg, #dbd7ff, #b6a4fb);
+  }
+  .plates i {
+    position: absolute;
+    inset: 11%;
+    transform: scaleY(0.55) rotate(45deg);
+    border-radius: 17%;
+    background: linear-gradient(145deg, #7642fdaa, #4513f8d6);
+    box-shadow:
+      inset 0 0 2cqw #ffffff80,
+      0 0 0 0.32cqw #e6d7ff,
+      0.5cqw 0.5cqw 0.1cqw #8153fe,
+      1cqw 1cqw 0.1cqw #5514ec,
+      1.3cqw 1.3cqw 0.2cqw #3800da;
+    translate: 0 9cqw;
+    transition: translate 0.45s cubic-bezier(0.2, 0.75, 0.3, 1);
+  }
+  .plates i:nth-child(2) {
+    translate: 0 0;
+    background: linear-gradient(140deg, #d5caff99, #6d35ffcc);
+  }
+  .plates i:last-child {
+    translate: 0 -9cqw;
+    background: linear-gradient(120deg, #fff9, #ae8aff99 50%, #ffffff70);
+    box-shadow:
+      inset 0 0 3cqw #fff9,
+      0 0 0 0.35cqw #fff,
+      0.5cqw 0.5cqw #ccbaff,
+      1cqw 1cqw #8954ff,
+      1.25cqw 1.25cqw 0.3cqw #6434fc;
+  }
+  .Layers :is(.spread, :focus-visible) .plates i:first-child {
+    translate: 0 15cqw;
+  }
+  .Layers :is(.spread, :focus-visible) .plates i:last-child {
+    translate: 0 -15cqw;
+  }
+  .Scramble {
+    background: radial-gradient(ellipse at bottom, #202122, #101113 78%);
+  }
+  .Magnet {
+    background:
+      radial-gradient(ellipse at 36% 30%, #fff4db, transparent 75%),
+      linear-gradient(135deg, #ffe7cb, #ffb88f);
+  }
+  .pill {
+    background: linear-gradient(#ff812e, #fa4904);
+    box-shadow:
+      inset 0 0.45cqw 0.45cqw #ffbe83,
+      inset 0 -0.6cqw 0.5cqw #e74200,
+      0 2.6cqw 5cqw #fa490454,
+      0 0.45cqw #cd4209;
+    transition: translate 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.5);
+  }
+  .Magnet:hover :global(.pointer) {
+    opacity: 0;
+  }
+  .Globe {
+    background: radial-gradient(
+      ellipse at 50% 60%,
+      #123d71,
+      #06142e 55%,
+      #030918
+    );
+    color: white;
+  }
+  .Deck {
+    background: linear-gradient(130deg, #f2f3f7, #d9dce4);
+  }
+  .deck span {
+    position: absolute;
+    inset: 0;
+    border: 1.3cqw solid white;
+    border-radius: 2.8cqw;
+    box-shadow: 0 2cqw 4cqw #11133736;
+    overflow: hidden;
+    transition: transform 0.45s;
+  }
+  .deck span:nth-child(1) {
+    transform: rotate(-15deg) translate(-15%, -3%);
+  }
+  .deck span:nth-child(2) {
+    transform: rotate(14deg) translate(16%, -3%);
+  }
+  .deck span:nth-child(3) {
+    transform: translateY(6%);
+  }
+  .Mesh {
+    background:
+      radial-gradient(
+        ellipse at var(--x, 32%) var(--y, 55%),
+        #ffdc90,
+        transparent 48%
+      ),
+      radial-gradient(ellipse at 65% 80%, #ff669e, transparent 55%),
+      linear-gradient(125deg, #ffb4cf, #a797ff, #2149ef);
+  }
+  .press :global(i) {
+    width: 200%;
+    aspect-ratio: 1;
+    position: absolute;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: #fff6;
+  }
+  .track > div {
+    background: linear-gradient(
+        var(--fill-color, #b8e635) var(--fill, 0%),
+        #45454a 0
+      )
+      left center / 3px 100% no-repeat;
+  }
+  .track i {
+    position: absolute;
+    width: 4cqw;
+    aspect-ratio: 1;
+    left: calc(1.5px - 2cqw);
+    border-radius: 100%;
+    background: #595960;
+    box-shadow: 0 0 0 1cqw #222226;
+  }
+  .track .lit i,
+  .track p:first-child i {
+    background: var(--fill-color, #b8e635);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stage * {
+      transition: none !important;
+    }
+  }
+  .hint .tap {
+    display: none;
+  }
+  @media (hover: none) {
+    .hint:has(.tap) span:first-of-type {
+      display: none;
+    }
+    .hint .tap {
+      display: inline;
+    }
+  }
+</style>

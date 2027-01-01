@@ -1,0 +1,78 @@
+---
+import Brand from "./brand.astro";
+import { Bookmark, Moon, Sun, X, ArrowUpRight } from "lucide-react";
+---
+
+<header class="border-b">
+  <nav class="page-width flex h-[74px] items-center gap-6.5 text-sm font-medium max-[631px]:h-[62px] max-[631px]:gap-3 [&_svg]:size-4.5 [&_svg]:stroke-[1.8]">
+    <Brand />
+    <button
+      id="help"
+      class="ml-auto font-medium hover:text-brand max-sm:hidden"
+    >
+      How it works
+    </button>
+    <a
+      href="/patterns/#saved"
+      id="saved"
+      class="ml-auto flex items-center gap-2 sm:ml-0 max-[541px]:gap-0 max-[541px]:text-[0px]"
+    >
+      <Bookmark />
+      Saved
+    </a>
+    <button
+      class="icon-action -mx-2 max-sm:mx-0"
+      id="theme"
+      aria-label="Toggle dark mode"
+    >
+      <Moon className="dark:hidden" />
+      <Sun className="hidden dark:block" />
+    </button>
+    <a
+      href="/patterns/"
+      class="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-3 font-semibold text-background transition-colors hover:bg-brand hover:text-white max-sm:px-3 max-sm:py-2.5 max-sm:text-xs"
+    >
+      <span class="max-sm:hidden">Explore patterns</span>
+      <span class="sm:hidden">Patterns</span>
+      <ArrowUpRight />
+    </a>
+  </nav>
+</header>
+<dialog
+  id="guide"
+  class="m-auto w-[min(92%,460px)] rounded-[20px] bg-background p-7.5 text-foreground backdrop:bg-black/40 [&_p]:mt-2.5 [&_p]:text-muted-foreground"
+>
+  <form method="dialog">
+    <button class="icon-action float-right" aria-label="Close">
+      <X />
+    </button>
+  </form>
+  <h2 class="text-2xl font-semibold tracking-tight">How it works</h2>
+  <p>
+    Search for what you remember, like “letters shuffle” or “button follows my
+    mouse”.
+  </p>
+  <p>
+    Try the demo directly. Select its name to open the full example and read the
+    prompt.
+  </p>
+  <p>
+    Copy the prompt into your coding assistant, or bookmark the pattern to save
+    it in this browser.
+  </p>
+</dialog>
+<script>
+  document
+    .querySelectorAll<HTMLElement>("#help,[data-guide]")
+    .forEach(
+      (btn) =>
+        (btn.onclick = () =>
+          document.querySelector<HTMLDialogElement>("#guide")!.showModal()),
+    );
+  document.getElementById("theme")!.onclick = () => {
+    const dark = document.documentElement.classList.toggle("dark");
+    try {
+      localStorage.theme = dark ? "dark" : "light";
+    } catch {}
+  };
+</script>

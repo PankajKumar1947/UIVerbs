@@ -1,0 +1,26 @@
+---
+import Library from "@/components/patterns/pattern-library.astro";
+import PatternDetail from "@/components/patterns/pattern-detail.astro";
+import { libraryPages, patterns, patternUrl } from "@/lib/catalog";
+export function getStaticPaths() {
+  const params = (url: string) => ({
+    path: url.slice("/patterns/".length, -1),
+  });
+  return [
+    ...libraryPages
+      .slice(1)
+      .map((page) => ({ params: params(page.url), props: { page } })),
+    ...patterns.map((pattern) => ({
+      params: params(patternUrl(pattern)),
+      props: { pattern },
+    })),
+  ];
+}
+const props = Astro.props;
+---
+
+{props.pattern ? (
+  <PatternDetail p={props.pattern} />
+) : (
+  <Library {...props.page} />
+)}
