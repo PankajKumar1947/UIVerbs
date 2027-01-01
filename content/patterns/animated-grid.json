@@ -1,0 +1,26 @@
+{
+  "name": "Animated Grid",
+  "category": "styles",
+  "subcategory": "backgrounds",
+  "aliases": [
+    "moving lattice"
+  ],
+  "tags": [
+    "backgrounds",
+    "move · pause",
+    "animated",
+    "grid"
+  ],
+  "description": "A drifting grid slides underneath a bright focal point.",
+  "howItWorks": "Adjust line spacing and steer the grid with the pointer or arrows.",
+  "useCase": "Frame technical content.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Move · Pause",
+    "props": {
+      "variant": "animated-grid",
+      "family": "stylebg"
+    }
+  },
+  "prompt": "Build a responsive Animated Grid pattern. A drifting grid slides underneath a bright focal point. Adjust line spacing and steer the grid with the pointer or arrows. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

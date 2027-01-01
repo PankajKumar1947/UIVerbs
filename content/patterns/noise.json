@@ -1,0 +1,25 @@
+{
+  "name": "Noise",
+  "category": "styles",
+  "subcategory": "backgrounds",
+  "aliases": [
+    "grain texture"
+  ],
+  "tags": [
+    "backgrounds",
+    "adjust",
+    "noise"
+  ],
+  "description": "A fine noise layer breaks up a smooth gradient.",
+  "howItWorks": "Adjust the opacity of procedural turbulence and move the color center.",
+  "useCase": "Add texture behind bold typography.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Adjust",
+    "props": {
+      "variant": "noise",
+      "family": "stylebg"
+    }
+  },
+  "prompt": "Build a responsive Noise pattern. A fine noise layer breaks up a smooth gradient. Adjust the opacity of procedural turbulence and move the color center. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Floating Orbs",
+  "category": "styles",
+  "subcategory": "backgrounds",
+  "aliases": [
+    "bubble field"
+  ],
+  "tags": [
+    "backgrounds",
+    "move · pause",
+    "floating",
+    "orbs"
+  ],
+  "description": "Translucent circles float along offset paths.",
+  "howItWorks": "Move the group origin and increase the number of orbs.",
+  "useCase": "Add gentle movement to a product hero.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Move · Pause",
+    "props": {
+      "variant": "floating-orbs",
+      "family": "stylebg"
+    }
+  },
+  "prompt": "Build a responsive Floating Orbs pattern. Translucent circles float along offset paths. Move the group origin and increase the number of orbs. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

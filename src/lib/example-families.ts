@@ -1,5 +1,14 @@
 // Registered demo variants. Each JSON entry selects a family and a variant.
 export const families: Record<string, string[]> = {
+  stylebg: [
+    "aurora",
+    "noise",
+    "background-blur",
+    "animated-grid",
+    "particle-field",
+    "floating-orbs",
+    "wireframe",
+  ],
   styleart: ["flat-cartoon", "soft-3d", "isometric", "grainy-illustration"],
   styleui: [
     "glassmorphism",

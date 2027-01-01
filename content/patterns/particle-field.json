@@ -1,0 +1,26 @@
+{
+  "name": "Particle Field",
+  "category": "styles",
+  "subcategory": "backgrounds",
+  "aliases": [
+    "starfield"
+  ],
+  "tags": [
+    "backgrounds",
+    "move · pause",
+    "particle",
+    "field"
+  ],
+  "description": "A field of tiny dots flows around a movable center.",
+  "howItWorks": "Orbit particles around a pointer controlled origin and vary the count.",
+  "useCase": "Illustrate distributed activity.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Move · Pause",
+    "props": {
+      "variant": "particle-field",
+      "family": "stylebg"
+    }
+  },
+  "prompt": "Build a responsive Particle Field pattern. A field of tiny dots flows around a movable center. Orbit particles around a pointer controlled origin and vary the count. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

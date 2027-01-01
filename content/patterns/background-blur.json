@@ -1,0 +1,26 @@
+{
+  "name": "Background Blur",
+  "category": "styles",
+  "subcategory": "backgrounds",
+  "aliases": [
+    "frosted background"
+  ],
+  "tags": [
+    "backgrounds",
+    "move",
+    "background",
+    "blur"
+  ],
+  "description": "A pair of overlapping shapes diffuse into a soft backdrop.",
+  "howItWorks": "Move a color shape and tune the blur radius behind sharp text.",
+  "useCase": "Separate foreground content from decorative shapes.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Move",
+    "props": {
+      "variant": "background-blur",
+      "family": "stylebg"
+    }
+  },
+  "prompt": "Build a responsive Background Blur pattern. A pair of overlapping shapes diffuse into a soft backdrop. Move a color shape and tune the blur radius behind sharp text. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

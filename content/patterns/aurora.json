@@ -1,0 +1,25 @@
+{
+  "name": "Aurora",
+  "category": "styles",
+  "subcategory": "backgrounds",
+  "aliases": [
+    "northern lights"
+  ],
+  "tags": [
+    "backgrounds",
+    "move",
+    "aurora"
+  ],
+  "description": "Overlapping radial gradients form ribbons of colored light.",
+  "howItWorks": "Move the focal point and tune the spread of the glow.",
+  "useCase": "Create a soft ambient hero.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Move",
+    "props": {
+      "variant": "aurora",
+      "family": "stylebg"
+    }
+  },
+  "prompt": "Build a responsive Aurora pattern. Overlapping radial gradients form ribbons of colored light. Move the focal point and tune the spread of the glow. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

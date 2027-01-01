@@ -1,0 +1,25 @@
+{
+  "name": "Wireframe",
+  "category": "styles",
+  "subcategory": "backgrounds",
+  "aliases": [
+    "wire mesh"
+  ],
+  "tags": [
+    "backgrounds",
+    "move · pause",
+    "wireframe"
+  ],
+  "description": "A rotating mesh of elliptical rings forms a wire sculpture.",
+  "howItWorks": "Steer the center of rotation and vary the number of rings.",
+  "useCase": "Create a geometric backdrop.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Move · Pause",
+    "props": {
+      "variant": "wireframe",
+      "family": "stylebg"
+    }
+  },
+  "prompt": "Build a responsive Wireframe pattern. A rotating mesh of elliptical rings forms a wire sculpture. Steer the center of rotation and vary the number of rings. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}
