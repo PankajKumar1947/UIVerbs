@@ -1,0 +1,27 @@
+{
+  "name": "Horizontal Project Reel",
+  "category": "sections",
+  "subcategory": "portfolio",
+  "aliases": [
+    "horizontal gallery"
+  ],
+  "tags": [
+    "portfolio",
+    "browse",
+    "horizontal",
+    "project",
+    "reel"
+  ],
+  "description": "A scrollable row frames a series of project posters.",
+  "howItWorks": "Snap horizontally between posters and open one without losing the rail position.",
+  "useCase": "Browse a project archive.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Browse",
+    "props": {
+      "variant": "horizontal-project-reel",
+      "family": "portfolio"
+    }
+  },
+  "prompt": "Build a responsive Horizontal Project Reel pattern. A scrollable row frames a series of project posters. Snap horizontally between posters and open one without losing the rail position. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

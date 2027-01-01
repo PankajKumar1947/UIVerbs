@@ -1,3 +1,4 @@
+import Portfolio from "./portfolio";
 import Proof from "./proof";
 import Reviews from "./reviews";
 import Pricing from "./pricing";
@@ -12,6 +13,7 @@ import type { ExampleProps } from "./types";
 import { families } from "@/lib/example-families";
 import Text from "./text";
 const components: Record<string, ComponentType<ExampleProps>> = {
+  portfolio: Portfolio,
   proof: Proof,
   reviews: Reviews,
   pricing: Pricing,

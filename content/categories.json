@@ -64,6 +64,10 @@
       "social-proof": {
         "name": "Social Proof",
         "intro": "Show partner logos and product milestones."
+      },
+      "portfolio": {
+        "name": "Portfolio",
+        "intro": "Filter projects and inspect individual works."
       }
     }
   },
