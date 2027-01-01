@@ -35,6 +35,13 @@ const motion: Partial<Record<Effect, string>> = {
 };
 export function settingsFor(demo: Pattern["demo"]): Setting[] {
   switch (demo.component) {
+    case "Example":
+      return [
+        demo.props.family.startsWith("style")
+          ? range("level", "Intensity", 10, 100, 60, "%")
+          : duration(650),
+        range("hue", "Hue rotation", 0, 330, 0, "°", 15),
+      ];
     case "Scroll":
     case "Timeline": {
       const effect =

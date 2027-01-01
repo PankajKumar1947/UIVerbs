@@ -1,0 +1,27 @@
+{
+  "name": "Character Stagger",
+  "category": "animations",
+  "subcategory": "text",
+  "aliases": [
+    "letters drop in",
+    "letter cascade"
+  ],
+  "tags": [
+    "text",
+    "replay",
+    "character",
+    "stagger"
+  ],
+  "description": "Individual letters settle onto a common baseline.",
+  "howItWorks": "Drop each letter from above the line with a short delay after its neighbor.",
+  "useCase": "Animate a brand name.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Replay",
+    "props": {
+      "variant": "character-stagger",
+      "family": "text"
+    }
+  },
+  "prompt": "Build an editable letter-by-letter entrance with stable spacing. Drop each letter from above the line with a short delay after its neighbor. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

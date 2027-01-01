@@ -1,0 +1,27 @@
+{
+  "name": "Word Stagger",
+  "category": "animations",
+  "subcategory": "text",
+  "aliases": [
+    "one word at a time",
+    "word cascade"
+  ],
+  "tags": [
+    "text",
+    "replay",
+    "word",
+    "stagger"
+  ],
+  "description": "Words rise into view in reading order.",
+  "howItWorks": "Offset each word’s start time evenly across the first half of the entrance.",
+  "useCase": "Pace a short introduction.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Replay",
+    "props": {
+      "variant": "word-stagger",
+      "family": "text"
+    }
+  },
+  "prompt": "Create a rose display panel with a three-word headline and a staggered upward fade. Offset each word’s start time evenly across the first half of the entrance. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

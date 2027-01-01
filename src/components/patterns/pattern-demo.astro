@@ -8,6 +8,7 @@ import {
   Pause,
   Play,
 } from "lucide-react";
+import LiveExample from "./examples/live-example";
 import ScrollDemo from "@/components/patterns/scroll/scroll-demo.astro";
 import type { Pattern } from "@/lib/catalog";
 
@@ -37,7 +38,9 @@ const pill =
 const slider = ["Lines", "Mesh", "Globe"].includes(id);
 ---
 
-{p.demo.component === "Scroll" ? (
+{p.demo.component === "Example" ? (
+  <LiveExample client:visible {...p.demo.props} instruction={instruction} />
+) : p.demo.component === "Scroll" ? (
   <ScrollDemo
     effect={p.demo.props.effect}
     name={p.name}

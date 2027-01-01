@@ -1,0 +1,26 @@
+{
+  "name": "Typewriter",
+  "category": "animations",
+  "subcategory": "text",
+  "aliases": [
+    "typing effect",
+    "letters appear one at a time"
+  ],
+  "tags": [
+    "text",
+    "replay",
+    "typewriter"
+  ],
+  "description": "A phrase appears as a sequence of keystrokes.",
+  "howItWorks": "Reveal one character at a time while reserving the final word width and showing a caret.",
+  "useCase": "Simulate a terminal introduction.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Replay",
+    "props": {
+      "variant": "typewriter",
+      "family": "text"
+    }
+  },
+  "prompt": "Build a replayable typing sequence with an editable short phrase. Reveal one character at a time while reserving the final word width and showing a caret. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

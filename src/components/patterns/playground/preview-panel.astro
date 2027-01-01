@@ -15,7 +15,7 @@ interface Props {
   p: Pattern;
 }
 const { p } = Astro.props;
-const scroll = p.demo.instruction === "Scroll";
+const scroll = p.demo.component === "Scroll" || p.demo.component === "Timeline";
 const devices = [
   { label: "Desktop", Icon: Monitor },
   { label: "Tablet", Icon: Tablet },
@@ -110,6 +110,7 @@ const devices = [
   .frame[data-view="Mobile"] {
     max-width: min(80%, 390px);
   }
+  .frame :global([data-example]),
   .frame :global(.stage),
   .frame :global([data-window]) {
     border-radius: 0;

@@ -1,3 +1,4 @@
+import { families } from "./example-families";
 import categories from "../../content/categories.json";
 import { effects } from "./scroll-effects";
 import { z } from "astro/zod";
@@ -29,6 +30,16 @@ const schema = z.object({
   aliases: z.array(text),
   tags: z.array(text),
   demo: z.discriminatedUnion("component", [
+    z.strictObject({
+      component: z.literal("Example"),
+      instruction: text,
+      props: z
+        .strictObject({ family: text, variant: text })
+        .refine(
+          (p) => families[p.family]?.includes(p.variant),
+          "Unknown example",
+        ),
+    }),
     z.strictObject({ component: z.enum(demos), instruction: text }),
     z.strictObject({
       component: z.literal("Timeline"),
@@ -50,6 +61,13 @@ function rank(p: Pattern) {
     return demos.length + effects.indexOf(p.demo.props.effect);
   if (p.demo.component === "Timeline")
     return demos.length + effects.indexOf("reading-progress") - 0.5;
+  if (p.demo.component === "Example")
+    return (
+      demos.length +
+      effects.length +
+      Object.keys(families).indexOf(p.demo.props.family) * 100 +
+      families[p.demo.props.family].indexOf(p.demo.props.variant)
+    );
   return demos.indexOf(p.demo.component);
 }
 export type Pattern = z.infer<typeof schema> & { slug: string };
