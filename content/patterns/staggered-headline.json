@@ -1,0 +1,26 @@
+{
+  "name": "Staggered Headline",
+  "category": "sections",
+  "subcategory": "hero",
+  "aliases": [
+    "line by line heading"
+  ],
+  "tags": [
+    "hero",
+    "replay",
+    "staggered",
+    "headline"
+  ],
+  "description": "Three headline lines rise in sequence.",
+  "howItWorks": "Delay each line by a fraction of the preceding line’s duration to create an overlapping entrance.",
+  "useCase": "Create a rhythmic opening message.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Replay",
+    "props": {
+      "variant": "staggered-headline",
+      "family": "hero"
+    }
+  },
+  "prompt": "Create a responsive Staggered Headline example. Three headline lines rise in sequence. Delay each line by a fraction of the preceding line’s duration to create an overlapping entrance. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

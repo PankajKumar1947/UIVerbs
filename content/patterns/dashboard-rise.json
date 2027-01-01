@@ -1,0 +1,26 @@
+{
+  "name": "Dashboard Rise",
+  "category": "sections",
+  "subcategory": "hero",
+  "aliases": [
+    "chart slides up"
+  ],
+  "tags": [
+    "hero",
+    "replay",
+    "dashboard",
+    "rise"
+  ],
+  "description": "A chart panel rises beneath a fixed headline.",
+  "howItWorks": "Move the chart panel upward from below the frame and ease into its resting position.",
+  "useCase": "Introduce an analytics tool.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Replay",
+    "props": {
+      "variant": "dashboard-rise",
+      "family": "hero"
+    }
+  },
+  "prompt": "Create a responsive Dashboard Rise example. A chart panel rises beneath a fixed headline. Move the chart panel upward from below the frame and ease into its resting position. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

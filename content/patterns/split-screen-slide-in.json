@@ -1,0 +1,28 @@
+{
+  "name": "Split Screen Slide-in",
+  "category": "sections",
+  "subcategory": "hero",
+  "aliases": [
+    "halves slide together"
+  ],
+  "tags": [
+    "hero",
+    "replay",
+    "split",
+    "screen",
+    "slide",
+    "in"
+  ],
+  "description": "Two halves enter from opposite sides.",
+  "howItWorks": "Translate the heading and artwork inward from opposite edges while fading them in.",
+  "useCase": "Pair an editorial statement with bold artwork.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Replay",
+    "props": {
+      "variant": "split-screen-slide-in",
+      "family": "hero"
+    }
+  },
+  "prompt": "Create a responsive Split Screen Slide-in example. Two halves enter from opposite sides. Translate the heading and artwork inward from opposite edges while fading them in. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

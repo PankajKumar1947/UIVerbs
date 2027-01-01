@@ -1,0 +1,28 @@
+{
+  "name": "Floating UI Cards",
+  "category": "sections",
+  "subcategory": "hero",
+  "aliases": [
+    "hovering widgets",
+    "floating dashboard"
+  ],
+  "tags": [
+    "hero",
+    "drag · pause",
+    "floating",
+    "ui",
+    "cards"
+  ],
+  "description": "Status cards bob beside the page title.",
+  "howItWorks": "Offset alternating cards and animate the entire group vertically while allowing visitors to reposition it.",
+  "useCase": "Preview an approval workflow.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Drag · Pause",
+    "props": {
+      "variant": "floating-ui-cards",
+      "family": "hero"
+    }
+  },
+  "prompt": "Create a responsive Floating UI Cards example. Status cards bob beside the page title. Offset alternating cards and animate the entire group vertically while allowing visitors to reposition it. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}
