@@ -1,12 +1,6 @@
-import { useState, useRef, useEffect } from "react";
-import { type ExampleProps, colors, focus, clamp } from "./types";
-export default function Features({
-  variant: v,
-  duration,
-  playing,
-  reduced,
-  level,
-}: ExampleProps) {
+import { useState, useRef } from "react";
+import { type ExampleProps, colors } from "./types";
+export default function Features({ variant: v, duration }: ExampleProps) {
   const [i, set] = useState(0),
     sticky = v.startsWith("sticky"),
     bento = v.startsWith("bento"),

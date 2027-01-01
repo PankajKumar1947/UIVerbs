@@ -1,12 +1,6 @@
-import { useState, useRef, useEffect } from "react";
-import { type ExampleProps, colors, focus, clamp } from "./types";
-export default function Portfolio({
-  variant: v,
-  duration,
-  playing,
-  reduced,
-  level,
-}: ExampleProps) {
+import { useState, useRef } from "react";
+import { type ExampleProps, colors } from "./types";
+export default function Portfolio({ variant: v, duration }: ExampleProps) {
   const [filter, set] = useState(false),
     [i, preview] = useState(0),
     [detail, open] = useState<number | null>(null),
@@ -23,7 +17,7 @@ export default function Portfolio({
       </span>
     );
   return (
-    <div className="relative size-full bg-[#eee9de] px-[5cqw] pt-[12cqw]">
+    <div className="relative size-full bg-[#eee9de] px-[5cqw] pt-[15cqw]">
       <div inert={detail !== null}>
         <button
           className="mb-[2cqw] font-bold"
@@ -37,7 +31,7 @@ export default function Portfolio({
         <div className="flex gap-[3cqw]">
           <div
             className={
-              "h-[40cqw] flex-1 overflow-auto " +
+              "h-[38cqw] flex-1 overflow-auto " +
               (split
                 ? "grid"
                 : row

@@ -1,17 +1,11 @@
-import { useState, useRef, useEffect } from "react";
-import { type ExampleProps, colors, focus, clamp } from "./types";
-export default function Mobile({
-  variant: v,
-  duration,
-  playing,
-  reduced,
-  level,
-}: ExampleProps) {
+import { useState, useRef } from "react";
+import { type ExampleProps, focus, clamp } from "./types";
+export default function Mobile({ variant: v, duration }: ExampleProps) {
   const swipe = v === "swipe-actions",
     pull = v === "pull-to-refresh",
     drawer = v === "spring-drawer",
     vertical = pull || v === "bottom-sheet",
-    [x, set] = useState(swipe ? 0.45 : 0),
+    [x, set] = useState(0),
     [drag, hold] = useState(false),
     [count, update] = useState(0),
     origin = useRef(0),
@@ -27,7 +21,7 @@ export default function Mobile({
       <b className="text-[6cqw]">
         {drawer ? "Workspace" : pull ? "↻" : swipe ? "" : "✳ Porto"}
       </b>
-      {swipe && (
+      {swipe && x > 0 && (
         <button
           className="absolute top-[25cqw] right-[5cqw] h-[17cqw] w-[32cqw] rounded-[3cqw] bg-black text-white"
           onClick={() => {
@@ -48,15 +42,16 @@ export default function Mobile({
               : "top-[25cqw] h-[17cqw] w-[90cqw]")
         }
         style={{
+          width: swipe ? 90 - 32 * x + "cqw" : undefined,
           transform:
             "translate" +
             (vertical ? "Y" : "X") +
             "(" +
-            x * sign * travel +
+            x * sign * travel * (swipe ? 0.5 : 1) +
             "cqw)",
           transition: drag
             ? "none"
-            : "transform " +
+            : "all " +
               duration +
               "ms " +
               (drawer ? "cubic-bezier(.3,1.5,.5,1)" : "ease"),

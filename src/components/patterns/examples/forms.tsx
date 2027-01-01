@@ -1,12 +1,6 @@
-import { useState, useRef, useEffect } from "react";
-import { type ExampleProps, colors, focus, clamp } from "./types";
-export default function Forms({
-  variant: v,
-  duration,
-  playing,
-  reduced,
-  level,
-}: ExampleProps) {
+import { useState } from "react";
+import { type ExampleProps } from "./types";
+export default function Forms({ variant: v, duration }: ExampleProps) {
   const pass = v === "password-reveal",
     validate = v === "inline-validation",
     [value, set] = useState(pass ? "Sample42" : ""),

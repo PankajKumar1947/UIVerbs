@@ -1,11 +1,10 @@
 import { useState, useRef, useEffect } from "react";
-import { type ExampleProps, colors, focus, clamp } from "./types";
+import { type ExampleProps, focus, clamp } from "./types";
 export default function Charts({
   variant: v,
   duration,
-  playing,
+
   reduced,
-  level,
 }: ExampleProps) {
   const [i, set] = useState(0),
     [series, change] = useState(false),

@@ -1,12 +1,6 @@
-import { useState, useRef, useEffect } from "react";
-import { type ExampleProps, colors, focus, clamp } from "./types";
-export default function Pricing({
-  variant: v,
-  duration,
-  playing,
-  reduced,
-  level,
-}: ExampleProps) {
+import { useState } from "react";
+import { type ExampleProps, focus } from "./types";
+export default function Pricing({ variant: v, duration }: ExampleProps) {
   const [annual, toggle] = useState(false),
     [i, set] = useState(0),
     expand = v.startsWith("expand");

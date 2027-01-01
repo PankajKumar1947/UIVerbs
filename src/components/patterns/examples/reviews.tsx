@@ -1,11 +1,10 @@
 import { useState, useRef, useEffect } from "react";
-import { type ExampleProps, colors, focus, clamp } from "./types";
+import { type ExampleProps, colors, focus } from "./types";
 export default function Reviews({
   variant: v,
   duration,
   playing,
   reduced,
-  level,
 }: ExampleProps) {
   const [i, set] = useState(0),
     [hold, stop] = useState(false),
@@ -19,12 +18,16 @@ export default function Reviews({
       [{ transform: "translateX(0)" }, { transform: "translateX(-50%)" }],
       { duration: duration * 22, iterations: Infinity },
     );
-    if (!playing || hold) a.pause();
+
     return () => a.cancel();
-  }, [loop, reduced, duration, playing, hold]);
+  }, [loop, reduced, duration]);
+  useEffect(() => {
+    for (const a of rail.current?.getAnimations() ?? [])
+      playing && !hold ? a.play() : a.pause();
+  }, [playing, hold, loop, reduced, duration]);
   const move = (d: number) => set((x) => (x + d + 3) % 3);
   return (
-    <div className="grid size-full place-items-center overflow-hidden bg-[#244940] pt-[10cqw]">
+    <div className="grid size-full place-items-center overflow-hidden bg-[#244940] pt-[14cqw]">
       <div
         className="relative h-[30cqw] w-[69cqw] touch-pan-y select-none"
         onPointerDown={(e) => {

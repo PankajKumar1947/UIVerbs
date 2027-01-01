@@ -1,11 +1,10 @@
 import { useState, useRef, useEffect } from "react";
-import { type ExampleProps, colors, focus, clamp } from "./types";
+import { type ExampleProps, focus, clamp } from "./types";
 export default function Proof({
   variant: v,
   duration,
   playing,
   reduced,
-  level,
 }: ExampleProps) {
   const [n, set] = useState(0),
     [p, progress] = useState(1),
@@ -20,7 +19,6 @@ export default function Proof({
         {
           duration: duration * 18,
           iterations: Infinity,
-          direction: n % 2 ? "reverse" : "normal",
         },
       );
       return () => a.cancel();
@@ -37,10 +35,12 @@ export default function Proof({
       if (x < 1) id = requestAnimationFrame(count);
     });
     return () => cancelAnimationFrame(id);
-  }, [n, duration, reduced, grid, ticker, grid && playing]);
+  }, [ticker ? 0 : n, duration, reduced, grid, ticker, grid && playing]);
   useEffect(() => {
-    for (const a of rail.current?.getAnimations() ?? [])
+    for (const a of rail.current?.getAnimations() ?? []) {
+      a.updatePlaybackRate(n % 2 ? -1 : 1);
       playing ? a.play() : a.pause();
+    }
   }, [playing, n, duration]);
   return (
     <div className="flex size-full flex-col items-center justify-center gap-[5cqw] bg-[#ffcc76] pt-[9cqw]">

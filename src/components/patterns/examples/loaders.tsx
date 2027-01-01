@@ -1,11 +1,10 @@
-import { useState, useRef, useEffect } from "react";
-import { type ExampleProps, colors, focus, clamp } from "./types";
+import { useState, useEffect } from "react";
+import { type ExampleProps, focus, clamp } from "./types";
 export default function Loaders({
   variant: v,
   duration,
-  playing,
+
   reduced,
-  level,
 }: ExampleProps) {
   const [p, set] = useState(0.32),
     [run, start] = useState(0),

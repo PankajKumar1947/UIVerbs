@@ -1,11 +1,10 @@
-import { useState, useRef, useEffect } from "react";
-import { type ExampleProps, colors, focus, clamp } from "./types";
+import { useState, useRef } from "react";
+import { type ExampleProps } from "./types";
 export default function Footer({
   variant: v,
   duration,
-  playing,
+
   reduced,
-  level,
 }: ExampleProps) {
   const [i, set] = useState(-1),
     reveal = v.startsWith("reveal"),
