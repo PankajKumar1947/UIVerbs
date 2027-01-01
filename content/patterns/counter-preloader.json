@@ -1,0 +1,29 @@
+{
+  "name": "Counter Preloader",
+  "category": "components",
+  "subcategory": "loaders",
+  "aliases": [
+    "percentage loader",
+    "0 to 100 loader"
+  ],
+  "tags": [
+    "loaders",
+    "reels",
+    "instagram",
+    "motion",
+    "counter",
+    "preloader"
+  ],
+  "description": "Oversized digits count up before a solid cover lifts away.",
+  "howItWorks": "Map the first three quarters to a 0–100 counter and slide the cover out over the final quarter.",
+  "useCase": "Introduce a creative studio portfolio.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Play",
+    "props": {
+      "variant": "counter-preloader",
+      "family": "intros"
+    }
+  },
+  "prompt": "Build a responsive Counter Preloader interaction. Align tabular numerals to the bottom left and synchronize a thin progress line with the count. Use real resource progress in production. Map the first three quarters to a 0–100 counter and slide the cover out over the final quarter. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

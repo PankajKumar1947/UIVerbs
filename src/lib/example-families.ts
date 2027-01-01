@@ -1,5 +1,13 @@
 // Registered demo variants. Each JSON entry selects a family and a variant.
 export const families: Record<string, string[]> = {
+  intros: [
+    "counter-preloader",
+    "logo-zoom-preloader",
+    "dropping-cards-loader",
+    "logo-stack-loader",
+    "terminal-preloader",
+    "shutter-preloader",
+  ],
   press: [
     "liquid-glass-button",
     "pixelate-button",

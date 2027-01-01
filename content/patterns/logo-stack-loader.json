@@ -1,0 +1,30 @@
+{
+  "name": "Logo Stack Loader",
+  "category": "components",
+  "subcategory": "loaders",
+  "aliases": [
+    "logo shuffle",
+    "stacked logos"
+  ],
+  "tags": [
+    "loaders",
+    "reels",
+    "instagram",
+    "motion",
+    "logo",
+    "stack",
+    "loader"
+  ],
+  "description": "An animated stack of marks cycles through the center of a mask.",
+  "howItWorks": "Advance the strip by one logo at a time with short holds and split the cover at the end.",
+  "useCase": "Introduce a multi-brand event.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Play",
+    "props": {
+      "variant": "logo-stack-loader",
+      "family": "intros"
+    }
+  },
+  "prompt": "Build a responsive Logo Stack Loader interaction. Move five contrasting typographic symbols vertically within one clipped square. Slide the two halves of the background apart to finish. Advance the strip by one logo at a time with short holds and split the cover at the end. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

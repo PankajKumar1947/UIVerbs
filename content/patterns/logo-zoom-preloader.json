@@ -1,0 +1,30 @@
+{
+  "name": "Logo Zoom Preloader",
+  "category": "components",
+  "subcategory": "loaders",
+  "aliases": [
+    "logo mask zoom",
+    "zoom through logo"
+  ],
+  "tags": [
+    "loaders",
+    "reels",
+    "instagram",
+    "motion",
+    "logo",
+    "zoom",
+    "preloader"
+  ],
+  "description": "A geometric mark expands into an opening onto the site.",
+  "howItWorks": "Animate a star-shaped mask from a small logo to a scale that clears every corner.",
+  "useCase": "Open a product launch with a distinctive brand mark.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Play",
+    "props": {
+      "variant": "logo-zoom-preloader",
+      "family": "intros"
+    }
+  },
+  "prompt": "Build a responsive Logo Zoom Preloader interaction. Cut a twelve-point star out of a solid foreground. Hold it briefly at center and accelerate its expansion to reveal the entire cover. Animate a star-shaped mask from a small logo to a scale that clears every corner. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

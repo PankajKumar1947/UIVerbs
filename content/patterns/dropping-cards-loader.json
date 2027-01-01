@@ -1,0 +1,31 @@
+{
+  "name": "Dropping Cards Loader",
+  "category": "components",
+  "subcategory": "loaders",
+  "aliases": [
+    "falling photos",
+    "polaroid loader",
+    "photo stack preloader"
+  ],
+  "tags": [
+    "loaders",
+    "reels",
+    "instagram",
+    "motion",
+    "dropping",
+    "cards",
+    "loader"
+  ],
+  "description": "A sequence of prints lands in a loose pile before falling away.",
+  "howItWorks": "Offset the arrival of each tilted print, bounce at landing and then drop the whole pile below the frame.",
+  "useCase": "Preview a collection before opening its gallery.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Play",
+    "props": {
+      "variant": "dropping-cards-loader",
+      "family": "intros"
+    }
+  },
+  "prompt": "Build a responsive Dropping Cards Loader interaction. Use five bordered prints and vary rotation on landing. Move the backing color away with the last card. Offset the arrival of each tilted print, bounce at landing and then drop the whole pile below the frame. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

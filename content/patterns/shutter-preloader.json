@@ -1,0 +1,29 @@
+{
+  "name": "Shutter Preloader",
+  "category": "components",
+  "subcategory": "loaders",
+  "aliases": [
+    "column loader",
+    "vertical blinds intro"
+  ],
+  "tags": [
+    "loaders",
+    "reels",
+    "instagram",
+    "motion",
+    "shutter",
+    "preloader"
+  ],
+  "description": "A staggered row of tall shutters clears a landing page.",
+  "howItWorks": "Raise panels one at a time starting at the center and working toward both edges.",
+  "useCase": "Reveal a photography homepage.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Play",
+    "props": {
+      "variant": "shutter-preloader",
+      "family": "intros"
+    }
+  },
+  "prompt": "Build a responsive Shutter Preloader interaction. Divide a bright curtain into seven vertical strips with small index numbers. Accelerate each strip upward on a symmetric delay. Raise panels one at a time starting at the center and working toward both edges. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

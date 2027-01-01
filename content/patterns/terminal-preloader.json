@@ -1,0 +1,29 @@
+{
+  "name": "Terminal Preloader",
+  "category": "components",
+  "subcategory": "loaders",
+  "aliases": [
+    "command line loading",
+    "boot sequence"
+  ],
+  "tags": [
+    "loaders",
+    "reels",
+    "instagram",
+    "motion",
+    "terminal",
+    "preloader"
+  ],
+  "description": "A boot sequence types status lines before opening a page.",
+  "howItWorks": "Reveal a terminal transcript at a steady character rate then collapse the black shell vertically.",
+  "useCase": "Introduce a developer portfolio.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Play",
+    "props": {
+      "variant": "terminal-preloader",
+      "family": "intros"
+    }
+  },
+  "prompt": "Build a responsive Terminal Preloader interaction. Use monospace text with a block caret and a small row of progress cells. Use a scripted demonstration without executing commands. Reveal a terminal transcript at a steady character rate then collapse the black shell vertically. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

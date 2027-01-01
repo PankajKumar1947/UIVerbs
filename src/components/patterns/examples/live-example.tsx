@@ -1,3 +1,4 @@
+import Intros from "./intros";
 import Press from "./press";
 import Lettering from "./lettering";
 import Lenses from "./lenses";
@@ -29,6 +30,7 @@ import type { ExampleProps } from "./types";
 import { families } from "@/lib/example-families";
 import Text from "./text";
 const components: Record<string, ComponentType<ExampleProps>> = {
+  intros: Intros,
   press: Press,
   lettering: Lettering,
   lenses: Lenses,
