@@ -1,5 +1,13 @@
 // Registered demo variants. Each JSON entry selects a family and a variant.
 export const families: Record<string, string[]> = {
+  press: [
+    "liquid-glass-button",
+    "pixelate-button",
+    "arrow-fill-button",
+    "wave-fill-button",
+    "eye-follow-button",
+    "split-pill-button",
+  ],
   lettering: [
     "rgb-glitch-text",
     "wave-text",

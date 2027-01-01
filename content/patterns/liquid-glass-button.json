@@ -1,0 +1,30 @@
+{
+  "name": "Liquid Glass Button",
+  "category": "components",
+  "subcategory": "buttons",
+  "aliases": [
+    "refractive button",
+    "glass pill"
+  ],
+  "tags": [
+    "buttons",
+    "reels",
+    "instagram",
+    "motion",
+    "liquid",
+    "glass",
+    "button"
+  ],
+  "description": "A translucent pill bends a striped backdrop and catches a moving highlight.",
+  "howItWorks": "Track the pointer across the pill and offset the enlarged texture inside its rim as it compresses.",
+  "useCase": "Float a playback control over colorful artwork.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Press",
+    "props": {
+      "variant": "liquid-glass-button",
+      "family": "press"
+    }
+  },
+  "prompt": "Build a responsive Liquid Glass Button interaction. Layer a scaled copy of the backdrop inside a capsule with inset white highlights. Animate compression on activation and provide a clear pressed state. Track the pointer across the pill and offset the enlarged texture inside its rim as it compresses. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Wave Fill Button",
+  "category": "components",
+  "subcategory": "buttons",
+  "aliases": [
+    "wavy hover",
+    "liquid button"
+  ],
+  "tags": [
+    "buttons",
+    "reels",
+    "instagram",
+    "motion",
+    "wave",
+    "fill",
+    "button"
+  ],
+  "description": "A scalloped pool rises through a pill as its label changes color.",
+  "howItWorks": "Raise a liquid layer with a repeating curved edge and move its crests sideways.",
+  "useCase": "Confirm a playful subscription action.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Press",
+    "props": {
+      "variant": "wave-fill-button",
+      "family": "press"
+    }
+  },
+  "prompt": "Build a responsive Wave Fill Button interaction. Clip a wide SVG wave inside a pill. Translate it across and upward, then drain it on the next activation. Raise a liquid layer with a repeating curved edge and move its crests sideways. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

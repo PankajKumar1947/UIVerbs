@@ -1,0 +1,30 @@
+{
+  "name": "Split Pill Button",
+  "category": "components",
+  "subcategory": "buttons",
+  "aliases": [
+    "detached arrow button",
+    "split CTA"
+  ],
+  "tags": [
+    "buttons",
+    "reels",
+    "instagram",
+    "motion",
+    "split",
+    "pill",
+    "button"
+  ],
+  "description": "An arrow chip detaches from the label and trades sides with it.",
+  "howItWorks": "Move the pill and arrow by their exact widths as the arrow turns into a check.",
+  "useCase": "Give a download confirmation a distinct end state.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Press",
+    "props": {
+      "variant": "split-pill-button",
+      "family": "press"
+    }
+  },
+  "prompt": "Build a responsive Split Pill Button interaction. Use two separate rounded surfaces and rotate the icon during the exchange. Avoid moving surrounding layout. Move the pill and arrow by their exact widths as the arrow turns into a check. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Arrow Fill Button",
+  "category": "components",
+  "subcategory": "buttons",
+  "aliases": [
+    "arrow swap",
+    "diagonal arrow button"
+  ],
+  "tags": [
+    "buttons",
+    "reels",
+    "instagram",
+    "motion",
+    "arrow",
+    "fill",
+    "button"
+  ],
+  "description": "A circular arrow expands into the full width of the button.",
+  "howItWorks": "Stretch the end cap toward the opposite edge and slide the arrow along the diagonal.",
+  "useCase": "Give a sign-up action a strong directional cue.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Press",
+    "props": {
+      "variant": "arrow-fill-button",
+      "family": "press"
+    }
+  },
+  "prompt": "Build a responsive Arrow Fill Button interaction. Start with an inset yellow arrow disc at the right of a black pill. Animate the disc width without distorting the arrow. Stretch the end cap toward the opposite edge and slide the arrow along the diagonal. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

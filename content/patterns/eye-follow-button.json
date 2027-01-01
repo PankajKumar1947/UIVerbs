@@ -1,0 +1,30 @@
+{
+  "name": "Eye Follow Button",
+  "category": "components",
+  "subcategory": "buttons",
+  "aliases": [
+    "eyes button",
+    "watching CTA"
+  ],
+  "tags": [
+    "buttons",
+    "reels",
+    "instagram",
+    "motion",
+    "eye",
+    "follow",
+    "button"
+  ],
+  "description": "A pair of eyes tracks the approaching pointer and closes on activation.",
+  "howItWorks": "Restrict pupil travel to the white sockets and squash the eyelids when pressed.",
+  "useCase": "Add personality to a newsletter signup.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Move · Press",
+    "props": {
+      "variant": "eye-follow-button",
+      "family": "press"
+    }
+  },
+  "prompt": "Build a responsive Eye Follow Button interaction. Put a pair of independently aimed pupils next to a short label. Keep tracking inside the stage and provide a wink on keyboard activation. Restrict pupil travel to the white sockets and squash the eyelids when pressed. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

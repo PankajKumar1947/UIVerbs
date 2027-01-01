@@ -1,0 +1,29 @@
+{
+  "name": "Pixelate Button",
+  "category": "components",
+  "subcategory": "buttons",
+  "aliases": [
+    "pixel button",
+    "pixelated hover"
+  ],
+  "tags": [
+    "buttons",
+    "reels",
+    "instagram",
+    "motion",
+    "pixelate",
+    "button"
+  ],
+  "description": "A wave of bright square pixels fills the button from one side.",
+  "howItWorks": "Stagger a grid of cells by column with a repeatable offset per row and invert the label at halfway.",
+  "useCase": "Style a game launch control.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Press",
+    "props": {
+      "variant": "pixelate-button",
+      "family": "press"
+    }
+  },
+  "prompt": "Build a responsive Pixelate Button interaction. Fit twelve columns and four rows inside a rectangular button. Reverse the timing order on the second press. Stagger a grid of cells by column with a repeatable offset per row and invert the label at halfway. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}
