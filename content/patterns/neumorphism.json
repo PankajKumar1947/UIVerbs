@@ -1,0 +1,25 @@
+{
+  "name": "Neumorphism",
+  "category": "styles",
+  "subcategory": "ui",
+  "aliases": [
+    "soft ui"
+  ],
+  "tags": [
+    "ui",
+    "adjust",
+    "neumorphism"
+  ],
+  "description": "Paired light and dark shadows lift a card from a matching background.",
+  "howItWorks": "Change the opposing shadow offsets to vary relief.",
+  "useCase": "Experiment with soft dashboard surfaces.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Adjust",
+    "props": {
+      "variant": "neumorphism",
+      "family": "styleui"
+    }
+  },
+  "prompt": "Build a responsive Neumorphism pattern. Paired light and dark shadows lift a card from a matching background. Change the opposing shadow offsets to vary relief. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

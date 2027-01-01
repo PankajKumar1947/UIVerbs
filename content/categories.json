@@ -120,6 +120,10 @@
       "backgrounds": {
         "name": "Backgrounds",
         "intro": "Shape the colors behind your content."
+      },
+      "ui": {
+        "name": "UI",
+        "intro": "Compare visual treatments on the same interface."
       }
     }
   }

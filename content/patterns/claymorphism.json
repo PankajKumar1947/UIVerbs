@@ -1,0 +1,25 @@
+{
+  "name": "Claymorphism",
+  "category": "styles",
+  "subcategory": "ui",
+  "aliases": [
+    "inflated ui"
+  ],
+  "tags": [
+    "ui",
+    "adjust",
+    "claymorphism"
+  ],
+  "description": "Rounded pastel forms use inset shadows for a molded edge.",
+  "howItWorks": "Vary inset depth on a coral panel and compare with a flat surface.",
+  "useCase": "Style playful onboarding cards.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Adjust",
+    "props": {
+      "variant": "claymorphism",
+      "family": "styleui"
+    }
+  },
+  "prompt": "Build a responsive Claymorphism pattern. Rounded pastel forms use inset shadows for a molded edge. Vary inset depth on a coral panel and compare with a flat surface. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

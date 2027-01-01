@@ -1,0 +1,25 @@
+{
+  "name": "Neubrutalism",
+  "category": "styles",
+  "subcategory": "ui",
+  "aliases": [
+    "neo brutalism"
+  ],
+  "tags": [
+    "ui",
+    "compare",
+    "neubrutalism"
+  ],
+  "description": "A bold flat color sits above a hard offset shadow.",
+  "howItWorks": "Adjust the shadow distance behind a heavy outlined card.",
+  "useCase": "Create punchy promotional tiles.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Compare",
+    "props": {
+      "variant": "neubrutalism",
+      "family": "styleui"
+    }
+  },
+  "prompt": "Build a responsive Neubrutalism pattern. A bold flat color sits above a hard offset shadow. Adjust the shadow distance behind a heavy outlined card. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

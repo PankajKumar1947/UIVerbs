@@ -1,0 +1,25 @@
+{
+  "name": "Minimalism",
+  "category": "styles",
+  "subcategory": "ui",
+  "aliases": [
+    "clean design"
+  ],
+  "tags": [
+    "ui",
+    "compare",
+    "minimalism"
+  ],
+  "description": "Whitespace and a fine rule frame a restrained heading.",
+  "howItWorks": "Adjust tracking and compare with a plain reference.",
+  "useCase": "Emphasize a single event.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Compare",
+    "props": {
+      "variant": "minimalism",
+      "family": "styleui"
+    }
+  },
+  "prompt": "Build a responsive Minimalism pattern. Whitespace and a fine rule frame a restrained heading. Adjust tracking and compare with a plain reference. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

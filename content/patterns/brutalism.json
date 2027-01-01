@@ -1,0 +1,25 @@
+{
+  "name": "Brutalism",
+  "category": "styles",
+  "subcategory": "ui",
+  "aliases": [
+    "raw design"
+  ],
+  "tags": [
+    "ui",
+    "compare",
+    "brutalism"
+  ],
+  "description": "Raw monochrome type and heavy borders frame a stark panel.",
+  "howItWorks": "Tune border thickness on a square monospace card.",
+  "useCase": "Give an event a stark poster treatment.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Compare",
+    "props": {
+      "variant": "brutalism",
+      "family": "styleui"
+    }
+  },
+  "prompt": "Build a responsive Brutalism pattern. Raw monochrome type and heavy borders frame a stark panel. Tune border thickness on a square monospace card. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

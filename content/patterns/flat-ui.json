@@ -1,0 +1,25 @@
+{
+  "name": "Flat UI",
+  "category": "styles",
+  "subcategory": "ui",
+  "aliases": [
+    "flat design"
+  ],
+  "tags": [
+    "ui",
+    "adjust",
+    "flat"
+  ],
+  "description": "Solid color blocks separate content without shadows.",
+  "howItWorks": "Adjust corner radius while retaining high contrast.",
+  "useCase": "Build a simple status card.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Adjust",
+    "props": {
+      "variant": "flat-ui",
+      "family": "styleui"
+    }
+  },
+  "prompt": "Build a responsive Flat UI pattern. Solid color blocks separate content without shadows. Adjust corner radius while retaining high contrast. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

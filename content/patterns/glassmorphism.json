@@ -1,0 +1,26 @@
+{
+  "name": "Glassmorphism",
+  "category": "styles",
+  "subcategory": "ui",
+  "aliases": [
+    "the page looks like frosted glass",
+    "glass panel"
+  ],
+  "tags": [
+    "ui",
+    "adjust",
+    "glassmorphism"
+  ],
+  "description": "A translucent card blurs colorful shapes behind it.",
+  "howItWorks": "Vary backdrop blur on a fine white border and compare with an opaque card.",
+  "useCase": "Layer controls over colorful imagery.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Adjust",
+    "props": {
+      "variant": "glassmorphism",
+      "family": "styleui"
+    }
+  },
+  "prompt": "Build a responsive Glassmorphism pattern. A translucent card blurs colorful shapes behind it. Vary backdrop blur on a fine white border and compare with an opaque card. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

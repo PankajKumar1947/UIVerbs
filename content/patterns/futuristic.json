@@ -1,0 +1,25 @@
+{
+  "name": "Futuristic",
+  "category": "styles",
+  "subcategory": "ui",
+  "aliases": [
+    "sci fi ui"
+  ],
+  "tags": [
+    "ui",
+    "compare",
+    "futuristic"
+  ],
+  "description": "A luminous cyan outline frames terminal lettering.",
+  "howItWorks": "Vary the glow on a dark translucent interface.",
+  "useCase": "Emphasize a technical showcase.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Compare",
+    "props": {
+      "variant": "futuristic",
+      "family": "styleui"
+    }
+  },
+  "prompt": "Build a responsive Futuristic pattern. A luminous cyan outline frames terminal lettering. Vary the glow on a dark translucent interface. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

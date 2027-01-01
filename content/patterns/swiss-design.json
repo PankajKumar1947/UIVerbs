@@ -1,0 +1,26 @@
+{
+  "name": "Swiss Design",
+  "category": "styles",
+  "subcategory": "ui",
+  "aliases": [
+    "international typographic style"
+  ],
+  "tags": [
+    "ui",
+    "compare",
+    "swiss",
+    "design"
+  ],
+  "description": "A red field and flush left type establish a precise hierarchy.",
+  "howItWorks": "Scale a tightly spaced black headline beside a geometric mark.",
+  "useCase": "Present a graphic event identity.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Compare",
+    "props": {
+      "variant": "swiss-design",
+      "family": "styleui"
+    }
+  },
+  "prompt": "Build a responsive Swiss Design pattern. A red field and flush left type establish a precise hierarchy. Scale a tightly spaced black headline beside a geometric mark. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

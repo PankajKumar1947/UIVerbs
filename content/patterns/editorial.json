@@ -1,0 +1,25 @@
+{
+  "name": "Editorial",
+  "category": "styles",
+  "subcategory": "ui",
+  "aliases": [
+    "magazine design"
+  ],
+  "tags": [
+    "ui",
+    "compare",
+    "editorial"
+  ],
+  "description": "A serif headline and thin rules create a magazine hierarchy.",
+  "howItWorks": "Adjust headline scale on a warm paper background.",
+  "useCase": "Frame a cultural feature.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Compare",
+    "props": {
+      "variant": "editorial",
+      "family": "styleui"
+    }
+  },
+  "prompt": "Build a responsive Editorial pattern. A serif headline and thin rules create a magazine hierarchy. Adjust headline scale on a warm paper background. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}
