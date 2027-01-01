@@ -8,6 +8,7 @@
   ],
   "tags": ["services", "expand", "horizontal", "numbers"],
   "description": "Service rows widen from the left, exposing a description beside each number.",
+  "howItWorks": "Each row widens from its left edge. The text stays the same size as the clipping boundary reveals the description.",
   "useCase": "Pair oversized service numbers with concise descriptions.",
   "demo": {
     "component": "Scroll",

@@ -5,6 +5,7 @@
   "aliases": ["expanding video", "small window grows to full screen"],
   "tags": ["media", "expand", "reveal", "live", "scene"],
   "description": "A small rounded scene grows to fill the frame while the artwork inside moves.",
+  "howItWorks": "A rounded clipping window expands around the scene while the sun and waves move independently.",
   "useCase": "Transition from a thumbnail to an immersive product scene.",
   "demo": {
     "component": "Scroll",

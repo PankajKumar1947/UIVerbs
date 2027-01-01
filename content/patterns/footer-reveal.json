@@ -5,6 +5,7 @@
   "aliases": ["footer is hiding behind the page", "uncover footer"],
   "tags": ["footer", "reveal", "mask"],
   "description": "The last page slides away to uncover a stationary footer underneath.",
+  "howItWorks": "A stationary footer sits behind the last panel. Scrolling lifts the panel just far enough to reveal the contact details.",
   "useCase": "Close a portfolio with a contact invitation.",
   "demo": {
     "component": "Scroll",

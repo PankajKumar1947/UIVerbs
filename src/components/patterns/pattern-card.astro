@@ -1,7 +1,8 @@
 ---
-import { Bookmark, Copy } from "lucide-react";
+import { ArrowUpRight, Bookmark, Copy } from "lucide-react";
+import { defaultPrompt } from "@/lib/pattern-settings";
 import Demo from "@/components/patterns/pattern-demo.astro";
-import { groups, patternUrl, categoryUrl, type Pattern } from "@/lib/catalog";
+import { patternUrl, type Pattern } from "@/lib/catalog";
 interface Props {
   p: Pattern;
 }
@@ -24,34 +25,36 @@ const terms = [
   data-group={p.category + "/" + p.subcategory}
 >
   <Demo p={p} />
-  <div class="flex items-center px-0.5 pt-3.5 max-[631px]:pt-2.5">
-    <div class="mr-auto">
-      <h2 class="text-[18px] font-[650] tracking-[-0.025em]">
-        <a href={patternUrl(p)}>{p.name}</a>
-      </h2>
+  <div class="px-0.5 pt-3">
+    <h2 class="text-lg font-[650] tracking-tight">
+      <a href={patternUrl(p)}>{p.name}</a>
+    </h2>
+    <div class="mt-1 flex items-center justify-between gap-1">
       <a
-        class="text-[13px] font-medium text-muted-foreground"
-        href={categoryUrl(p.category, p.subcategory)}
+        class="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-brand/10 px-3 text-[13px] font-semibold text-brand transition-colors hover:bg-brand/20 focus-visible:outline-2"
+        href={patternUrl(p)}
+        aria-label={"View details for " + p.name}
       >
-        {groups[p.category].name} <span class="mx-0.5">·</span>{" "}
-        {groups[p.category].subcategories[p.subcategory].name}
+        View details <ArrowUpRight size={15} aria-hidden="true" />
       </a>
+      <div class="flex items-center">
+        <button
+          class="icon-action transition-colors hover:text-brand"
+          data-copy={defaultPrompt(p)}
+          title="Copy prompt"
+          aria-label={"Copy prompt for " + p.name}
+        >
+          <Copy />
+        </button>
+        <button
+          class="icon-action transition-colors hover:text-brand"
+          data-save={p.slug}
+          title="Save pattern"
+          aria-label={"Save " + p.name}
+        >
+          <Bookmark />
+        </button>
+      </div>
     </div>
-    <button
-      class="icon-action transition-colors hover:text-brand"
-      data-copy={p.prompt}
-      title="Copy prompt"
-      aria-label={"Copy prompt for " + p.name}
-    >
-      <Copy />
-    </button>
-    <button
-      class="icon-action transition-colors hover:text-brand"
-      data-save={p.slug}
-      title="Save pattern"
-      aria-label={"Save " + p.name}
-    >
-      <Bookmark />
-    </button>
   </div>
 </article>

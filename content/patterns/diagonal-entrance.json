@@ -5,6 +5,7 @@
   "aliases": ["rows slide in diagonally", "diagonal services"],
   "tags": ["services", "diagonal", "slide"],
   "description": "Rows slide up and across into a shared column.",
+  "howItWorks": "Each service starts slightly smaller and offset along both axes. The rows grow and align in order.",
   "useCase": "Introduce a short studio capabilities list.",
   "demo": {
     "component": "Scroll",

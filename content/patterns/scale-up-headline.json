@@ -5,6 +5,7 @@
   "aliases": ["headline gets bigger", "zoom text"],
   "tags": ["text", "scale", "zoom", "reveal"],
   "description": "A short word grows from the center until it fills the frame.",
+  "howItWorks": "The word expands around its center while the spacing between letters tightens to keep it inside the frame.",
   "useCase": "Emphasize a single word between sections.",
   "demo": {
     "component": "Scroll",

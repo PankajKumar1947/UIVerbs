@@ -12,51 +12,52 @@ const posters = [
 ---
 
 {effect === "parallax" && (
-  <svg
-    viewBox="0 0 400 256"
-    class="size-full bg-linear-to-b from-[#fc9268] to-[#ffdd9d]"
-    aria-hidden="true"
-  >
-    <circle
-      cx="268"
-      cy="99"
-      r="52"
-      fill="#fff4bc"
-      style="translate:0 calc(-4% * var(--p) * var(--amount))"
-    />
-    <path
-      fill="#e86548"
-      d="M0 116L74 57 99 82 128 71 245 157 343 105 400 124V410H0Z"
-      style="translate:0 calc(-12% * var(--p) * var(--amount))"
-    />
-    <text
-      x="200"
-      y="150"
-      text-anchor="middle"
-      font-weight="750"
-      letter-spacing="10"
-      font-size="36"
-      fill="#fff9ef"
-      style="translate:0 calc(-22% * var(--p) * var(--amount))"
+  <div class="relative size-full overflow-hidden bg-linear-to-b from-[#fc9268] to-[#ffdd9d] [container-type:size]">
+    <div
+      class="absolute left-[67%] top-[39%] aspect-square w-[min(26cqw,44cqh)] -translate-x-1/2 rounded-full bg-[#fff4bc] shadow-[0_0_8cqw_#fff6c24d]"
+      style="top:calc(39% - 4% * var(--p) * var(--amount));transform:translateY(-50%)"
+    ></div>
+    <svg
+      viewBox="0 0 400 256"
+      preserveAspectRatio="none"
+      class="absolute inset-0 size-full"
+      aria-hidden="true"
+    >
+      <path
+        fill="#e86548"
+        d="M0 116L74 57 99 82 128 71 245 157 343 105 400 124V410H0Z"
+        style="translate:0 calc(-12% * var(--p) * var(--amount))"
+      />
+    </svg>
+    <span
+      class="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 text-[min(9cqw,15cqh)] font-bold tracking-[0.28em] text-white"
+      style="top:calc(55% - 22% * var(--p) * var(--amount))"
     >
       RIDGE
-    </text>
-    <path
-      fill="#a43b48"
-      d="M0 115L72 160 142 176 211 163 263 171 346 118 400 89V420H0Z"
-      style="translate:0 calc(-20% * var(--p) * var(--amount))"
-    />
-    <path
-      fill="#4c203b"
-      d="M0 157Q140 164 234 226L400 161V420H0Z"
-      style="translate:0 calc(-28% * var(--p) * var(--amount))"
-    />
-    <path
-      fill="#23162b"
-      d="M0 227Q173 260 400 173V420H0Z"
-      style="translate:0 calc(-38% * var(--p) * var(--amount))"
-    />
-  </svg>
+    </span>
+    <svg
+      viewBox="0 0 400 256"
+      preserveAspectRatio="none"
+      class="absolute inset-0 size-full"
+      aria-hidden="true"
+    >
+      <path
+        fill="#a43b48"
+        d="M0 115L72 160 142 176 211 163 263 171 346 118 400 89V420H0Z"
+        style="translate:0 calc(-20% * var(--p) * var(--amount))"
+      />
+      <path
+        fill="#4c203b"
+        d="M0 157Q140 164 234 226L400 161V420H0Z"
+        style="translate:0 calc(-28% * var(--p) * var(--amount))"
+      />
+      <path
+        fill="#23162b"
+        d="M0 227Q173 260 400 173V420H0Z"
+        style="translate:0 calc(-38% * var(--p) * var(--amount))"
+      />
+    </svg>
+  </div>
 )}
 {effect === "pinned-horizontal-slide" && (
   <div class="h-full bg-[#19191c] pt-[14cqw] pb-[5cqw]">

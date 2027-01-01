@@ -5,6 +5,7 @@
   "aliases": ["turn cards toward me", "flip on scroll"],
   "tags": ["perspective", "cards", "entrance", "flip"],
   "description": "Three tiles rotate into view one after another.",
+  "howItWorks": "Each tile rotates around its lower edge. Staggered start times produce a sequence from left to right.",
   "useCase": "Introduce feature tiles in reading order.",
   "demo": {
     "component": "Scroll",
@@ -13,5 +14,5 @@
       "effect": "card-flip-in"
     }
   },
-  "prompt": "Place three tiles in a perspective container. Start each tilted back by 74 degrees around its lower edge. Rotate to face the reader and lift to a common baseline, staggering each start by 20% of the scroll track. Keep the backs hidden. Support reverse scrolling, touch and keyboard input. Respect reduced motion and keep essential content accessible."
+  "prompt": "Place three tiles in a perspective container. Start the tiles at {{flips}} degrees respectively around their lower edges. Rotate to face the reader and lift to a common baseline, staggering each start by 20% of the scroll track. Keep the backs hidden. Support reverse scrolling, touch and keyboard input. Respect reduced motion and keep essential content accessible."
 }

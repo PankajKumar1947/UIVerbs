@@ -5,6 +5,7 @@
   "aliases": ["services unfold", "accordion scroll"],
   "tags": ["services", "rows", "fold"],
   "description": "Service rows unfold around their top edges in sequence.",
+  "howItWorks": "Each row rotates around its top edge until it faces the viewer. A short stagger makes the folds open in sequence.",
   "useCase": "Present an agency offering as a folded list.",
   "demo": {
     "component": "Scroll",

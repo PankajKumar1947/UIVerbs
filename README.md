@@ -35,3 +35,9 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 Set `SITE_URL` to the public HTTPS origin before running `pnpm build`. Cloudflare Pages can also supply `CF_PAGES_URL`. Without either value the build omits absolute canonical links and the sitemap so local URLs never enter the search index through these tags.
 
 Pattern entries live in `content/patterns/`. Use an existing demo identifier from `src/lib/catalog.ts` or add a corresponding implementation in `src/components/patterns/pattern-demo.astro` and `src/lib/demos.ts`. The filename determines the permanent pattern URL.
+
+## Pattern playground
+
+Each detail page uses the reusable preview, customization and prompt panels in `src/components/patterns/playground/`. Define controls in `src/lib/pattern-settings.ts` and read their values in the demo. A pattern's JSON prompt can include tokens such as `{{duration}}`. Both the gallery copy button and the initial detail page resolve them at build time. Unknown tokens fail the build.
+
+Share links store changed design settings in the URL fragment. Device width and playback position affect only the preview. Reset restores defaults, while Restart keeps the current settings.

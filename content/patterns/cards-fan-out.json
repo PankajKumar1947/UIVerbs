@@ -5,6 +5,7 @@
   "aliases": ["spread like playing cards", "fan deck"],
   "tags": ["cards", "rotation", "fan"],
   "description": "A deck opens symmetrically around a fixed center card.",
+  "howItWorks": "The cards share a pivot below their bottom edges. Each card’s distance from the center determines its rotation.",
   "useCase": "Reveal a selection of covers or collectibles.",
   "demo": {
     "component": "Scroll",
@@ -13,5 +14,5 @@
       "effect": "cards-fan-out"
     }
   },
-  "prompt": "Arrange five graphic cards around a common pivot below their bottom edges. Start slightly spread. Increase the angle between neighbors to 22 degrees as the user scrolls, balancing left and right rotations and placing the middle card in front. Support reverse scrolling, touch and keyboard input. Respect reduced motion and keep essential content accessible."
+  "prompt": "Arrange five graphic cards around a common pivot below their bottom edges. Start slightly spread. Increase the angle between neighbors to {{fan}} degrees as the user scrolls, balancing left and right rotations and placing the middle card in front. Support reverse scrolling, touch and keyboard input. Respect reduced motion and keep essential content accessible."
 }

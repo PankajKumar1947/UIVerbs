@@ -1,13 +1,24 @@
 ---
 import LibraryLayout from "@/layouts/library-layout.astro";
-import Demo from "@/components/patterns/pattern-demo.astro";
+import PreviewPanel from "./playground/preview-panel.astro";
+import CustomizePanel from "./playground/customize-panel.astro";
+import PromptPanel from "./playground/prompt-panel.astro";
+import { settingsFor, defaultPrompt } from "@/lib/pattern-settings";
 import Gallery from "@/components/patterns/pattern-gallery.astro";
 import { patterns, groups, categoryUrl, type Pattern } from "@/lib/catalog";
-import { Bookmark, Copy } from "lucide-react";
+import { Bookmark, Share2, MonitorPlay, Terminal, Info } from "lucide-react";
 interface Props {
   p: Pattern;
 }
 const { p } = Astro.props;
+const settings = settingsFor(p.demo);
+const sections = [
+  { label: "Demo", href: "#demo", Icon: MonitorPlay },
+  { label: "Prompt", href: "#prompt", Icon: Terminal },
+  { label: "About", href: "#about", Icon: Info },
+];
+
+const prompt = defaultPrompt(p);
 const group = groups[p.category];
 const score = (q: typeof p) =>
   Number(q.category === p.category) * 2 +
@@ -23,7 +34,7 @@ const related = patterns
   title={p.name + " – Live Demo & AI Prompt | UIVerbs"}
   description={p.description}
 >
-  <nav class="mb-8 flex flex-wrap gap-2.5 text-sm text-muted-foreground [&_a]:after:ml-2 [&_a]:after:opacity-45 [&_a]:after:content-['/']">
+  <nav class="mb-6 flex flex-wrap gap-2.5 text-sm text-muted-foreground [&_a]:after:ml-2 [&_a]:after:opacity-45 [&_a]:after:content-['/']">
     <a href="/patterns/">Explore</a>
     <a href={categoryUrl(p.category)}>{group.name}</a>
     <a href={categoryUrl(p.category, p.subcategory)}>
@@ -31,37 +42,88 @@ const related = patterns
     </a>
     {p.name}
   </nav>
-  <div class="detail grid items-center gap-6 min-[1241px]:grid-cols-[1.3fr_1fr] min-[1241px]:gap-[4%] [&_p]:mt-2.5 [&_p]:text-muted-foreground">
-    <Demo p={p} detail />
-    <section>
-      <h1 class="text-[clamp(30px,3vw,42px)] leading-[1.12] font-[650] tracking-[-0.045em]">
-        {p.name}
-      </h1>
-      <p>
-        {p.description} {p.useCase}
-      </p>
-      <h2 class="mt-5.5 text-[17px] font-semibold tracking-tight">AI prompt</h2>
-      <p class="rounded-2xl border bg-muted/50 p-5 text-[15px] leading-relaxed">
-        {p.prompt}
-      </p>
-      <div class="mt-5.5 flex items-center gap-3">
+  <div data-studio data-base={p.prompt}>
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-[clamp(32px,3vw,46px)] leading-tight font-[670] tracking-[-0.05em]">
+          {p.name}
+        </h1>
+        <p class="mt-1.5 max-w-xl text-pretty text-muted-foreground">
+          {p.description}
+        </p>
+      </div>
+      <div class="flex gap-2 text-sm font-semibold">
         <button
-          class="flex items-center gap-2 rounded-full bg-foreground px-4 py-2.5 text-sm font-medium text-background [&_svg]:size-4.5"
-          data-copy={p.prompt}
+          class="flex items-center gap-2 rounded-full border px-4 py-2.5 hover:bg-muted aria-pressed:text-brand aria-pressed:[&_svg]:fill-current"
+          data-save={p.slug}
         >
-          <Copy />
-          Copy prompt
+          <Bookmark size={16} />
+          Save
         </button>
         <button
-          class="icon-action"
-          data-save={p.slug}
-          aria-label="Save pattern"
+          data-share
+          class="flex items-center gap-2 rounded-full border px-4 py-2.5 hover:bg-muted"
         >
-          <Bookmark />
+          <Share2 size={16} />
+          Share
         </button>
       </div>
+    </div>
+    <nav
+      aria-label="Pattern sections"
+      class="mb-5 flex flex-wrap items-center gap-2"
+    >
+      {sections.map(({ label, href, Icon }) => (
+        <a
+          class="inline-flex items-center gap-2 rounded-lg bg-muted px-3.5 py-2 text-sm font-medium hover:bg-brand/10 focus-visible:outline-2"
+          href={href}
+        >
+          <Icon size={16} aria-hidden="true" />
+          {label}
+        </a>
+      ))}
+    </nav>
+    <section id="demo" aria-label="Demo" tabindex="-1" class="scroll-mt-5">
+      <PreviewPanel p={p} />
     </section>
+    <div class="mt-6 grid gap-5 min-[1100px]:grid-cols-[minmax(270px,0.85fr)_1.5fr]">
+      <CustomizePanel settings={settings} />
+      <PromptPanel prompt={prompt} />
+    </div>
   </div>
-  <h2 class="mt-15 text-2xl font-semibold tracking-tight">More patterns</h2>
+  <section
+    id="about"
+    aria-labelledby="about-title"
+    tabindex="-1"
+    class="mt-10 scroll-mt-5 border-y py-8"
+  >
+    <h2 id="about-title" class="mb-5 text-2xl font-semibold tracking-tight">
+      About {p.name}
+    </h2>
+    <div class="grid gap-6 text-sm leading-relaxed text-muted-foreground md:grid-cols-3">
+      {p.howItWorks && (
+        <div>
+          <h3 class="mb-2 text-base font-semibold text-foreground">
+            How it works
+          </h3>
+          {p.howItWorks}
+        </div>
+      )}
+      <div>
+        <h3 class="mb-2 text-base font-semibold text-foreground">
+          When to use it
+        </h3>
+        {p.useCase}
+      </div>
+      <div>
+        <h3 class="mb-2 text-base font-semibold text-foreground">
+          Also known as
+        </h3>
+        {p.aliases.join(" · ")}
+      </div>
+    </div>
+  </section>
+  <h2 class="mt-10 text-2xl font-semibold tracking-tight">Related patterns</h2>
   <Gallery items={related} />
 </LibraryLayout>
+<script src="../../lib/playground.ts"></script>

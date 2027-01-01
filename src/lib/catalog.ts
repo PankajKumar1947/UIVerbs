@@ -23,6 +23,7 @@ const schema = z.object({
   category: text,
   subcategory: text,
   description: text,
+  howItWorks: text.optional(),
   useCase: text,
   prompt: text,
   aliases: z.array(text),

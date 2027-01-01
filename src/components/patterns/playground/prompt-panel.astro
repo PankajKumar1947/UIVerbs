@@ -1,0 +1,31 @@
+---
+import { Copy, Terminal } from "lucide-react";
+interface Props {
+  prompt: string;
+}
+const { prompt } = Astro.props;
+---
+
+<section
+  tabindex="-1"
+  aria-label="AI prompt"
+  id="prompt"
+  class="scroll-mt-5 rounded-2xl border bg-muted/40 p-5 sm:p-6"
+>
+  <div class="mb-4 flex items-center justify-between gap-2">
+    <h2 class="flex items-center gap-2 text-lg font-semibold tracking-tight">
+      <Terminal size={19} />
+      AI prompt
+    </h2>
+    <button
+      class="inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background hover:bg-brand hover:text-white"
+      data-copy={prompt}
+    >
+      <Copy size={15} />
+      Copy prompt
+    </button>
+  </div>
+  <p data-prompt class="text-[15px] leading-7 text-pretty">
+    {prompt}
+  </p>
+</section>

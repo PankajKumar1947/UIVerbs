@@ -5,10 +5,11 @@
   "aliases": ["stacked postcards", "fan out", "deck"],
   "tags": ["cards", "carousel", "gallery", "rotate"],
   "description": "Click the top landscape to cycle through a stack of illustrated cards.",
+  "howItWorks": "Each press moves the front postcard to the back. The remaining cards rotate into their new positions.",
   "useCase": "Use this for compact galleries and project previews.",
   "demo": {
     "component": "Deck",
     "instruction": "Click"
   },
-  "prompt": "Fan three white-bordered landscape postcards on a cool gray background. When clicked, tapped or activated with Enter, move the front card behind the stack. Keep the remaining cards slightly angled. Skip the transition for reduced motion."
+  "prompt": "Fan three white-bordered landscape postcards on a cool gray background. When clicked, tapped or activated with Enter, move the front card behind the stack. Rotate the back cards by ±{{angle}} degrees and transition over {{duration}}ms. Skip the transition for reduced motion."
 }

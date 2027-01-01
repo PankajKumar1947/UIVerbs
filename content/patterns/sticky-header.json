@@ -5,6 +5,7 @@
   "aliases": ["navigation stays at the top", "fixed menu"],
   "tags": ["navigation", "sticky", "header"],
   "description": "A compact navigation bar stays at the top as the article moves beneath it.",
+  "howItWorks": "The header stays above the moving content and becomes opaque as the first panel slides past it.",
   "useCase": "Keep context visible on long pages.",
   "demo": {
     "component": "Scroll",

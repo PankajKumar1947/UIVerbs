@@ -1,0 +1,60 @@
+---
+import { SlidersHorizontal, RotateCcw } from "lucide-react";
+import type { Setting } from "@/lib/pattern-settings";
+interface Props {
+  settings: Setting[];
+}
+const { settings } = Astro.props;
+---
+
+<section class="rounded-2xl border p-5 sm:p-6">
+  <div class="mb-6 flex items-center justify-between">
+    <h2 class="flex items-center gap-2 font-semibold text-lg tracking-tight">
+      <SlidersHorizontal size={18} />
+      Customize
+    </h2>
+    <button
+      data-restore
+      class="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-brand"
+    >
+      <RotateCcw size={14} />
+      Reset
+    </button>
+  </div>
+  <div class="grid gap-5">
+    {settings.map((s) => (
+      <label class="grid gap-2.5 text-sm font-medium">
+        <span class="flex items-center justify-between">
+          {s.label}
+          {!s.choices && (
+            <output class="rounded-md bg-muted px-2 py-1 text-xs tabular-nums">
+              {s.value}
+              {s.unit}
+            </output>
+          )}
+        </span>
+        {s.choices ? (
+          <select
+            data-setting={s.key}
+            class="rounded-lg border bg-background px-3 py-2 text-sm"
+          >
+            {s.choices.map((label, i) => (
+              <option value={i}>{label}</option>
+            ))}
+          </select>
+        ) : (
+          <input
+            type="range"
+            class="w-full cursor-pointer accent-brand"
+            data-setting={s.key}
+            data-unit={s.unit}
+            min={s.min}
+            max={s.max}
+            step={s.step}
+            value={s.value}
+          />
+        )}
+      </label>
+    ))}
+  </div>
+</section>

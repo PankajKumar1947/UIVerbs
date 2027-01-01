@@ -5,6 +5,7 @@
   "aliases": ["rows slide over each other", "sticky services"],
   "tags": ["services", "sticky", "rows", "stack"],
   "description": "Each new service panel slides up over the previous one.",
+  "howItWorks": "Each incoming panel covers the previous description while leaving its title visible.",
   "useCase": "Keep an index of services visible during a walkthrough.",
   "demo": {
     "component": "Scroll",

@@ -4,9 +4,11 @@ function bind(root: HTMLElement) {
   const viewport = root.querySelector<HTMLElement>("[data-scroll]")!;
   const scene = root.querySelector<HTMLElement>("[data-scene]")!;
   const distance = root.querySelector<HTMLElement>("[data-distance]")!;
-  const progress = root.querySelector<HTMLInputElement>("[data-progress]");
-  const output = root.querySelector("output");
-  const amount = root.querySelector<HTMLInputElement>("[data-amount]");
+  const preview = root.closest("[data-preview]");
+  const progress = preview?.querySelector<HTMLInputElement>("[data-progress]");
+  const output = preview?.querySelector("output");
+  let factor = 1,
+    ease = 0;
   const counter = scene.querySelector<HTMLElement>("[data-number]");
   const effect = root.dataset.effect as Effect;
   let last = 0,
@@ -15,9 +17,14 @@ function bind(root: HTMLElement) {
   const extent = () =>
     Math.max(1, viewport.scrollHeight - viewport.clientHeight);
   function render() {
-    const actual = Math.min(1, Math.max(0, viewport.scrollTop / extent()));
-    const factor = Number(amount?.value ?? 100) / 100;
-    const value = Math.round(actual * 100);
+    const fraction = Math.min(1, Math.max(0, viewport.scrollTop / extent()));
+    const actual =
+      ease === 1
+        ? fraction ** 2
+        : ease === 2
+          ? 1 - (1 - fraction) ** 2
+          : fraction;
+    const value = Math.round(fraction * 100);
     if (progress) progress.value = String(value);
     if (output) output.value = value + "%";
     // Reduced motion uses discrete poses for large spatial changes.
@@ -46,7 +53,7 @@ function bind(root: HTMLElement) {
         (viewport.scrollTop - last) / Math.max(16, Math.min(65, now - time));
       const tilt = reduced.matches
         ? 0
-        : Math.max(-10, Math.min(10, velocity * 7 * factor));
+        : Math.max(-10 * factor, Math.min(10 * factor, velocity * 7 * factor));
       scene.style.setProperty("--tilt", tilt + "deg");
       last = viewport.scrollTop;
       time = now;
@@ -57,29 +64,41 @@ function bind(root: HTMLElement) {
       );
     }
   }
-  const updateAmount = () => {
-    if (amount && effect === "pinned-horizontal-slide") {
-      const fraction = viewport.scrollTop / extent();
-      distance.style.height = Number(amount.value) * 1.8 + "%";
-      viewport.scrollTop = fraction * extent();
-    }
+  function configure() {
+    const fraction = viewport.scrollTop / extent();
+    factor = Number(root.dataset.amount ?? 100) / 100;
+    ease = Number(root.dataset.ease ?? 0);
+    distance.style.height = (root.dataset.distance ?? 180) + "%";
+    const count = Number(root.dataset.steps ?? 4);
+    if (preview)
+      root
+        .querySelectorAll<HTMLElement>("[data-milestone]")
+        .forEach((el, i) => {
+          el.hidden = i >= count;
+          el.querySelector("span")!.style.setProperty(
+            "--lit",
+            "clamp(0,(var(--p) - " + i / (count - 1) + " + .035) * 30,1)",
+          );
+        });
+    viewport.scrollTop = fraction * extent();
     render();
-  };
+  }
+  root.addEventListener("configure", configure);
+  const reset = root.querySelector<HTMLButtonElement>("[data-reset]");
+  if (reset)
+    reset.onclick = () => {
+      viewport.scrollTop = last = 0;
+      render();
+    };
   if (progress)
     progress.oninput = () => {
       viewport.scrollTop = (extent() * Number(progress.value)) / 100;
       render();
     };
-  if (amount) amount.oninput = updateAmount;
-  root.querySelector<HTMLButtonElement>("[data-reset]")!.onclick = () => {
-    if (amount) amount.value = "100";
-    viewport.scrollTop = last = 0;
-    updateAmount();
-  };
   viewport.addEventListener("scroll", render, { passive: true });
   reduced.addEventListener("change", render);
   new ResizeObserver(render).observe(viewport);
-  render();
+  configure();
 }
 const observer = new IntersectionObserver(
   (entries) => {

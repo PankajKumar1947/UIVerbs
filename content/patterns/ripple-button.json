@@ -5,10 +5,11 @@
   "aliases": ["circle spreads on press", "click wave"],
   "tags": ["button", "feedback", "microinteraction"],
   "description": "A circle expands from the press point and fades across the button.",
+  "howItWorks": "A circle grows from the point of contact. The button’s outline clips the expanding wave as it fades.",
   "useCase": "Use this to acknowledge a tap without changing the label.",
   "demo": {
     "component": "Ripple",
     "instruction": "Click"
   },
-  "prompt": "Create a dark rounded button labeled Press me on pale mint. Clip a translucent white ripple to the button, starting at the click coordinates and fading over 600ms. Start keyboard ripples in the center and use a simple highlight for reduced motion."
+  "prompt": "Create a dark button with a corner radius of {{rounding}}% of the preview width labeled Press me on pale mint. Clip a translucent white ripple to the button, starting at the click coordinates and fading over {{duration}}ms. Start keyboard ripples in the center and use a simple highlight for reduced motion."
 }

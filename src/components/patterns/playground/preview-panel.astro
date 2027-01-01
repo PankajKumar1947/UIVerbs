@@ -1,0 +1,151 @@
+---
+import {
+  Monitor,
+  Tablet,
+  Smartphone,
+  Maximize2,
+  Minimize2,
+  RotateCcw,
+  Play,
+  Pause,
+} from "lucide-react";
+import type { Pattern } from "@/lib/catalog";
+import Demo from "../pattern-demo.astro";
+interface Props {
+  p: Pattern;
+}
+const { p } = Astro.props;
+const scroll = p.demo.instruction === "Scroll";
+const devices = [
+  { label: "Desktop", Icon: Monitor },
+  { label: "Tablet", Icon: Tablet },
+  { label: "Mobile", Icon: Smartphone },
+];
+---
+
+<div
+  data-preview
+  class="group/preview flex flex-col overflow-hidden rounded-2xl border bg-background shadow-xs data-[full=true]:fixed data-[full=true]:inset-0 data-[full=true]:z-50 data-[full=true]:rounded-none data-[full=true]:border-none"
+>
+  <div class="relative flex h-14 shrink-0 items-center justify-between gap-1 px-3 sm:px-5">
+    <span class="hidden items-center gap-2 text-sm font-semibold sm:flex">
+      <span class="size-2 rounded-full bg-emerald-500"></span>Live preview
+    </span>
+    <div
+      role="group"
+      aria-label="Preview width"
+      class="sm:absolute sm:left-1/2 sm:-translate-x-1/2 flex gap-0.5 rounded-xl bg-muted p-1"
+    >
+      {devices.map(({ label, Icon }, i) => (
+        <button
+          class="icon-action h-7.5 w-9 aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-xs [&_svg]:fill-none!"
+          aria-label={label}
+          title={label}
+          data-device={label}
+          aria-pressed={i === 0}
+        >
+          <Icon />
+        </button>
+      ))}
+    </div>
+    <div class="flex gap-1">
+      <button
+        class="icon-action"
+        data-restart
+        aria-label="Restart preview"
+        title="Restart preview"
+      >
+        <RotateCcw />
+      </button>
+      <button
+        class="icon-action"
+        data-fullscreen
+        aria-label="Enter fullscreen"
+        title="Enter fullscreen"
+      >
+        <Maximize2 className="group-data-[full=true]/preview:hidden" />
+        <Minimize2 className="hidden group-data-[full=true]/preview:block" />
+      </button>
+    </div>
+  </div>
+  <div class="preview-space grid min-h-0 place-items-center overflow-hidden border-t bg-muted group-data-[full=true]/preview:flex-1">
+    <div data-view="Desktop" class="frame w-full">
+      <Demo p={p} detail />
+    </div>
+  </div>
+  {scroll && (
+    <div class="flex h-14 shrink-0 items-center gap-3 border-t px-3 sm:px-5">
+      <button
+        data-play
+        class="icon-action group"
+        title="Play demo"
+        aria-label="Play demo"
+      >
+        <Play className="group-data-playing:hidden" />
+        <Pause className="hidden group-data-playing:block" />
+      </button>
+      <input
+        aria-label="Scroll progress"
+        class="min-w-0 flex-1 cursor-pointer accent-brand"
+        type="range"
+        data-progress
+        min="0"
+        max="100"
+        value="0"
+      />
+      <output data-percent class="w-11 text-right text-sm tabular-nums">
+        0%
+      </output>
+    </div>
+  )}
+</div>
+<style>
+  .preview-space {
+    background-image: radial-gradient(var(--border) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+  .frame[data-view="Tablet"] {
+    max-width: min(90%, 680px);
+  }
+  .frame[data-view="Mobile"] {
+    max-width: min(80%, 390px);
+  }
+  .frame :global(.stage),
+  .frame :global([data-window]) {
+    border-radius: 0;
+  }
+  .frame[data-view="Desktop"] :global([data-effect="parallax"] [data-window]) {
+    aspect-ratio: 2.28;
+  }
+  .frame[data-view="Mobile"] :global([data-effect="parallax"] [data-window]) {
+    aspect-ratio: 0.92;
+  }
+  @media (max-width: 640px) {
+    .frame[data-view="Desktop"]
+      :global([data-effect="parallax"] [data-window]) {
+      aspect-ratio: 1.56;
+    }
+  }
+  [data-full="true"] .preview-space {
+    container-type: size;
+  }
+  [data-full="true"] .frame {
+    max-height: 100%;
+    width: min(100%, 156cqh);
+  }
+  [data-full="true"]
+    .frame[data-view="Desktop"]:has(:global([data-effect="parallax"])) {
+    width: 100%;
+  }
+  [data-full="true"]
+    .frame[data-view="Desktop"]
+    :global([data-effect="parallax"] [data-window]) {
+    height: calc(100dvh - 113px);
+    aspect-ratio: auto;
+  }
+  [data-full="true"]
+    .frame[data-view="Mobile"]
+    :global([data-effect="parallax"] [data-window]) {
+    max-height: calc(100dvh - 113px);
+  }
+</style>

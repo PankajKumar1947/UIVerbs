@@ -13,22 +13,15 @@ interface Props {
   detail?: boolean;
 }
 const { effect, name, detail, steps = 4, accent = "#b8e635" } = Astro.props;
-const controls: Partial<Record<Effect, string>> = {
-  parallax: "Depth",
-  "pinned-horizontal-slide": "Scroll distance",
-  "skew-scroll": "Tilt",
-  "scroll-scrubbing": "Orbit length",
-  "sticky-stacking-cards": "Overlap",
-  "cards-fan-out": "Spread",
-  "card-flip-in": "Rotation",
-};
-const control = controls[effect];
 const badge =
   "absolute top-3 z-10 flex items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-md";
 ---
 
 <div data-effect={effect} class="min-w-0">
-  <div class="@container relative isolate aspect-[1.56] overflow-hidden rounded-[17px] bg-zinc-100 select-none">
+  <div
+    data-window
+    class="@container relative isolate aspect-[1.56] overflow-hidden rounded-[17px] bg-zinc-100 select-none"
+  >
     <div
       class:list={[
         badge,
@@ -38,14 +31,16 @@ const badge =
       <Mouse size={13} />
       Scroll
     </div>
-    <button
-      class:list={[badge, "right-3 size-7 hover:bg-black/70"]}
-      data-reset
-      aria-label={"Reset " + name}
-      title="Reset demo"
-    >
-      <RotateCcw size={14} />
-    </button>
+    {!detail && (
+      <button
+        class:list={[badge, "right-3 size-7 hover:bg-black/70"]}
+        data-reset
+        aria-label={"Reset " + name}
+        title="Reset demo"
+      >
+        <RotateCcw size={14} />
+      </button>
+    )}
     <div
       class="absolute inset-0 overflow-x-hidden overflow-y-auto -outline-offset-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       role="region"
@@ -68,9 +63,13 @@ const badge =
                 style="scale:1 var(--p)"
               ></div>
               {["Research", "Wireframes", "Visual design", "Handoff"]
-                .slice(0, steps)
+                .slice(0, detail ? 4 : steps)
                 .map((label, i) => (
-                  <div class="relative flex h-0 items-center pl-[6cqw] text-[4.5cqw] font-medium">
+                  <div
+                    hidden={i >= steps}
+                    data-milestone
+                    class="relative flex h-0 items-center pl-[6cqw] text-[4.5cqw] font-medium"
+                  >
                     <span
                       class="absolute -left-[.35cqw] size-[3.5cqw] -translate-x-1/2 rounded-full bg-[#5b5b65] ring-[1cqw] ring-[#222226]"
                       style={{
@@ -110,34 +109,5 @@ const badge =
       <div data-distance class="h-[180%]" aria-hidden="true"></div>
     </div>
   </div>
-  {detail && (
-    <div class="mt-4 grid gap-3 text-sm text-muted-foreground">
-      <label class="flex items-center gap-3">
-        Progress
-        <input
-          class="min-w-0 flex-1 accent-brand"
-          type="range"
-          data-progress
-          min="0"
-          max="100"
-          value="0"
-        />
-        <output class="w-11 text-right tabular-nums">0%</output>
-      </label>
-      {control && (
-        <label class="flex items-center gap-3">
-          {control}
-          <input
-            class="min-w-0 flex-1 accent-brand"
-            type="range"
-            data-amount
-            min="50"
-            max="120"
-            value="100"
-          />
-        </label>
-      )}
-    </div>
-  )}
 </div>
 <script src="../../../lib/scroll-demos.ts"></script>

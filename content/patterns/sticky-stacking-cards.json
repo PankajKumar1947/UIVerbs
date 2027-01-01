@@ -5,6 +5,7 @@
   "aliases": ["cards pile up as I scroll", "overlapping cards"],
   "tags": ["stack", "sticky", "cards", "overlap"],
   "description": "Cards slide up and settle over earlier cards, leaving their top edges visible.",
+  "howItWorks": "Each card starts moving when the previous card reaches its slot. A small vertical offset keeps the earlier titles visible.",
   "useCase": "Present a short collection in a compact space.",
   "demo": {
     "component": "Scroll",
@@ -13,5 +14,5 @@
       "effect": "sticky-stacking-cards"
     }
   },
-  "prompt": "Give three cards successive sticky offsets. Move the next card upward into the stack and scale the preceding card down to 92%. Keep each title strip exposed, with the newest card on top. Release the stack after the third card. Support reverse scrolling, touch and keyboard input. Respect reduced motion and keep essential content accessible."
+  "prompt": "Give three cards successive sticky offsets of {{offset}}% of the preview width. Move the next card upward into the stack and scale the preceding card down to 92%. Keep each title strip exposed, with the newest card on top. Release the stack after the third card. Support reverse scrolling, touch and keyboard input. Respect reduced motion and keep essential content accessible."
 }

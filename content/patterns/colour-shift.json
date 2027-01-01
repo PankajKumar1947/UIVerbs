@@ -5,6 +5,7 @@
   "aliases": ["color shift", "background changes color"],
   "tags": ["colour", "color", "gradient", "transition"],
   "description": "The background, typography and graphic change palette together.",
+  "howItWorks": "The background passes through three color stops. The flower and lettering follow separate color transitions.",
   "useCase": "Mark transitions between chapters without a hard cut.",
   "demo": {
     "component": "Scroll",

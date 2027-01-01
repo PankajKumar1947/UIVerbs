@@ -5,6 +5,7 @@
   "aliases": ["scroll progress bar", "how far through an article"],
   "tags": ["progress", "reading", "article", "bar"],
   "description": "A fixed bar and percentage show how much of an article you have scrolled through.",
+  "howItWorks": "The bar divides the current scroll position by the available scroll distance. At the bottom it reaches 100%.",
   "useCase": "Give readers a position indicator in long articles.",
   "demo": {
     "component": "Scroll",

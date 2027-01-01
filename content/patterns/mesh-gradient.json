@@ -5,10 +5,11 @@
   "aliases": ["moving colors", "gradient blur"],
   "tags": ["aurora", "color", "mesh", "background"],
   "description": "Move the center of a blended color field with a drag.",
+  "howItWorks": "Soft radial gradients overlap a linear gradient. Drag to reposition the warm focal point.",
   "useCase": "Use this to experiment with the background of a hero section.",
   "demo": {
     "component": "Mesh",
     "instruction": "Drag"
   },
-  "prompt": "Layer soft radial gradients of apricot, pink, lavender and cobalt. Move the warm focal point with pointer drag or arrow keys. Fill the container edge to edge without hard color stops."
+  "prompt": "Layer soft radial gradients of apricot, pink, lavender and cobalt. Position the warm focal point at {{x}}% from the left and {{y}}% from the top. Move the warm focal point with pointer drag or arrow keys. Fill the container edge to edge without hard color stops."
 }

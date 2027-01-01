@@ -8,6 +8,7 @@
   ],
   "tags": ["text", "fill", "typography", "reading"],
   "description": "Words brighten in reading order as the paragraph stays in place.",
+  "howItWorks": "Each word receives a portion of the scroll track. Its color changes as progress moves through that interval.",
   "useCase": "Pace a short statement alongside a product story.",
   "demo": {
     "component": "Scroll",

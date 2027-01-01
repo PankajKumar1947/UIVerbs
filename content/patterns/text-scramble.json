@@ -9,10 +9,11 @@
   ],
   "tags": ["typography", "typewriter", "glitch", "reveal"],
   "description": "Random characters resolve into a readable word from left to right.",
+  "howItWorks": "Click the word to cycle through random glyphs. Letters settle into their original positions from left to right.",
   "useCase": "Use this for short display headlines or launch announcements.",
   "demo": {
     "component": "Scramble",
     "instruction": "Click"
   },
-  "prompt": "Pair a bold white word with a lime starburst on charcoal. On activation, cycle random glyphs and resolve the original letters left to right in 750ms. Reserve the word width and keep its accessible label stable. Show the final text immediately for reduced motion."
+  "prompt": "Pair a bold white word with a lime starburst on charcoal. On activation, cycle random glyphs and resolve the original letters left to right in {{duration}}ms. Set the font size to {{size}}% of the preview width. Reserve the word width and keep its accessible label stable. Show the final text immediately for reduced motion."
 }

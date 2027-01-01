@@ -106,7 +106,7 @@ const slider = ["Lines", "Mesh", "Globe"].includes(id);
       )}
       {id === "Scramble" && (
         <span class="word flex items-center gap-[2cqw] text-[11.5cqw] tracking-[-0.065em] text-white">
-          <b class="w-[49cqw] font-semibold whitespace-nowrap">Scramble</b>
+          <b class="w-[4.3em] font-semibold whitespace-nowrap">Scramble</b>
           <svg
             class="w-[10cqw] fill-[#c1ff50] transition-[rotate] duration-600"
             viewBox="-50 -50 100 100"
@@ -255,7 +255,7 @@ const slider = ["Lines", "Mesh", "Globe"].includes(id);
       1cqw 1cqw 0.1cqw #5514ec,
       1.3cqw 1.3cqw 0.2cqw #3800da;
     translate: 0 9cqw;
-    transition: translate 0.45s cubic-bezier(0.2, 0.75, 0.3, 1);
+    transition: translate var(--duration, 450ms) cubic-bezier(0.2, 0.75, 0.3, 1);
   }
   .plates i:nth-child(2) {
     translate: 0 0;
@@ -272,10 +272,10 @@ const slider = ["Lines", "Mesh", "Globe"].includes(id);
       1.25cqw 1.25cqw 0.3cqw #6434fc;
   }
   .Layers :is(.spread, :focus-visible) .plates i:first-child {
-    translate: 0 15cqw;
+    translate: 0 var(--spread, 15cqw);
   }
   .Layers :is(.spread, :focus-visible) .plates i:last-child {
-    translate: 0 -15cqw;
+    translate: 0 calc(-1 * var(--spread, 15cqw));
   }
   .Scramble {
     background: radial-gradient(ellipse at bottom, #202122, #101113 78%);
@@ -292,7 +292,8 @@ const slider = ["Lines", "Mesh", "Globe"].includes(id);
       inset 0 -0.6cqw 0.5cqw #e74200,
       0 2.6cqw 5cqw #fa490454,
       0 0.45cqw #cd4209;
-    transition: translate 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.5);
+    transition: translate var(--duration, 350ms)
+      cubic-bezier(0.2, 0.9, 0.4, 1.5);
   }
   .Magnet:hover :global(.pointer) {
     opacity: 0;
@@ -316,13 +317,13 @@ const slider = ["Lines", "Mesh", "Globe"].includes(id);
     border-radius: 2.8cqw;
     box-shadow: 0 2cqw 4cqw #11133736;
     overflow: hidden;
-    transition: transform 0.45s;
+    transition: transform var(--duration, 450ms);
   }
   .deck span:nth-child(1) {
-    transform: rotate(-15deg) translate(-15%, -3%);
+    transform: rotate(calc(-1 * var(--angle, 15deg))) translate(-15%, -3%);
   }
   .deck span:nth-child(2) {
-    transform: rotate(14deg) translate(16%, -3%);
+    transform: rotate(var(--angle, 15deg)) translate(16%, -3%);
   }
   .deck span:nth-child(3) {
     transform: translateY(6%);

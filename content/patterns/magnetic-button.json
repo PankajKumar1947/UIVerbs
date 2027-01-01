@@ -5,10 +5,11 @@
   "aliases": ["button follows my mouse", "magnetic pull"],
   "tags": ["cursor", "pointer", "hover", "spring", "cta"],
   "description": "A button leans toward your pointer and springs back when you leave.",
+  "howItWorks": "The pointer’s distance from the center determines the button’s offset. Moving outside the frame lets it spring back.",
   "useCase": "Use this to draw attention to a single call to action.",
   "demo": {
     "component": "Magnet",
     "instruction": "Hover"
   },
-  "prompt": "Center an orange pill button with a white diagonal arrow on warm peach. Give it a subtle glossy rim and a soft orange shadow. Track the pointer inside its container, limit displacement to 36px and spring back on exit. Keep the hit area stable, support tap and keyboard feedback, and respect reduced motion."
+  "prompt": "Center an orange pill button with a white diagonal arrow on warm peach. Give it a subtle glossy rim and a soft orange shadow. Track the pointer inside its container, limit displacement to {{travel}}px and spring back over {{duration}}ms on exit. Keep the hit area stable, support tap and keyboard feedback, and respect reduced motion."
 }

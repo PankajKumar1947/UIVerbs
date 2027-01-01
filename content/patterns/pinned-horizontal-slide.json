@@ -5,6 +5,7 @@
   "aliases": ["the page goes sideways when I scroll down", "horizontal scroll"],
   "tags": ["horizontal", "panels", "pin", "gallery"],
   "description": "Vertical scrolling moves a strip of posters sideways while the frame stays in place.",
+  "howItWorks": "The frame stays still while vertical scroll distance drives the horizontal position of a single strip of posters.",
   "useCase": "Walk visitors through a sequence of projects.",
   "demo": {
     "component": "Scroll",

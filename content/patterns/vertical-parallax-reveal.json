@@ -5,6 +5,7 @@
   "aliases": ["rows open vertically to reveal projects", "services parallax"],
   "tags": ["services", "vertical", "reveal", "parallax"],
   "description": "A service row opens vertically while an illustration shifts inside its crop.",
+  "howItWorks": "The illustration moves within a growing crop. The two speeds give each strip a sense of depth.",
   "useCase": "Show project artwork alongside the service it represents.",
   "demo": {
     "component": "Scroll",

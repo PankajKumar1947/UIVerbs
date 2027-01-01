@@ -5,11 +5,12 @@
   "aliases": ["line fills as I scroll", "scroll progress timeline"],
   "tags": ["vertical", "progress", "steps", "process"],
   "description": "A vertical line fills as you scroll, lighting up each step as you reach it.",
+  "howItWorks": "A line grows between evenly spaced milestones. Each marker changes color when the line reaches it.",
   "useCase": "Use this to show milestones in a project roadmap.",
   "demo": {
     "component": "Timeline",
     "instruction": "Scroll",
     "props": { "steps": 4, "accent": "#b8e635" }
   },
-  "prompt": "Build a four-step vertical timeline on charcoal. Link a lime line to scroll progress and activate each marker as it passes. Reverse the fill on upward scroll. Keep all labels readable and offer a keyboard-scrollable region."
+  "prompt": "Build a {{steps}}-step vertical timeline on charcoal. Link a lime line to scroll progress and activate each marker as it passes. Reverse the fill on upward scroll. Keep all labels readable and offer a keyboard-scrollable region."
 }
