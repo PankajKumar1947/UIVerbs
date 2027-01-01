@@ -1,5 +1,14 @@
 // Registered demo variants. Each JSON entry selects a family and a variant.
 export const families: Record<string, string[]> = {
+  spatial: [
+    "product-rotation",
+    "particle-morph",
+    "perspective-carousel",
+    "horizontal-carousel",
+    "svg-path-draw",
+    "stroke-erase",
+    "shape-morph",
+  ],
   actions: [
     "curtain-reveal",
     "liquid-wipe",

@@ -1,0 +1,27 @@
+{
+  "name": "Horizontal Carousel",
+  "category": "animations",
+  "subcategory": "3d",
+  "aliases": [
+    "sideways slider",
+    "horizontal slider"
+  ],
+  "tags": [
+    "3d",
+    "drag",
+    "horizontal",
+    "carousel"
+  ],
+  "description": "A strip of numbered covers moves horizontally.",
+  "howItWorks": "Translate equal-width cards along one axis and center each successive item at regular intervals.",
+  "useCase": "Compare items without changing their apparent size.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Drag",
+    "props": {
+      "variant": "horizontal-carousel",
+      "family": "spatial"
+    }
+  },
+  "prompt": "Create a responsive Horizontal Carousel example. A strip of numbered covers moves horizontally. Translate equal-width cards along one axis and center each successive item at regular intervals. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

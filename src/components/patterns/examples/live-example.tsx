@@ -1,3 +1,4 @@
+import Spatial from "./spatial";
 import Actions from "./actions";
 import Pointer from "./pointer";
 import { useEffect, useRef, useState } from "react";
@@ -6,6 +7,7 @@ import type { ExampleProps } from "./types";
 import { families } from "@/lib/example-families";
 import Text from "./text";
 const components: Record<string, ComponentType<ExampleProps>> = {
+  spatial: Spatial,
   actions: Actions,
   pointer: Pointer,
   text: Text,
