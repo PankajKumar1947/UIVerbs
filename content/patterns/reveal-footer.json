@@ -1,0 +1,25 @@
+{
+  "name": "Reveal Footer",
+  "category": "sections",
+  "subcategory": "footer",
+  "aliases": [
+    "hidden footer"
+  ],
+  "tags": [
+    "footer",
+    "scroll",
+    "reveal"
+  ],
+  "description": "A closing panel slides over a pinned footer.",
+  "howItWorks": "Scroll the last panel away to uncover the contact information.",
+  "useCase": "Create a deliberate ending to a studio page.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Scroll",
+    "props": {
+      "variant": "reveal-footer",
+      "family": "footer"
+    }
+  },
+  "prompt": "Build a responsive Reveal Footer pattern. A closing panel slides over a pinned footer. Scroll the last panel away to uncover the contact information. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

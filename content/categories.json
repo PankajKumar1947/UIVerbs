@@ -68,6 +68,10 @@
       "portfolio": {
         "name": "Portfolio",
         "intro": "Filter projects and inspect individual works."
+      },
+      "footer": {
+        "name": "Footer",
+        "intro": "Explore page endings and expandable links."
       }
     }
   },

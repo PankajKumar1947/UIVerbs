@@ -1,0 +1,26 @@
+{
+  "name": "Expanding Sitemap",
+  "category": "sections",
+  "subcategory": "footer",
+  "aliases": [
+    "footer accordion"
+  ],
+  "tags": [
+    "footer",
+    "expand",
+    "expanding",
+    "sitemap"
+  ],
+  "description": "Compact footer groups reveal their links on demand.",
+  "howItWorks": "Expand a group to show its destinations while closing the previous one.",
+  "useCase": "Keep a mobile footer compact.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Expand",
+    "props": {
+      "variant": "expanding-sitemap",
+      "family": "footer"
+    }
+  },
+  "prompt": "Build a responsive Expanding Sitemap pattern. Compact footer groups reveal their links on demand. Expand a group to show its destinations while closing the previous one. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

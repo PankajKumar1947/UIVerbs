@@ -1,5 +1,6 @@
 // Registered demo variants. Each JSON entry selects a family and a variant.
 export const families: Record<string, string[]> = {
+  footer: ["reveal-footer", "oversized-contact-link", "expanding-sitemap"],
   portfolio: [
     "masonry-gallery",
     "horizontal-project-reel",

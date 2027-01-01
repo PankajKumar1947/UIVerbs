@@ -1,0 +1,27 @@
+{
+  "name": "Oversized Contact Link",
+  "category": "sections",
+  "subcategory": "footer",
+  "aliases": [
+    "big email"
+  ],
+  "tags": [
+    "footer",
+    "focus",
+    "oversized",
+    "contact",
+    "link"
+  ],
+  "description": "A large contact link anchors the footer.",
+  "howItWorks": "Sweep an underline on hover or focus and expose the email on activation.",
+  "useCase": "Invite inquiries at the end of a portfolio.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Focus",
+    "props": {
+      "variant": "oversized-contact-link",
+      "family": "footer"
+    }
+  },
+  "prompt": "Build a responsive Oversized Contact Link pattern. A large contact link anchors the footer. Sweep an underline on hover or focus and expose the email on activation. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}
