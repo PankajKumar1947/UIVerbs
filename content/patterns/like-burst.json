@@ -1,0 +1,26 @@
+{
+  "name": "Like Burst",
+  "category": "animations",
+  "subcategory": "microinteractions",
+  "aliases": [
+    "favorite confetti"
+  ],
+  "tags": [
+    "microinteractions",
+    "click",
+    "like",
+    "burst"
+  ],
+  "description": "A heart expands surrounded by colorful dots.",
+  "howItWorks": "Send twelve particles outward along evenly spaced rays and retract them on a second press.",
+  "useCase": "Celebrate a new favorite.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Click",
+    "props": {
+      "variant": "like-burst",
+      "family": "actions"
+    }
+  },
+  "prompt": "Create a responsive Like Burst example. A heart expands surrounded by colorful dots. Send twelve particles outward along evenly spaced rays and retract them on a second press. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

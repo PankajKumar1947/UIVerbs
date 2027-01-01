@@ -1,0 +1,26 @@
+{
+  "name": "Ripple",
+  "category": "animations",
+  "subcategory": "microinteractions",
+  "aliases": [
+    "expanding circle",
+    "ink wave"
+  ],
+  "tags": [
+    "microinteractions",
+    "click",
+    "ripple"
+  ],
+  "description": "A circle of ink fills the button and recedes.",
+  "howItWorks": "Clip a contrasting fill to an expanding circle and reverse it on the next activation.",
+  "useCase": "Add reversible ink feedback.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Click",
+    "props": {
+      "variant": "ripple",
+      "family": "actions"
+    }
+  },
+  "prompt": "Create a responsive Ripple example. A circle of ink fills the button and recedes. Clip a contrasting fill to an expanding circle and reverse it on the next activation. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

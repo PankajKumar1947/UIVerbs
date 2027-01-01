@@ -1,0 +1,26 @@
+{
+  "name": "Toggle Bounce",
+  "category": "animations",
+  "subcategory": "microinteractions",
+  "aliases": [
+    "spring switch"
+  ],
+  "tags": [
+    "microinteractions",
+    "click",
+    "toggle",
+    "bounce"
+  ],
+  "description": "A switch overshoots and settles.",
+  "howItWorks": "Move a white thumb between two endpoints using an overshooting easing curve and change the track color.",
+  "useCase": "Confirm a binary preference.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Click",
+    "props": {
+      "variant": "toggle-bounce",
+      "family": "actions"
+    }
+  },
+  "prompt": "Create a responsive Toggle Bounce example. A switch overshoots and settles. Move a white thumb between two endpoints using an overshooting easing curve and change the track color. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

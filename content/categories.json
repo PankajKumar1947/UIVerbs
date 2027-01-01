@@ -26,6 +26,10 @@
       "page-transitions": {
         "name": "Page transitions",
         "intro": "Open a project and reverse the transition to return to the index."
+      },
+      "microinteractions": {
+        "name": "Microinteractions",
+        "intro": "Try reversible responses to taps, toggles and actions."
       }
     }
   },

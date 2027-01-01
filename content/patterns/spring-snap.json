@@ -1,0 +1,26 @@
+{
+  "name": "Spring Snap",
+  "category": "animations",
+  "subcategory": "microinteractions",
+  "aliases": [
+    "snap between endpoints"
+  ],
+  "tags": [
+    "microinteractions",
+    "click",
+    "spring",
+    "snap"
+  ],
+  "description": "A handle springs between two stops.",
+  "howItWorks": "Translate the handle along a track with a fast overshoot and damped return.",
+  "useCase": "Show which side of a two-position control is selected.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Click",
+    "props": {
+      "variant": "spring-snap",
+      "family": "actions"
+    }
+  },
+  "prompt": "Create a responsive Spring Snap example. A handle springs between two stops. Translate the handle along a track with a fast overshoot and damped return. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}
