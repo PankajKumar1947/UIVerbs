@@ -94,6 +94,10 @@
       "loaders": {
         "name": "Loaders",
         "intro": "Simulate loading and replay completion states."
+      },
+      "forms": {
+        "name": "Forms",
+        "intro": "Edit sample inputs and inspect feedback."
       }
     }
   },

@@ -1,3 +1,4 @@
+import Forms from "./forms";
 import Loaders from "./loaders";
 import Navigation from "./navigation";
 import Footer from "./footer";
@@ -16,6 +17,7 @@ import type { ExampleProps } from "./types";
 import { families } from "@/lib/example-families";
 import Text from "./text";
 const components: Record<string, ComponentType<ExampleProps>> = {
+  forms: Forms,
   loaders: Loaders,
   navigation: Navigation,
   footer: Footer,

@@ -1,5 +1,11 @@
 // Registered demo variants. Each JSON entry selects a family and a variant.
 export const families: Record<string, string[]> = {
+  forms: [
+    "floating-label",
+    "inline-validation",
+    "password-reveal",
+    "segmented-control",
+  ],
   loaders: [
     "skeleton",
     "shimmer",
