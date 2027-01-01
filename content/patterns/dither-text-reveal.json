@@ -1,0 +1,30 @@
+{
+  "name": "Dither Text Reveal",
+  "category": "animations",
+  "subcategory": "text",
+  "aliases": [
+    "pixel text",
+    "grainy text reveal"
+  ],
+  "tags": [
+    "text",
+    "reels",
+    "instagram",
+    "motion",
+    "dither",
+    "text",
+    "reveal"
+  ],
+  "description": "A coarse dot screen resolves into solid letters.",
+  "howItWorks": "Expand the visible dots in a tiled radial mask as the word sharpens.",
+  "useCase": "Open a digital exhibition.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Type · Replay",
+    "props": {
+      "variant": "dither-text-reveal",
+      "family": "lettering"
+    }
+  },
+  "prompt": "Build a responsive Dither Text Reveal interaction. Use a repeated circular alpha mask. Reduce the tile size and blur together until the mask can be removed seamlessly. Expand the visible dots in a tiled radial mask as the word sharpens. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

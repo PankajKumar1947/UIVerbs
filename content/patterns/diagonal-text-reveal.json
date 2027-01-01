@@ -1,0 +1,30 @@
+{
+  "name": "Diagonal Text Reveal",
+  "category": "animations",
+  "subcategory": "text",
+  "aliases": [
+    "diagonal type entrance",
+    "slanted letter mask"
+  ],
+  "tags": [
+    "text",
+    "reels",
+    "instagram",
+    "motion",
+    "diagonal",
+    "text",
+    "reveal"
+  ],
+  "description": "A slanted edge cuts across the word from left to right.",
+  "howItWorks": "Move a skewed polygon across the type while settling the baseline.",
+  "useCase": "Introduce an editorial headline.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Type · Replay",
+    "props": {
+      "variant": "diagonal-text-reveal",
+      "family": "lettering"
+    }
+  },
+  "prompt": "Build a responsive Diagonal Text Reveal interaction. Start the leading edge outside the word. Reveal the entire last glyph before finishing the upward motion. Move a skewed polygon across the type while settling the baseline. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

@@ -1,0 +1,31 @@
+{
+  "name": "RGB Glitch Text",
+  "category": "animations",
+  "subcategory": "text",
+  "aliases": [
+    "chromatic aberration",
+    "rgb split",
+    "glitch typography"
+  ],
+  "tags": [
+    "text",
+    "reels",
+    "instagram",
+    "motion",
+    "rgb",
+    "glitch",
+    "text"
+  ],
+  "description": "The headline splits into offset cyan and red channels before locking into place.",
+  "howItWorks": "Displace color channels in a few uneven steps, then align them exactly.",
+  "useCase": "Introduce a music or technology release.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Type · Replay",
+    "props": {
+      "variant": "rgb-glitch-text",
+      "family": "lettering"
+    }
+  },
+  "prompt": "Build a responsive RGB Glitch Text interaction. Keep the original word legible on a dark stage. Use offset text shadows with short changes in horizontal position and no flashing background. Displace color channels in a few uneven steps, then align them exactly. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

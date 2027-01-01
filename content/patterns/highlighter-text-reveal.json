@@ -1,0 +1,30 @@
+{
+  "name": "Highlighter Text Reveal",
+  "category": "animations",
+  "subcategory": "text",
+  "aliases": [
+    "marker swipe",
+    "hand drawn highlight"
+  ],
+  "tags": [
+    "text",
+    "reels",
+    "instagram",
+    "motion",
+    "highlighter",
+    "text",
+    "reveal"
+  ],
+  "description": "A stripe of bright ink sweeps behind an editorial word.",
+  "howItWorks": "Scale an irregular marker silhouette from its left edge while keeping the word stationary.",
+  "useCase": "Emphasize one phrase in a headline.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Type · Replay",
+    "props": {
+      "variant": "highlighter-text-reveal",
+      "family": "lettering"
+    }
+  },
+  "prompt": "Build a responsive Highlighter Text Reveal interaction. Use a jagged polygon with a slight negative rotation and place it behind dark type on warm paper. Scale an irregular marker silhouette from its left edge while keeping the word stationary. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

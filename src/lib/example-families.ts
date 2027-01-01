@@ -1,5 +1,15 @@
 // Registered demo variants. Each JSON entry selects a family and a variant.
 export const families: Record<string, string[]> = {
+  lettering: [
+    "rgb-glitch-text",
+    "wave-text",
+    "diagonal-text-reveal",
+    "block-out-text-reveal",
+    "rolling-text",
+    "3d-tube-text",
+    "highlighter-text-reveal",
+    "dither-text-reveal",
+  ],
   lenses: [
     "glass-lens-cursor",
     "image-trail-cursor",

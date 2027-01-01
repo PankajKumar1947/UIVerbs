@@ -1,3 +1,4 @@
+import Lettering from "./lettering";
 import Lenses from "./lenses";
 import Exhibits from "./exhibits";
 import StyleDetails from "./style-details";
@@ -27,6 +28,7 @@ import type { ExampleProps } from "./types";
 import { families } from "@/lib/example-families";
 import Text from "./text";
 const components: Record<string, ComponentType<ExampleProps>> = {
+  lettering: Lettering,
   lenses: Lenses,
   exhibits: Exhibits,
   styledetails: StyleDetails,

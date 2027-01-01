@@ -1,0 +1,30 @@
+{
+  "name": "Rolling Text",
+  "category": "animations",
+  "subcategory": "text",
+  "aliases": [
+    "slot machine letters",
+    "rolling link",
+    "vertical text swap"
+  ],
+  "tags": [
+    "text",
+    "reels",
+    "instagram",
+    "motion",
+    "rolling",
+    "text"
+  ],
+  "description": "Each letter rolls out above its own window while a duplicate enters below.",
+  "howItWorks": "Stack two copies in a clipped line box and translate by exactly one line with staggered delays.",
+  "useCase": "Animate links and calls to action.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Type · Replay",
+    "props": {
+      "variant": "rolling-text",
+      "family": "lettering"
+    }
+  },
+  "prompt": "Build a responsive Rolling Text interaction. Measure one em line boxes. Keep each glyph column fixed and animate its two copies together to avoid gaps. Stack two copies in a clipped line box and translate by exactly one line with staggered delays. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

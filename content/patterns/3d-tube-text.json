@@ -1,0 +1,31 @@
+{
+  "name": "3D Tube Text",
+  "category": "animations",
+  "subcategory": "text",
+  "aliases": [
+    "cylinder text",
+    "rotating letters",
+    "3d flip typography"
+  ],
+  "tags": [
+    "text",
+    "reels",
+    "instagram",
+    "motion",
+    "3d",
+    "tube",
+    "text"
+  ],
+  "description": "Letters rotate forward in sequence as though printed on a drum.",
+  "howItWorks": "Use a shared perspective and animate each glyph through a quarter turn around a recessed axis.",
+  "useCase": "Build a dimensional wordmark.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Type · Replay",
+    "props": {
+      "variant": "3d-tube-text",
+      "family": "lettering"
+    }
+  },
+  "prompt": "Build a responsive 3D Tube Text interaction. Place the pivot behind the letter plane. Travel from edge-on to front-facing with a small angular overshoot and hide the reverse face. Use a shared perspective and animate each glyph through a quarter turn around a recessed axis. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

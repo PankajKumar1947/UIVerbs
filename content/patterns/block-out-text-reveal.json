@@ -1,0 +1,31 @@
+{
+  "name": "Block Out Text Reveal",
+  "category": "animations",
+  "subcategory": "text",
+  "aliases": [
+    "redaction reveal",
+    "block text animation"
+  ],
+  "tags": [
+    "text",
+    "reels",
+    "instagram",
+    "motion",
+    "block",
+    "out",
+    "text",
+    "reveal"
+  ],
+  "description": "A solid block covers each letter, then leaves the new word behind.",
+  "howItWorks": "Expand each rectangle from the left, switch the letter on under cover and retract toward the right.",
+  "useCase": "Create a rhythmic title sequence.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Type · Replay",
+    "props": {
+      "variant": "block-out-text-reveal",
+      "family": "lettering"
+    }
+  },
+  "prompt": "Build a responsive Block Out Text Reveal interaction. Use one opaque overlay per grapheme. Offset starts from left to right and synchronize visibility with full coverage. Expand each rectangle from the left, switch the letter on under cover and retract toward the right. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

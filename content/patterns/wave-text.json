@@ -1,0 +1,29 @@
+{
+  "name": "Wave Text",
+  "category": "animations",
+  "subcategory": "text",
+  "aliases": [
+    "wavy letters",
+    "wave typography"
+  ],
+  "tags": [
+    "text",
+    "reels",
+    "instagram",
+    "motion",
+    "wave",
+    "text"
+  ],
+  "description": "A traveling crest lifts each letter and passes it to its neighbor.",
+  "howItWorks": "Delay the same up-and-down keyframes by one fraction of a beat per character.",
+  "useCase": "Give a short logotype a buoyant entrance.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Type · Replay",
+    "props": {
+      "variant": "wave-text",
+      "family": "lettering"
+    }
+  },
+  "prompt": "Build a responsive Wave Text interaction. Animate graphemes from their shared baseline through a sine-like rise and smaller rebound. Preserve spaces and let the wave settle. Delay the same up-and-down keyframes by one fraction of a beat per character. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}
