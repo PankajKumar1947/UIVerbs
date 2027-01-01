@@ -1,0 +1,26 @@
+{
+  "name": "Spotlight Card",
+  "category": "components",
+  "subcategory": "cards",
+  "aliases": [
+    "light follows cursor on card"
+  ],
+  "tags": [
+    "cards",
+    "hover",
+    "spotlight",
+    "card"
+  ],
+  "description": "A focused glow moves behind a card title.",
+  "howItWorks": "Place a pointer-driven radial gradient beneath the label inside an isolated dark surface.",
+  "useCase": "Draw attention to the active product card.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Hover",
+    "props": {
+      "variant": "spotlight-card",
+      "family": "pointer"
+    }
+  },
+  "prompt": "Create a responsive Spotlight Card example. A focused glow moves behind a card title. Place a pointer-driven radial gradient beneath the label inside an isolated dark surface. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Perspective Card",
+  "category": "components",
+  "subcategory": "cards",
+  "aliases": [
+    "3d perspective tile"
+  ],
+  "tags": [
+    "cards",
+    "hover",
+    "perspective",
+    "card"
+  ],
+  "description": "A floating identity card rotates in perspective.",
+  "howItWorks": "Apply a perspective transform before rotating the panel around its center on two axes.",
+  "useCase": "Let visitors inspect a featured brand card.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Hover",
+    "props": {
+      "variant": "perspective-card",
+      "family": "pointer"
+    }
+  },
+  "prompt": "Create a responsive Perspective Card example. A floating identity card rotates in perspective. Apply a perspective transform before rotating the panel around its center on two axes. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

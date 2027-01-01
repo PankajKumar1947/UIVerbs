@@ -1,0 +1,26 @@
+{
+  "name": "Flip Card",
+  "category": "components",
+  "subcategory": "cards",
+  "aliases": [
+    "card turns over"
+  ],
+  "tags": [
+    "cards",
+    "click",
+    "flip",
+    "card"
+  ],
+  "description": "A business card rotates between its front and back.",
+  "howItWorks": "Rotate a perspective wrapper by 180 degrees and hide the reverse side of each face.",
+  "useCase": "Reveal contact details without opening another page.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Click",
+    "props": {
+      "variant": "flip-card",
+      "family": "actions"
+    }
+  },
+  "prompt": "Create a responsive Flip Card example. A business card rotates between its front and back. Rotate a perspective wrapper by 180 degrees and hide the reverse side of each face. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}
