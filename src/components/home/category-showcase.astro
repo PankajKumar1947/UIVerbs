@@ -1,0 +1,84 @@
+---
+import { ArrowUpRight, Box, ChevronLeft, ChevronRight, Orbit, Palette, PanelsTopLeft } from "lucide-react";
+import Demo from "@/components/patterns/pattern-demo.astro";
+import { categoriesWithPatterns, categoryUrl, patternUrl } from "@/lib/catalog";
+
+const selections: Record<string, { icon: typeof Box; slugs: string[] }> = {
+  animations: { icon: Orbit, slugs: ["parallax", "text-scramble", "eyes-follow-cursor"] },
+  sections: { icon: PanelsTopLeft, slugs: ["spinning-globe-hero", "tabbed-product-tour", "infinite-draggable-grid"] },
+  components: { icon: Box, slugs: ["magnetic-button", "shuffle-stack", "progress-ring"] },
+  styles: { icon: Palette, slugs: ["line-art", "silk-waves", "bento-grid"] },
+};
+const control = "grid size-9 place-items-center rounded-full border bg-background hover:bg-muted hover:text-brand focus-visible:outline-2";
+---
+
+<section class="mt-16 sm:mt-22" aria-labelledby="categories">
+  <h2 id="categories" class="text-[clamp(22px,2vw,30px)] font-[660] tracking-[-0.04em]">
+    Browse by category
+  </h2>
+  <div class="mt-6 grid gap-5 min-[720px]:grid-cols-2">
+    {categoriesWithPatterns.map((category) => {
+      const selection = selections[category.category];
+      const Icon = selection?.icon ?? Box;
+      const samples = (selection?.slugs ?? []).flatMap((slug) =>
+        category.items.filter((item) => item.slug === slug),
+      );
+      const examples = samples.length ? samples : category.items.slice(0, 3);
+      return (
+        <article data-category-showcase class="@container rounded-[24px] border bg-muted/25 p-4 sm:p-5">
+          <div class="grid items-center gap-5 @min-[490px]:grid-cols-[.82fr_1.18fr]">
+            <a class="group block rounded-xl text-foreground hover:text-foreground @min-[490px]:pl-1" href={categoryUrl(category.category)}>
+              <div class="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+                <Icon size={17} className="text-brand" aria-hidden="true" />
+                {category.items.length} patterns
+              </div>
+              <h3 class="mt-2 flex items-center gap-2 text-[24px] font-[650] tracking-[-.04em] group-hover:text-brand @min-[490px]:mt-4">
+                {category.name}
+                <ArrowUpRight size={20} className="motion-safe:transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </h3>
+              <p class="mt-1.5 text-[15px] leading-relaxed text-pretty text-muted-foreground">{category.intro}</p>
+            </a>
+            <div class="min-w-0">
+              {examples.map((pattern, index) => (
+                <div data-sample hidden={index !== 0}>
+                  <Demo p={pattern} />
+                </div>
+              ))}
+              <div class="mt-3 flex items-center justify-between gap-1">
+                <div aria-live="polite" aria-atomic="true">
+                  {examples.map((pattern, index) => (
+                    <a data-sample-link hidden={index !== 0} class="text-sm font-semibold tracking-tight hover:text-brand" href={patternUrl(pattern)}>
+                      {pattern.name} <ArrowUpRight className="inline size-3.5" />
+                    </a>
+                  ))}
+                </div>
+                {examples.length > 1 && (
+                  <div class="flex gap-1.5">
+                    <button data-step="-1" class={control} aria-label={`Previous ${category.name} example`}><ChevronLeft size={16}/></button>
+                    <button data-step="1" class={control} aria-label={`Next ${category.name} example`}><ChevronRight size={16}/></button>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</section>
+
+<script>
+  for (const card of document.querySelectorAll("[data-category-showcase]")) {
+    const scenes = card.querySelectorAll<HTMLElement>("[data-sample]");
+    const links = card.querySelectorAll<HTMLAnchorElement>("[data-sample-link]");
+    let current = 0;
+    for (const button of card.querySelectorAll<HTMLButtonElement>("[data-step]")) {
+      button.addEventListener("click", () => {
+        current = (current + Number(button.dataset.step) + scenes.length) % scenes.length;
+        scenes.forEach((scene, index) => {
+          scene.hidden = links[index].hidden = index !== current;
+        });
+      });
+    }
+  }
+</script>

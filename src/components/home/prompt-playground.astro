@@ -1,0 +1,86 @@
+---
+import { ArrowUpRight, Copy, RotateCcw } from "lucide-react";
+import Demo from "@/components/patterns/pattern-demo.astro";
+import { patterns, patternUrl } from "@/lib/catalog";
+import { defaultPrompt, settingsFor } from "@/lib/pattern-settings";
+
+const mesh = patterns.find((pattern) => pattern.slug === "mesh-gradient")!;
+const controls = settingsFor(mesh.demo);
+const prompt = defaultPrompt(mesh);
+---
+
+<section aria-labelledby="try-prompt" class="mt-16 sm:mt-22">
+  <h2 id="try-prompt" class="text-[clamp(22px,2vw,30px)] font-[660] tracking-[-0.04em]">
+    Turn a demo into a prompt
+  </h2>
+  <p class="mt-2 text-muted-foreground">Drag the gradient or adjust the sliders. The prompt updates as you go.</p>
+  <div data-prompt-playground data-template={mesh.prompt} class="mt-6 grid items-center gap-6 rounded-[24px] border bg-muted/25 p-4 sm:p-6 min-[860px]:grid-cols-2 min-[1021px]:gap-10">
+    <div data-preview class="relative min-w-0">
+      <Demo p={mesh} />
+      <span data-marker aria-hidden="true" class="pointer-events-none absolute size-6 -translate-1/2 rounded-full border-[3px] border-white bg-white/25 shadow-md" style={{left: controls[0].value+'%', top: controls[1].value+'%'}}></span>
+    </div>
+    <div class="min-w-0 min-[1021px]:pr-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-semibold tracking-tight">{mesh.name}</h3>
+        <button data-reset-gradient class="flex items-center gap-1.5 py-2 text-sm font-medium text-muted-foreground hover:text-brand">
+          <RotateCcw size={14} />Reset
+        </button>
+      </div>
+      <div class="mt-4 grid grid-cols-2 gap-5">
+        {controls.map((setting) => (
+          <label class="grid gap-2 text-sm font-medium">
+            <span class="flex justify-between gap-1">
+              {setting.label}
+              <output class="text-brand tabular-nums">{setting.value}%</output>
+            </span>
+            <input class="h-5 w-full min-w-0 cursor-pointer accent-brand" type="range" name={setting.key} min={setting.min} max={setting.max} value={setting.value} step={setting.step} />
+          </label>
+        ))}
+      </div>
+      <p data-live-prompt class="mt-5 rounded-xl border bg-background p-4 text-[15px] leading-relaxed text-muted-foreground">{prompt}</p>
+      <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-semibold">
+        <button data-copy={prompt} class="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-3 text-background hover:bg-brand hover:text-white">
+          <Copy size={15}/>Copy prompt
+        </button>
+        <a data-open-pattern href={patternUrl(mesh)} class="inline-flex items-center gap-1.5">Open pattern <ArrowUpRight size={16}/></a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import { describeSettings, type Values } from "@/lib/pattern-settings";
+  const panel = document.querySelector<HTMLElement>("[data-prompt-playground]")!;
+  const demo = panel.querySelector<HTMLElement>("[data-demo]")!;
+  const inputs = panel.querySelectorAll<HTMLInputElement>("input");
+  const marker = panel.querySelector<HTMLElement>("[data-marker]")!;
+  const link = panel.querySelector<HTMLAnchorElement>("[data-open-pattern]")!;
+  const copy = panel.querySelector<HTMLButtonElement>("[data-copy]")!;
+  const prompt = panel.querySelector<HTMLElement>("[data-live-prompt]")!;
+
+  function update() {
+    const values: Values = {};
+    const params = new URLSearchParams();
+    for (const input of inputs) {
+      values[input.name] = input.valueAsNumber;
+      demo.dataset[input.name] = input.value;
+      input.closest("label")!.querySelector("output")!.value = input.value + "%";
+      if (input.value !== input.defaultValue) params.set(input.name, input.value);
+    }
+    demo.dispatchEvent(new Event("configure"));
+    marker.style.left = values.x + "%";
+    marker.style.top = values.y + "%";
+    link.hash = params.toString();
+    copy.dataset.copy = prompt.textContent = describeSettings(panel.dataset.template!, values);
+  }
+  inputs.forEach((input) => input.addEventListener("input", update));
+  demo.addEventListener("adjust", (event) => {
+    const values = (event as CustomEvent<Values>).detail;
+    inputs.forEach((input) => input.value = String(values[input.name]));
+    update();
+  });
+  panel.querySelector("[data-reset-gradient]")!.addEventListener("click", () => {
+    inputs.forEach((input) => input.value = input.defaultValue);
+    update();
+  });
+  update();
+</script>
