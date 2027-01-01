@@ -90,6 +90,10 @@
       "navigation": {
         "name": "Navigation",
         "intro": "Try compact menus, toolbars and pinned tabs."
+      },
+      "loaders": {
+        "name": "Loaders",
+        "intro": "Simulate loading and replay completion states."
       }
     }
   },

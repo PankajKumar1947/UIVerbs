@@ -1,0 +1,26 @@
+{
+  "name": "Progress Bar",
+  "category": "components",
+  "subcategory": "loaders",
+  "aliases": [
+    "linear progress"
+  ],
+  "tags": [
+    "loaders",
+    "start",
+    "progress",
+    "bar"
+  ],
+  "description": "A horizontal track fills from left to right.",
+  "howItWorks": "Scale a colored fill in sync with a numerical status.",
+  "useCase": "Indicate file transfer progress.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Start",
+    "props": {
+      "variant": "progress-bar",
+      "family": "loaders"
+    }
+  },
+  "prompt": "Build a responsive Progress Bar pattern. A horizontal track fills from left to right. Scale a colored fill in sync with a numerical status. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

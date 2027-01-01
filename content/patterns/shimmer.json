@@ -1,0 +1,25 @@
+{
+  "name": "Shimmer",
+  "category": "components",
+  "subcategory": "loaders",
+  "aliases": [
+    "loading sheen"
+  ],
+  "tags": [
+    "loaders",
+    "start",
+    "shimmer"
+  ],
+  "description": "A bright band sweeps across a placeholder card.",
+  "howItWorks": "Move a diagonal highlight across the placeholder until the content appears.",
+  "useCase": "Signal activity while loading a card.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Start",
+    "props": {
+      "variant": "shimmer",
+      "family": "loaders"
+    }
+  },
+  "prompt": "Build a responsive Shimmer pattern. A bright band sweeps across a placeholder card. Move a diagonal highlight across the placeholder until the content appears. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

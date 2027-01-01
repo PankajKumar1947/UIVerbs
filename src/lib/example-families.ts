@@ -1,5 +1,12 @@
 // Registered demo variants. Each JSON entry selects a family and a variant.
 export const families: Record<string, string[]> = {
+  loaders: [
+    "skeleton",
+    "shimmer",
+    "morphing-loader",
+    "progress-ring",
+    "progress-bar",
+  ],
   navigation: [
     "floating-dock",
     "morphing-navbar",
