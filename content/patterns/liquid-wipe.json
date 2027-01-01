@@ -1,0 +1,26 @@
+{
+  "name": "Liquid Wipe",
+  "category": "animations",
+  "subcategory": "page-transitions",
+  "aliases": [
+    "wave transition"
+  ],
+  "tags": [
+    "page-transitions",
+    "click",
+    "liquid",
+    "wipe"
+  ],
+  "description": "A curved edge rises over the project index.",
+  "howItWorks": "Grow an elliptical mask upward from a point below the frame and reverse it on return.",
+  "useCase": "Transition between chapters of a visual story.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Click",
+    "props": {
+      "variant": "liquid-wipe",
+      "family": "actions"
+    }
+  },
+  "prompt": "Create a responsive Liquid Wipe example. A curved edge rises over the project index. Grow an elliptical mask upward from a point below the frame and reverse it on return. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

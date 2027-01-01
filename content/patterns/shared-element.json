@@ -1,0 +1,27 @@
+{
+  "name": "Shared Element",
+  "category": "animations",
+  "subcategory": "page-transitions",
+  "aliases": [
+    "shared layout",
+    "thumbnail expands"
+  ],
+  "tags": [
+    "page-transitions",
+    "click",
+    "shared",
+    "element"
+  ],
+  "description": "A thumbnail grows into the project page.",
+  "howItWorks": "Scale the orange project tile from its grid bounds to the full stage while keeping its symbol anchored.",
+  "useCase": "Maintain context when opening a gallery item.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Click",
+    "props": {
+      "variant": "shared-element",
+      "family": "actions"
+    }
+  },
+  "prompt": "Create a responsive Shared Element example. A thumbnail grows into the project page. Scale the orange project tile from its grid bounds to the full stage while keeping its symbol anchored. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

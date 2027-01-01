@@ -22,6 +22,10 @@
       "cursor": {
         "name": "Cursor",
         "intro": "Move over targets to compare tracking, attraction and trailing effects."
+      },
+      "page-transitions": {
+        "name": "Page transitions",
+        "intro": "Open a project and reverse the transition to return to the index."
       }
     }
   },
@@ -49,7 +53,7 @@
       },
       "cards": {
         "name": "Cards",
-        "intro": "Try different ways to browse a collection of cards."
+        "intro": "Flip, tilt and rearrange interactive cards."
       }
     }
   },

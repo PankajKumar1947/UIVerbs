@@ -1,0 +1,26 @@
+{
+  "name": "Circular Reveal",
+  "category": "animations",
+  "subcategory": "page-transitions",
+  "aliases": [
+    "iris transition"
+  ],
+  "tags": [
+    "page-transitions",
+    "click",
+    "circular",
+    "reveal"
+  ],
+  "description": "A circular window opens over the grid.",
+  "howItWorks": "Expand a circular clip from the right side of the frame until it covers the corners.",
+  "useCase": "Open a project from a highlighted point.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Click",
+    "props": {
+      "variant": "circular-reveal",
+      "family": "actions"
+    }
+  },
+  "prompt": "Create a responsive Circular Reveal example. A circular window opens over the grid. Expand a circular clip from the right side of the frame until it covers the corners. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}
