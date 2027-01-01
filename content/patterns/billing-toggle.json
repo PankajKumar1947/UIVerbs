@@ -1,0 +1,26 @@
+{
+  "name": "Billing Toggle",
+  "category": "sections",
+  "subcategory": "pricing",
+  "aliases": [
+    "annual discount"
+  ],
+  "tags": [
+    "pricing",
+    "switch",
+    "billing",
+    "toggle"
+  ],
+  "description": "A billing switch updates monthly rates across both plans.",
+  "howItWorks": "Toggle yearly billing to apply a 20% discount and highlight the savings.",
+  "useCase": "Explain a subscription discount.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Switch",
+    "props": {
+      "variant": "billing-toggle",
+      "family": "pricing"
+    }
+  },
+  "prompt": "Build a responsive Billing Toggle pattern. A billing switch updates monthly rates across both plans. Toggle yearly billing to apply a 20% discount and highlight the savings. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

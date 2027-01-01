@@ -1,0 +1,26 @@
+{
+  "name": "Expandable Pricing Table",
+  "category": "sections",
+  "subcategory": "pricing",
+  "aliases": [
+    "pricing accordion"
+  ],
+  "tags": [
+    "pricing",
+    "expand",
+    "expandable",
+    "table"
+  ],
+  "description": "Collapsible pricing rows reveal storage and seat limits.",
+  "howItWorks": "Open a row to inspect its limits and switch between monthly and annual rates.",
+  "useCase": "Make dense pricing tables easier to scan.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Expand",
+    "props": {
+      "variant": "expandable-pricing-table",
+      "family": "pricing"
+    }
+  },
+  "prompt": "Build a responsive Expandable Pricing Table pattern. Collapsible pricing rows reveal storage and seat limits. Open a row to inspect its limits and switch between monthly and annual rates. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

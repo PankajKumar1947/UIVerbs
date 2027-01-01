@@ -52,6 +52,10 @@
       "features": {
         "name": "Features",
         "intro": "Explore product capabilities in a live preview."
+      },
+      "pricing": {
+        "name": "Pricing",
+        "intro": "Compare plans and switch billing periods."
       }
     }
   },
