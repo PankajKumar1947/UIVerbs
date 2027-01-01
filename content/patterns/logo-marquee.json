@@ -1,0 +1,26 @@
+{
+  "name": "Logo Marquee",
+  "category": "sections",
+  "subcategory": "social-proof",
+  "aliases": [
+    "logo strip"
+  ],
+  "tags": [
+    "social-proof",
+    "reverse · pause",
+    "logo",
+    "marquee"
+  ],
+  "description": "A continuous ribbon carries repeated partner wordmarks.",
+  "howItWorks": "Translate two identical sets by one set width and allow direction changes.",
+  "useCase": "Share a client list.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Reverse · Pause",
+    "props": {
+      "variant": "logo-marquee",
+      "family": "proof"
+    }
+  },
+  "prompt": "Build a responsive Logo Marquee pattern. A continuous ribbon carries repeated partner wordmarks. Translate two identical sets by one set width and allow direction changes. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

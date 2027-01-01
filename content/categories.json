@@ -60,6 +60,10 @@
       "testimonials": {
         "name": "Testimonials",
         "intro": "Browse customer quotes by hand or pause a moving rail."
+      },
+      "social-proof": {
+        "name": "Social Proof",
+        "intro": "Show partner logos and product milestones."
       }
     }
   },
