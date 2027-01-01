@@ -1,11 +1,7 @@
 import { useIntensity } from "./intensity";
 import { useState } from "react";
 import { type ExampleProps, colors, focus } from "./types";
-export default function Stylelayout({
-  variant: v,
-
-  level,
-}: ExampleProps) {
+export default function StyleLayouts({ variant: v, level }: ExampleProps) {
   const { value, control } = useIntensity(level);
   const [offset, set] = useState(0),
     areas: Record<string, string[]> = {

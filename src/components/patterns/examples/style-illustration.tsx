@@ -2,14 +2,10 @@ import { useId } from "react";
 import { useIntensity } from "./intensity";
 import { useState } from "react";
 import { type ExampleProps, colors, focus } from "./types";
-export default function Styleart({
-  variant: v,
-
-  level,
-}: ExampleProps) {
+export default function StyleIllustration({ variant: v, level }: ExampleProps) {
   const { value, control } = useIntensity(level);
   const [i, set] = useState(1),
-    id = useId(),
+    id = v + useId(),
     c = colors[i],
     h = 5 + value * 0.12;
   return (

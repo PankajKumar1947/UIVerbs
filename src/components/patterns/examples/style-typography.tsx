@@ -1,11 +1,7 @@
 import { useIntensity } from "./intensity";
 import { useState } from "react";
 import { type ExampleProps, focus } from "./types";
-export default function Styletype({
-  variant: v,
-
-  level,
-}: ExampleProps) {
+export default function StyleTypography({ variant: v, level }: ExampleProps) {
   const { value, control } = useIntensity(level);
   const [t, set] = useState("Shape"),
     [width, resize] = useState(100),

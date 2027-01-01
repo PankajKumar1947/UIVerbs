@@ -1,11 +1,7 @@
 import { useIntensity } from "./intensity";
 import { useState } from "react";
 import { type ExampleProps, focus } from "./types";
-export default function Styledetails({
-  variant: v,
-
-  level,
-}: ExampleProps) {
+export default function StyleDetails({ variant: v, level }: ExampleProps) {
   const { value, control } = useIntensity(level);
   const [dark, set] = useState(false),
     h = v === "color-palettes" ? value * 3.6 : 245,

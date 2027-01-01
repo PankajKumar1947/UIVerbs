@@ -1,9 +1,8 @@
 import { useIntensity } from "./intensity";
 import { useState, useRef, useEffect } from "react";
 import { type ExampleProps, colors, clamp } from "./types";
-export default function Stylebg({
+export default function StyleBackgrounds({
   variant: v,
-  duration,
   playing,
   reduced,
   level,
@@ -37,6 +36,7 @@ export default function Stylebg({
     <div
       className="relative grid size-full place-items-center overflow-hidden bg-[#10142b] text-white"
       tabIndex={0}
+      role="group"
       aria-label="Move the background with arrow keys"
       onKeyDown={(e) => {
         if (e.target !== e.currentTarget || !e.key.startsWith("Arrow")) return;

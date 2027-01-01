@@ -1,11 +1,7 @@
 import { useIntensity } from "./intensity";
 import { useState } from "react";
 import { type ExampleProps, focus } from "./types";
-export default function Styleui({
-  variant: v,
-
-  level,
-}: ExampleProps) {
+export default function StyleUI({ variant: v, level }: ExampleProps) {
   const { value, control } = useIntensity(level);
   const [plain, set] = useState(false),
     x = value / 10,

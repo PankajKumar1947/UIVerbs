@@ -1,9 +1,9 @@
-import Styledetails from "./styledetails";
-import Stylelayout from "./stylelayout";
-import Styletype from "./styletype";
-import Stylebg from "./stylebg";
-import Styleart from "./styleart";
-import Styleui from "./styleui";
+import StyleDetails from "./style-details";
+import StyleLayouts from "./style-layouts";
+import StyleTypography from "./style-typography";
+import StyleBackgrounds from "./style-backgrounds";
+import StyleIllustration from "./style-illustration";
+import StyleUI from "./style-ui";
 import Charts from "./charts";
 import Mobile from "./mobile";
 import Forms from "./forms";
@@ -25,12 +25,12 @@ import type { ExampleProps } from "./types";
 import { families } from "@/lib/example-families";
 import Text from "./text";
 const components: Record<string, ComponentType<ExampleProps>> = {
-  styledetails: Styledetails,
-  stylelayout: Stylelayout,
-  styletype: Styletype,
-  stylebg: Stylebg,
-  styleart: Styleart,
-  styleui: Styleui,
+  styledetails: StyleDetails,
+  stylelayout: StyleLayouts,
+  styletype: StyleTypography,
+  stylebg: StyleBackgrounds,
+  styleart: StyleIllustration,
+  styleui: StyleUI,
   charts: Charts,
   mobile: Mobile,
   forms: Forms,
