@@ -86,6 +86,10 @@
       "cards": {
         "name": "Cards",
         "intro": "Flip, tilt and rearrange interactive cards."
+      },
+      "navigation": {
+        "name": "Navigation",
+        "intro": "Try compact menus, toolbars and pinned tabs."
       }
     }
   },

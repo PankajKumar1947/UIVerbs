@@ -1,5 +1,12 @@
 // Registered demo variants. Each JSON entry selects a family and a variant.
 export const families: Record<string, string[]> = {
+  navigation: [
+    "floating-dock",
+    "morphing-navbar",
+    "mega-menu",
+    "radial-menu",
+    "sticky-tabs",
+  ],
   footer: ["reveal-footer", "oversized-contact-link", "expanding-sitemap"],
   portfolio: [
     "masonry-gallery",

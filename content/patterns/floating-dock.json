@@ -1,0 +1,26 @@
+{
+  "name": "Floating Dock",
+  "category": "components",
+  "subcategory": "navigation",
+  "aliases": [
+    "icon launcher"
+  ],
+  "tags": [
+    "navigation",
+    "hover",
+    "floating",
+    "dock"
+  ],
+  "description": "A floating row magnifies the icon under the pointer.",
+  "howItWorks": "Scale icons on focus or hover and mark the selected destination.",
+  "useCase": "Launch tools from a compact toolbar.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Hover",
+    "props": {
+      "variant": "floating-dock",
+      "family": "navigation"
+    }
+  },
+  "prompt": "Build a responsive Floating Dock pattern. A floating row magnifies the icon under the pointer. Scale icons on focus or hover and mark the selected destination. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

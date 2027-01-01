@@ -1,0 +1,26 @@
+{
+  "name": "Sticky Tabs",
+  "category": "components",
+  "subcategory": "navigation",
+  "aliases": [
+    "pinned tabs"
+  ],
+  "tags": [
+    "navigation",
+    "scroll",
+    "sticky",
+    "tabs"
+  ],
+  "description": "A persistent tab strip tracks scrolling panels.",
+  "howItWorks": "Scroll between sections or choose a tab to bring its panel into view.",
+  "useCase": "Navigate long settings pages.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Scroll",
+    "props": {
+      "variant": "sticky-tabs",
+      "family": "navigation"
+    }
+  },
+  "prompt": "Build a responsive Sticky Tabs pattern. A persistent tab strip tracks scrolling panels. Scroll between sections or choose a tab to bring its panel into view. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

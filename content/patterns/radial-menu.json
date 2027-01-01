@@ -1,0 +1,26 @@
+{
+  "name": "Radial Menu",
+  "category": "components",
+  "subcategory": "navigation",
+  "aliases": [
+    "circular menu"
+  ],
+  "tags": [
+    "navigation",
+    "toggle",
+    "radial",
+    "menu"
+  ],
+  "description": "Four actions spread around a central trigger.",
+  "howItWorks": "Move the actions along perpendicular axes and collapse after selection.",
+  "useCase": "Offer contextual shortcuts.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Toggle",
+    "props": {
+      "variant": "radial-menu",
+      "family": "navigation"
+    }
+  },
+  "prompt": "Build a responsive Radial Menu pattern. Four actions spread around a central trigger. Move the actions along perpendicular axes and collapse after selection. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

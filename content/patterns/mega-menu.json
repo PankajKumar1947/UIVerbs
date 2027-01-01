@@ -1,0 +1,26 @@
+{
+  "name": "Mega Menu",
+  "category": "components",
+  "subcategory": "navigation",
+  "aliases": [
+    "dropdown panel"
+  ],
+  "tags": [
+    "navigation",
+    "toggle",
+    "mega",
+    "menu"
+  ],
+  "description": "A large dropdown groups destinations with visual symbols.",
+  "howItWorks": "Toggle a four column panel and return focus to the trigger on Escape.",
+  "useCase": "Expose several product areas.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Toggle",
+    "props": {
+      "variant": "mega-menu",
+      "family": "navigation"
+    }
+  },
+  "prompt": "Build a responsive Mega Menu pattern. A large dropdown groups destinations with visual symbols. Toggle a four column panel and return focus to the trigger on Escape. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}
