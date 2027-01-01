@@ -35,7 +35,7 @@
       },
       "services": {
         "name": "Services",
-        "intro": "Scroll through five ways to reveal a studio’s services, from unfolding rows to stacked panels."
+        "intro": "Reveal studio capabilities through scroll and hover interactions."
       }
     }
   },

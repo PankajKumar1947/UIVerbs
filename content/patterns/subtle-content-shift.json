@@ -1,0 +1,27 @@
+{
+  "name": "Subtle Content Shift",
+  "category": "sections",
+  "subcategory": "services",
+  "aliases": [
+    "text shifts on hover"
+  ],
+  "tags": [
+    "services",
+    "hover",
+    "subtle",
+    "content",
+    "shift"
+  ],
+  "description": "The active service label moves inward.",
+  "howItWorks": "Increase only the leading inset of the focused row while keeping its arrow fixed.",
+  "useCase": "Indicate selection without hiding information.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Hover",
+    "props": {
+      "variant": "subtle-content-shift",
+      "family": "pointer"
+    }
+  },
+  "prompt": "Create a responsive Subtle Content Shift example. The active service label moves inward. Increase only the leading inset of the focused row while keeping its arrow fixed. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

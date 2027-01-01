@@ -1,0 +1,25 @@
+{
+  "name": "Hover Inversion",
+  "category": "sections",
+  "subcategory": "services",
+  "aliases": [
+    "service row turns black"
+  ],
+  "tags": [
+    "services",
+    "hover",
+    "inversion"
+  ],
+  "description": "The active service becomes a high-contrast row.",
+  "howItWorks": "Invert foreground and background together on the targeted row and restore them on exit.",
+  "useCase": "Emphasize a single service at a time.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Hover",
+    "props": {
+      "variant": "hover-inversion",
+      "family": "pointer"
+    }
+  },
+  "prompt": "Create a responsive Hover Inversion example. The active service becomes a high-contrast row. Invert foreground and background together on the targeted row and restore them on exit. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}
