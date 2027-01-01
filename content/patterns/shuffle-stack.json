@@ -1,0 +1,29 @@
+{
+  "name": "Shuffle Stack",
+  "category": "components",
+  "subcategory": "cards",
+  "aliases": [
+    "deck shuffle",
+    "send card to back"
+  ],
+  "tags": [
+    "cards",
+    "reels",
+    "instagram",
+    "motion",
+    "shuffle",
+    "stack"
+  ],
+  "description": "The top print sweeps sideways before returning behind the deck.",
+  "howItWorks": "Delay the stacking order change until the moving print clears the deck.",
+  "useCase": "Browse a handful of featured releases.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Shuffle",
+    "props": {
+      "variant": "shuffle-stack",
+      "family": "keepsakes"
+    }
+  },
+  "prompt": "Build a responsive Shuffle Stack interaction. Offset four covers on a dark stage. Rotate the lead cover as it leaves and settle the next cover upright without changing the container size. Delay the stacking order change until the moving print clears the deck. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

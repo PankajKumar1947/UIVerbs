@@ -1,5 +1,13 @@
 // Registered demo variants. Each JSON entry selects a family and a variant.
 export const families: Record<string, string[]> = {
+  keepsakes: [
+    "glass-folder",
+    "shuffle-stack",
+    "draggable-bento",
+    "exploding-card",
+    "holographic-card",
+    "lanyard-id-card",
+  ],
   stylescapes: [
     "ascii-wave",
     "interactive-dot-grid",

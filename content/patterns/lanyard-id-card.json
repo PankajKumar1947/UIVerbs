@@ -1,0 +1,31 @@
+{
+  "name": "Lanyard ID Card",
+  "category": "components",
+  "subcategory": "cards",
+  "aliases": [
+    "hanging badge",
+    "draggable id card",
+    "lanyard physics"
+  ],
+  "tags": [
+    "cards",
+    "reels",
+    "instagram",
+    "motion",
+    "lanyard",
+    "id",
+    "card"
+  ],
+  "description": "A conference badge swings from a short tether.",
+  "howItWorks": "Drag the badge around a fixed pivot and release it into a damped oscillation.",
+  "useCase": "Introduce a speaker or event pass.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Drag",
+    "props": {
+      "variant": "lanyard-id-card",
+      "family": "keepsakes"
+    }
+  },
+  "prompt": "Build a responsive Lanyard ID Card interaction. Keep the strap connected to the top of the badge. Restrict the angle of the swing, settle at the center and support keyboard nudges. Drag the badge around a fixed pivot and release it into a damped oscillation. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

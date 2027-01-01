@@ -1,0 +1,29 @@
+{
+  "name": "Draggable Bento",
+  "category": "components",
+  "subcategory": "cards",
+  "aliases": [
+    "swap bento tiles",
+    "drag and drop dashboard"
+  ],
+  "tags": [
+    "cards",
+    "reels",
+    "instagram",
+    "motion",
+    "draggable",
+    "bento"
+  ],
+  "description": "A modular dashboard rearranges as tiles trade places.",
+  "howItWorks": "Drag one tile over another or select two tiles to exchange their contents with a spatial transition.",
+  "useCase": "Let people personalize a compact dashboard.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Reorder",
+    "props": {
+      "variant": "draggable-bento",
+      "family": "keepsakes"
+    }
+  },
+  "prompt": "Build a responsive Draggable Bento interaction. Keep grid tracks fixed, measure the old and new positions and invert the displacement before easing tiles home. Drag one tile over another or select two tiles to exchange their contents with a spatial transition. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

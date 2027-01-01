@@ -1,0 +1,30 @@
+{
+  "name": "Holographic Card",
+  "category": "components",
+  "subcategory": "cards",
+  "aliases": [
+    "foil trading card",
+    "iridescent card",
+    "holo card"
+  ],
+  "tags": [
+    "cards",
+    "reels",
+    "instagram",
+    "motion",
+    "holographic",
+    "card"
+  ],
+  "description": "A spectrum of reflected color travels over an embossed membership pass.",
+  "howItWorks": "Follow both pointer axes with the tilt and a multi-stop foil highlight that moves in the opposite direction.",
+  "useCase": "Give a digital pass a tactile finish.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Move",
+    "props": {
+      "variant": "holographic-card",
+      "family": "keepsakes"
+    }
+  },
+  "prompt": "Build a responsive Holographic Card interaction. Combine a fine engraved line pattern with a rainbow sheen, metallic border and readable dark type. Support arrow-key tilt. Follow both pointer axes with the tilt and a multi-stop foil highlight that moves in the opposite direction. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

@@ -1,0 +1,29 @@
+{
+  "name": "Exploding Card",
+  "category": "components",
+  "subcategory": "cards",
+  "aliases": [
+    "card layers separate",
+    "exploded ui card"
+  ],
+  "tags": [
+    "cards",
+    "reels",
+    "instagram",
+    "motion",
+    "exploding",
+    "card"
+  ],
+  "description": "The artwork, type and frame of a pass separate into planes.",
+  "howItWorks": "Apply a common perspective transform and stagger depth offsets to expose the construction of the pass.",
+  "useCase": "Explain the layers of a digital product.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Expand",
+    "props": {
+      "variant": "exploding-card",
+      "family": "keepsakes"
+    }
+  },
+  "prompt": "Build a responsive Exploding Card interaction. Build a landscape pass from a solid base, an artwork panel and a transparent type layer. Pull the planes apart along the local z axis. Apply a common perspective transform and stagger depth offsets to expose the construction of the pass. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

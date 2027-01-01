@@ -1,0 +1,30 @@
+{
+  "name": "Glass Folder",
+  "category": "components",
+  "subcategory": "cards",
+  "aliases": [
+    "keepsake folder",
+    "mac folder",
+    "folder card"
+  ],
+  "tags": [
+    "cards",
+    "reels",
+    "instagram",
+    "motion",
+    "glass",
+    "folder"
+  ],
+  "description": "A translucent pocket tips open and three prints fan out.",
+  "howItWorks": "Rotate the flap from its bottom edge while translating each print along a different path.",
+  "useCase": "Group work samples inside a visual folder.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Open",
+    "props": {
+      "variant": "glass-folder",
+      "family": "keepsakes"
+    }
+  },
+  "prompt": "Build a responsive Glass Folder interaction. Layer a tabbed back, three prints and a frosted front panel. Keep the print corners visible when closed. Rotate the flap from its bottom edge while translating each print along a different path. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}
