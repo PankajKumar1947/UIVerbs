@@ -1,0 +1,29 @@
+{
+  "name": "Arc Scroll Transition",
+  "category": "animations",
+  "subcategory": "scroll",
+  "aliases": [
+    "curved wipe",
+    "circle grows from bottom"
+  ],
+  "tags": [
+    "scroll",
+    "reels",
+    "instagram",
+    "motion",
+    "arc",
+    "scroll",
+    "transition"
+  ],
+  "description": "A curved horizon sweeps up through an editorial cover.",
+  "howItWorks": "Grow a bottom-centered circular clip while the incoming artwork zooms out.",
+  "useCase": "Transition between two full-screen stories.",
+  "demo": {
+    "component": "Scroll",
+    "instruction": "Scroll",
+    "props": {
+      "effect": "arc-scroll-transition"
+    }
+  },
+  "prompt": "Use a radius large enough to clear both top corners. Keep the bottom origin just below the viewport. Grow a bottom-centered circular clip while the incoming artwork zooms out. Tie every stage to normalized scroll progress. Preserve reverse scrolling, keyboard controls and reduced motion."
+}

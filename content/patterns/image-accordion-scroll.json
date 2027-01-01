@@ -1,0 +1,29 @@
+{
+  "name": "Image Accordion Scroll",
+  "category": "animations",
+  "subcategory": "scroll",
+  "aliases": [
+    "expanding panels",
+    "horizontal accordion on scroll"
+  ],
+  "tags": [
+    "scroll",
+    "reels",
+    "instagram",
+    "motion",
+    "image",
+    "accordion",
+    "scroll"
+  ],
+  "description": "A sequence of narrow covers takes turns expanding.",
+  "howItWorks": "Calculate each panel’s width from its distance to the active index and keep the total width fixed.",
+  "useCase": "Walk through an editorial collection.",
+  "demo": {
+    "component": "Scroll",
+    "instruction": "Scroll",
+    "props": {
+      "effect": "image-accordion-scroll"
+    }
+  },
+  "prompt": "Place five full-height panels side by side. Pass the available space smoothly from one panel to the next without distorting its image. Calculate each panel’s width from its distance to the active index and keep the total width fixed. Tie every stage to normalized scroll progress. Preserve reverse scrolling, keyboard controls and reduced motion."
+}

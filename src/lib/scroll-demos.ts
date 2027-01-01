@@ -47,7 +47,7 @@ function bind(root: HTMLElement) {
         effect === "scroll-scrubbing"
           ? Math.round(p * 360 * factor) + "°"
           : value + "%";
-    if (effect === "skew-scroll") {
+    if (effect === "skew-scroll" || effect === "marquee-scroll-velocity") {
       const now = performance.now();
       const velocity =
         (viewport.scrollTop - last) / Math.max(16, Math.min(65, now - time));

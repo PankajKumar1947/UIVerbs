@@ -1,6 +1,7 @@
 ---
 import { Mouse, RotateCcw } from "lucide-react";
 import type { Effect } from "@/lib/scroll-effects";
+import Cinematic from "./cinematic.astro";
 import Movement from "./movement.astro";
 import Cards from "./cards.astro";
 import Reveal from "./reveal.astro";
@@ -102,8 +103,16 @@ const badge =
           effect === "stacking-rows" ||
           effect === "vertical-parallax-reveal" ? (
           <Services effect={effect} />
-        ) : (
+        ) : effect === "sticky-header" ||
+          effect === "footer-reveal" ||
+          effect === "scale-up-headline" ||
+          effect === "expanding-media" ||
+          effect === "colour-shift" ||
+          effect === "reading-progress" ||
+          effect === "scroll-text-fill" ? (
           <Reveal effect={effect} />
+        ) : (
+          <Cinematic effect={effect} />
         )}
       </div>
       <div data-distance class="h-[180%]" aria-hidden="true"></div>

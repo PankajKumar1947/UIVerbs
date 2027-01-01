@@ -1,0 +1,29 @@
+{
+  "name": "Marquee Scroll Velocity",
+  "category": "animations",
+  "subcategory": "scroll",
+  "aliases": [
+    "text moves in opposite directions",
+    "scroll speed marquee"
+  ],
+  "tags": [
+    "scroll",
+    "reels",
+    "instagram",
+    "motion",
+    "marquee",
+    "scroll",
+    "velocity"
+  ],
+  "description": "Alternating lines of oversized type speed up with the wheel.",
+  "howItWorks": "Translate neighboring rows in opposite directions and tilt them in proportion to signed scroll velocity.",
+  "useCase": "Add a typographic interlude to a portfolio.",
+  "demo": {
+    "component": "Scroll",
+    "instruction": "Scroll",
+    "props": {
+      "effect": "marquee-scroll-velocity"
+    }
+  },
+  "prompt": "Build three tightly spaced rows of repeated heavy type. Reverse with scrolling and ease the shear back to neutral when scrolling stops. Translate neighboring rows in opposite directions and tilt them in proportion to signed scroll velocity. Tie every stage to normalized scroll progress. Preserve reverse scrolling, keyboard controls and reduced motion."
+}

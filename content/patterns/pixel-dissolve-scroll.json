@@ -1,0 +1,30 @@
+{
+  "name": "Pixel Dissolve Scroll",
+  "category": "animations",
+  "subcategory": "scroll",
+  "aliases": [
+    "pixelated scroll transition",
+    "blocks disappear",
+    "pixel wave"
+  ],
+  "tags": [
+    "scroll",
+    "reels",
+    "instagram",
+    "motion",
+    "pixel",
+    "dissolve",
+    "scroll"
+  ],
+  "description": "A diagonal wave of square tiles uncovers a headline.",
+  "howItWorks": "Shrink tiles in a deterministic wave with a small offset for each cell.",
+  "useCase": "Reveal a game or studio identity.",
+  "demo": {
+    "component": "Scroll",
+    "instruction": "Scroll",
+    "props": {
+      "effect": "pixel-dissolve-scroll"
+    }
+  },
+  "prompt": "Place a precisely registered 12 by 8 mosaic over the next scene. Keep tile centers fixed and end at zero coverage. Shrink tiles in a deterministic wave with a small offset for each cell. Tie every stage to normalized scroll progress. Preserve reverse scrolling, keyboard controls and reduced motion."
+}

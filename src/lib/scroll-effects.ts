@@ -1,4 +1,15 @@
+export const cinematic = [
+  "shutter-scroll-transition",
+  "pixel-dissolve-scroll",
+  "arc-scroll-transition",
+  "scroll-zoom-tunnel",
+  "marquee-scroll-velocity",
+  "perspective-grid-scroll",
+  "scroll-mask-typography",
+  "image-accordion-scroll",
+] as const;
 export const effects = [
+  ...cinematic,
   "parallax",
   "pinned-horizontal-slide",
   "skew-scroll",

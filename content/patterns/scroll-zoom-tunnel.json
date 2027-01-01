@@ -1,0 +1,30 @@
+{
+  "name": "Scroll Zoom Tunnel",
+  "category": "animations",
+  "subcategory": "scroll",
+  "aliases": [
+    "zoom through pictures",
+    "infinite zoom",
+    "depth gallery"
+  ],
+  "tags": [
+    "scroll",
+    "reels",
+    "instagram",
+    "motion",
+    "scroll",
+    "zoom",
+    "tunnel"
+  ],
+  "description": "A wall of prints flies past as the central cover approaches.",
+  "howItWorks": "Scale the whole grid around the middle tile and separate neighboring tiles at different depths.",
+  "useCase": "Open a gallery on a featured work.",
+  "demo": {
+    "component": "Scroll",
+    "instruction": "Scroll",
+    "props": {
+      "effect": "scroll-zoom-tunnel"
+    }
+  },
+  "prompt": "Pin a three-by-three exhibition wall. Interpolate from the full contact sheet to one edge-to-edge cover. Scale the whole grid around the middle tile and separate neighboring tiles at different depths. Tie every stage to normalized scroll progress. Preserve reverse scrolling, keyboard controls and reduced motion."
+}

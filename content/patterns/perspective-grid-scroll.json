@@ -1,0 +1,29 @@
+{
+  "name": "Perspective Grid Scroll",
+  "category": "animations",
+  "subcategory": "scroll",
+  "aliases": [
+    "3d tilted gallery",
+    "perspective wall"
+  ],
+  "tags": [
+    "scroll",
+    "reels",
+    "instagram",
+    "motion",
+    "perspective",
+    "grid",
+    "scroll"
+  ],
+  "description": "An angled wall of artwork straightens as the visitor scrolls.",
+  "howItWorks": "Rotate a large contact sheet through perspective while translating diagonally across the frame.",
+  "useCase": "Create a spatial index for a design archive.",
+  "demo": {
+    "component": "Scroll",
+    "instruction": "Scroll",
+    "props": {
+      "effect": "perspective-grid-scroll"
+    }
+  },
+  "prompt": "Begin with a receding print grid tilted on two axes. Flatten the wall toward the viewer while panning across rows. Rotate a large contact sheet through perspective while translating diagonally across the frame. Tie every stage to normalized scroll progress. Preserve reverse scrolling, keyboard controls and reduced motion."
+}

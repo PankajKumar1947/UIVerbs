@@ -1,0 +1,30 @@
+{
+  "name": "Scroll Mask Typography",
+  "category": "animations",
+  "subcategory": "scroll",
+  "aliases": [
+    "picture inside letters",
+    "text zoom through",
+    "image text mask"
+  ],
+  "tags": [
+    "scroll",
+    "reels",
+    "instagram",
+    "motion",
+    "scroll",
+    "mask",
+    "typography"
+  ],
+  "description": "An oversized word becomes a window into the artwork.",
+  "howItWorks": "Fill letters with a moving print and zoom into a solid stroke before revealing the complete scene.",
+  "useCase": "Lead from a brand wordmark into a full cover.",
+  "demo": {
+    "component": "Scroll",
+    "instruction": "Scroll",
+    "props": {
+      "effect": "scroll-mask-typography"
+    }
+  },
+  "prompt": "Use background clipping on heavy display text. Match the final layer to the text texture and crossfade in the last fifth. Fill letters with a moving print and zoom into a solid stroke before revealing the complete scene. Tie every stage to normalized scroll progress. Preserve reverse scrolling, keyboard controls and reduced motion."
+}

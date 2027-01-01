@@ -1,0 +1,29 @@
+{
+  "name": "Shutter Scroll Transition",
+  "category": "animations",
+  "subcategory": "scroll",
+  "aliases": [
+    "venetian blinds",
+    "vertical strips reveal a picture"
+  ],
+  "tags": [
+    "scroll",
+    "reels",
+    "instagram",
+    "motion",
+    "shutter",
+    "scroll",
+    "transition"
+  ],
+  "description": "A wall of alternating slats opens onto a second print.",
+  "howItWorks": "Collapse alternating strips toward opposite edges and stagger them from left to right.",
+  "useCase": "Connect two campaign chapters.",
+  "demo": {
+    "component": "Scroll",
+    "instruction": "Scroll",
+    "props": {
+      "effect": "shutter-scroll-transition"
+    }
+  },
+  "prompt": "Slice a full-bleed poster into twelve perfectly aligned vertical strips over a second poster. Use clipping to avoid squeezing the artwork. Collapse alternating strips toward opposite edges and stagger them from left to right. Tie every stage to normalized scroll progress. Preserve reverse scrolling, keyboard controls and reduced motion."
+}
