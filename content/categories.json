@@ -18,6 +18,10 @@
       "hover": {
         "name": "Hover",
         "intro": "Explore pointer-driven movement, lighting and reveal effects."
+      },
+      "cursor": {
+        "name": "Cursor",
+        "intro": "Move over targets to compare tracking, attraction and trailing effects."
       }
     }
   },

@@ -1,0 +1,25 @@
+{
+  "name": "Blob Cursor",
+  "category": "animations",
+  "subcategory": "cursor",
+  "aliases": [
+    "liquid pointer"
+  ],
+  "tags": [
+    "cursor",
+    "move",
+    "blob"
+  ],
+  "description": "An organic shape changes as it crosses targets.",
+  "howItWorks": "Ease a rounded shape toward the pointer and vary its corner radii with horizontal position.",
+  "useCase": "Create a playful portfolio cursor.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Move",
+    "props": {
+      "variant": "blob-cursor",
+      "family": "pointer"
+    }
+  },
+  "prompt": "Create a responsive Blob Cursor example. An organic shape changes as it crosses targets. Ease a rounded shape toward the pointer and vary its corner radii with horizontal position. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

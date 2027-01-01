@@ -1,0 +1,25 @@
+{
+  "name": "Cursor Trail",
+  "category": "animations",
+  "subcategory": "cursor",
+  "aliases": [
+    "mouse leaves a trail"
+  ],
+  "tags": [
+    "cursor",
+    "move",
+    "trail"
+  ],
+  "description": "Colored dots follow the pointer at different speeds.",
+  "howItWorks": "Give each dot a progressively longer catch-up time and a shared target.",
+  "useCase": "Add playful feedback to an art canvas.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Move",
+    "props": {
+      "variant": "cursor-trail",
+      "family": "pointer"
+    }
+  },
+  "prompt": "Create a responsive Cursor Trail example. Colored dots follow the pointer at different speeds. Give each dot a progressively longer catch-up time and a shared target. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}
