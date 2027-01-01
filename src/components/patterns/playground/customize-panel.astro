@@ -7,9 +7,9 @@ interface Props {
 const { settings } = Astro.props;
 ---
 
-<section class="rounded-2xl border p-5 sm:p-6">
-  <div class="mb-6 flex items-center justify-between">
-    <h2 class="flex items-center gap-2 font-semibold text-lg tracking-tight">
+<section class="rounded-2xl border p-4 sm:p-5">
+  <div class="mb-4 flex items-center justify-between">
+    <h2 class="flex items-center gap-2 font-semibold text-base tracking-tight">
       <SlidersHorizontal size={18} />
       Customize
     </h2>
@@ -21,13 +21,13 @@ const { settings } = Astro.props;
       Reset
     </button>
   </div>
-  <div class="grid gap-5">
+  <div class="grid gap-4">
     {settings.map((s) => (
-      <label class="grid gap-2.5 text-sm font-medium">
+      <label class="grid gap-2 text-sm font-medium">
         <span class="flex items-center justify-between">
           {s.label}
           {!s.choices && (
-            <output class="rounded-md bg-muted px-2 py-1 text-xs tabular-nums">
+            <output class="rounded-md bg-brand/10 px-2 py-1 text-xs text-brand tabular-nums">
               {s.value}
               {s.unit}
             </output>

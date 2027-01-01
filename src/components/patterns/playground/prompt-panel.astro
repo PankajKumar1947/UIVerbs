@@ -1,5 +1,5 @@
 ---
-import { Copy, Terminal } from "lucide-react";
+import { ChevronDown, Copy, Terminal } from "lucide-react";
 interface Props {
   prompt: string;
 }
@@ -10,22 +10,36 @@ const { prompt } = Astro.props;
   tabindex="-1"
   aria-label="AI prompt"
   id="prompt"
-  class="scroll-mt-5 rounded-2xl border bg-muted/40 p-5 sm:p-6"
+  class="flex-1 rounded-2xl border bg-muted/40 p-4 sm:p-5"
 >
-  <div class="mb-4 flex items-center justify-between gap-2">
-    <h2 class="flex items-center gap-2 text-lg font-semibold tracking-tight">
-      <Terminal size={19} />
+  <div class="mb-3 flex items-center justify-between gap-2">
+    <h2 class="flex items-center gap-2 text-base font-semibold tracking-tight">
+      <Terminal size={18} />
       AI prompt
     </h2>
     <button
-      class="inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background hover:bg-brand hover:text-white"
+      class="inline-flex items-center gap-1.5 rounded-full bg-foreground px-3 py-2 text-[13px] font-semibold text-background hover:bg-brand hover:text-white"
       data-copy={prompt}
     >
-      <Copy size={15} />
+      <Copy size={14} />
       Copy prompt
     </button>
   </div>
-  <p data-prompt class="text-[15px] leading-7 text-pretty">
+  <p
+    id="prompt-text"
+    data-prompt
+    class="text-sm leading-6 text-foreground/85 data-[collapsed]:line-clamp-[8] [&_mark]:rounded [&_mark]:bg-brand/10 [&_mark]:px-0.5 [&_mark]:font-semibold [&_mark]:text-brand"
+  >
     {prompt}
   </p>
+  <button
+    hidden
+    data-toggle-prompt
+    aria-expanded="false"
+    aria-controls="prompt-text"
+    class="group mt-3 flex items-center gap-1 text-sm font-semibold text-brand hover:underline"
+  >
+    <span data-toggle-label>Show full prompt</span>
+    <ChevronDown size={15} className="group-aria-expanded:rotate-180" />
+  </button>
 </section>

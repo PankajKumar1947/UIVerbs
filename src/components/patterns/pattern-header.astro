@@ -1,0 +1,117 @@
+---
+import Brand from "@/components/shared/brand.astro";
+import HeaderTools from "@/components/shared/header-tools.astro";
+import Search from "@/components/shared/search.astro";
+import {
+  Bookmark,
+  CircleHelp,
+  Menu,
+  PanelLeft,
+  Search as SearchIcon,
+  X,
+} from "lucide-react";
+import { categoryUrl, groups, sections, type Pattern } from "@/lib/catalog";
+
+interface Props {
+  pattern?: Pattern;
+}
+const { pattern } = Astro.props;
+const section = sections.find(
+  (s) => categoryUrl(s.category, s.sub) === Astro.url.pathname,
+);
+const category = pattern?.category ?? section?.category;
+const sub = pattern?.subcategory ?? section?.sub;
+const crumbs = [{ name: "Explore", url: "/patterns/" }];
+if (category) {
+  crumbs.push({ name: groups[category].name, url: categoryUrl(category) });
+  if (sub)
+    crumbs.push({
+      name: groups[category].subcategories[sub].name,
+      url: categoryUrl(category, sub),
+    });
+}
+if (pattern) crumbs.push({ name: pattern.name, url: Astro.url.pathname });
+---
+
+<header class="sticky top-0 z-40 border-b bg-background">
+  <nav
+    class="mx-auto flex max-w-[1728px] flex-wrap items-center gap-x-2 pr-3 min-[801px]:gap-x-6 min-[801px]:pr-6 xl:gap-x-9 xl:pr-9"
+    aria-label="Main"
+  >
+    <div class="flex h-16 items-center gap-1 pl-2 min-[801px]:w-[var(--rail)] min-[801px]:shrink-0 min-[801px]:justify-between min-[801px]:border-r min-[801px]:px-5">
+      <Brand />
+      <button
+        id="browse"
+        aria-label="Toggle pattern navigation"
+        aria-controls="library-nav"
+        aria-expanded="false"
+        class="icon-action group max-[801px]:order-first"
+      >
+        <PanelLeft className="max-[801px]:hidden" />
+        <Menu className="min-[801px]:hidden group-aria-expanded:hidden" />
+        <X className="hidden max-[801px]:group-aria-expanded:block" />
+      </button>
+    </div>
+    <ol
+      aria-label="Breadcrumb"
+      class:list={[
+        "flex min-w-0 flex-1 items-center gap-2 whitespace-nowrap text-sm text-muted-foreground max-xl:text-[13px]",
+        pattern
+          ? "max-[1120px]:order-last max-[1120px]:h-10 max-[1120px]:basis-full max-[1120px]:overflow-x-auto max-[1120px]:pl-4 max-[1120px]:text-xs [scrollbar-width:none]"
+          : "max-[1120px]:hidden",
+      ]}
+    >
+      {crumbs.map(({ name, url }, index) => (
+        <li class="flex min-w-0 shrink-0 items-center gap-2 min-[1120px]:last:shrink">
+          {index > 0 && (
+            <span class="text-muted-foreground/50" aria-hidden="true">
+              /
+            </span>
+          )}
+          {url === Astro.url.pathname ? (
+            <span
+              aria-current="page"
+              title={name}
+              class="font-medium text-foreground min-[1120px]:truncate"
+            >
+              {name}
+            </span>
+          ) : (
+            <a href={url}>{name}</a>
+          )}
+        </li>
+      ))}
+    </ol>
+    <div class="ml-auto hidden w-[clamp(220px,23vw,400px)] min-[801px]:block max-[1120px]:flex-1">
+      <Search />
+    </div>
+    <div class="flex shrink-0 items-center gap-0.5 max-[801px]:ml-auto sm:gap-2 [&_svg]:size-[18px]">
+      <button
+        id="open-search"
+        class="icon-action min-[801px]:hidden"
+        aria-label="Search patterns"
+      >
+        <SearchIcon />
+      </button>
+      <a
+        data-library-link
+        href="/patterns/#saved"
+        aria-label="Saved patterns"
+        class="flex h-9 items-center gap-2 rounded-lg px-2 text-sm font-medium hover:bg-muted aria-[current]:text-brand"
+      >
+        <Bookmark />
+        <span class="max-sm:hidden">Saved</span>
+      </a>
+      <span class="mx-1 hidden h-5 w-px bg-border sm:block"></span>
+      <button
+        data-guide
+        class="icon-action max-[380px]:hidden"
+        aria-label="How it works"
+        title="How it works"
+      >
+        <CircleHelp />
+      </button>
+      <HeaderTools />
+    </div>
+  </nav>
+</header>

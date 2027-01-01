@@ -1,6 +1,5 @@
 ---
 import LibraryLayout from "@/layouts/library-layout.astro";
-import Search from "@/components/shared/search.astro";
 import Gallery from "@/components/patterns/pattern-gallery.astro";
 import type { Pattern } from "@/lib/catalog";
 interface Props {
@@ -15,17 +14,14 @@ const { name, intro, items } = Astro.props;
   title={name + " – Interactive UI Library | UIVerbs"}
   description={intro}
 >
-  <section class="mb-7.5 flex flex-col gap-5 min-[1241px]:flex-row min-[1241px]:items-center min-[1241px]:justify-between">
-    <div>
-      <h1
-        class="text-[clamp(30px,3vw,42px)] leading-[1.12] font-[650] tracking-[-0.045em]"
-        id="heading"
-      >
-        {name}
-      </h1>
-      <p class="mt-2 text-muted-foreground max-[631px]:text-sm">{intro}</p>
-    </div>
-    <Search />
+  <section class="mb-7">
+    <h1
+      class="text-[clamp(30px,3vw,42px)] leading-[1.12] font-[650] tracking-[-0.045em]"
+      id="heading"
+    >
+      {name}
+    </h1>
+    <p class="mt-2 text-muted-foreground max-[631px]:text-sm">{intro}</p>
   </section>
   <div id="result" class="sr-only" role="status"></div>
   <Gallery items={items} />
@@ -39,20 +35,29 @@ const { name, intro, items } = Astro.props;
   </div>
 </LibraryLayout>
 <script>
+  const searches = document.querySelectorAll<HTMLInputElement>(
+    "[data-pattern-search]",
+  );
   const search = document.querySelector<HTMLInputElement>("#search")!;
   const heading = document.querySelector("#heading")!;
   const initialTitle = heading.textContent;
   const cards = [...document.querySelectorAll<HTMLElement>("[data-pattern]")];
   const empty = document.getElementById("empty")!;
   function filter() {
-    const saved = location.hash === "#saved";
+    for (const input of searches) {
+      if (input.value !== search.value) input.value = search.value;
+    }
+    const saved =
+      location.pathname === "/patterns/" && location.hash === "#saved";
     heading.textContent = saved ? "Saved patterns" : initialTitle;
     if (location.pathname === "/patterns/") {
-      document.querySelectorAll("#library-nav>a").forEach((a) => {
-        if (a.getAttribute("href") === "/patterns/" + (saved ? "#saved" : ""))
-          a.setAttribute("aria-current", "page");
-        else a.removeAttribute("aria-current");
-      });
+      document
+        .querySelectorAll("#library-nav>a, [data-library-link]")
+        .forEach((a) => {
+          if (a.getAttribute("href") === "/patterns/" + (saved ? "#saved" : ""))
+            a.setAttribute("aria-current", "page");
+          else a.removeAttribute("aria-current");
+        });
     }
     const words = search.value.toLowerCase().match(/[a-z0-9]+/g) || [];
     let count = 0;
@@ -68,14 +73,30 @@ const { name, intro, items } = Astro.props;
     document.getElementById("result")!.textContent = count + " patterns";
   }
   search.value = new URLSearchParams(location.search).get("q") ?? "";
-  search.form!.onsubmit = (event) => event.preventDefault();
-  search.oninput = () => {
-    if (location.search)
-      history.replaceState(null, "", location.pathname + location.hash);
-    filter();
-  };
+  for (const input of searches) {
+    input.form!.onsubmit = (event) => {
+      event.preventDefault();
+      const browse = document.getElementById("browse");
+      if (
+        browse?.getAttribute("aria-expanded") === "true" &&
+        matchMedia("(max-width: 800px)").matches
+      ) {
+        browse.click();
+        browse.focus();
+      }
+    };
+    input.oninput = () => {
+      if (search !== input) search.value = input.value;
+      if (heading.getBoundingClientRect().top < 65) window.scrollTo(0, 0);
+      if (location.search)
+        history.replaceState(null, "", location.pathname + location.hash);
+      filter();
+    };
+  }
   window.addEventListener("hashchange", () => {
+    if (location.pathname !== "/patterns/") return;
     search.value = "";
+    window.scrollTo(0, 0);
     filter();
   });
   document.addEventListener("savedchange", filter);

@@ -1,4 +1,4 @@
-import { describeSettings, type Values } from "./pattern-settings";
+import { promptParts, type Values } from "./pattern-settings";
 const studio = document.querySelector<HTMLElement>("[data-studio]")!;
 const get = <T extends HTMLElement = HTMLElement>(selector: string) =>
   studio.querySelector<T>(selector)!;
@@ -131,6 +131,24 @@ function restart() {
   demo.dispatchEvent(new Event("restart"));
 }
 get("[data-restart]").onclick = restart;
+const prompt = get("[data-prompt]");
+prompt.toggleAttribute("data-collapsed", true);
+const togglePrompt = get<HTMLButtonElement>("[data-toggle-prompt]");
+const toggleLabel = get("[data-toggle-label]");
+function measurePrompt() {
+  if (togglePrompt.getAttribute("aria-expanded") === "false") {
+    togglePrompt.hidden = prompt.scrollHeight <= prompt.clientHeight + 1;
+  }
+}
+togglePrompt.onclick = () => {
+  const expanded = togglePrompt.getAttribute("aria-expanded") !== "true";
+  togglePrompt.setAttribute("aria-expanded", String(expanded));
+  toggleLabel.textContent = expanded ? "Show less" : "Show full prompt";
+  prompt.toggleAttribute("data-collapsed", !expanded);
+  measurePrompt();
+};
+new ResizeObserver(measurePrompt).observe(prompt);
+
 function configure() {
   const values: Values = {};
   for (const input of inputs) {
@@ -141,9 +159,17 @@ function configure() {
     if (out) out.value = input.value + (input.dataset.unit ?? "");
   }
   demo.dispatchEvent(new Event("configure"));
-  const text = describeSettings(studio.dataset.base!, values);
-  get("[data-prompt]").textContent = text;
-  get("[data-copy]").dataset.copy = text;
+  const parts = promptParts(studio.dataset.base!, values);
+  prompt.replaceChildren(
+    ...parts.map(({ text, dynamic }) => {
+      if (!dynamic) return text;
+      const mark = document.createElement("mark");
+      mark.textContent = text;
+      return mark;
+    }),
+  );
+  get("[data-copy]").dataset.copy = prompt.textContent ?? "";
+  measurePrompt();
 }
 const shared = new URLSearchParams(location.hash.slice(1));
 inputs.forEach((input) => {

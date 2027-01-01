@@ -104,7 +104,7 @@ export function settingsFor(demo: Pattern["demo"]): Setting[] {
       ];
   }
 }
-export function describeSettings(base: string, v: Values) {
+export function promptParts(base: string, v: Values) {
   const pct = (n: number) => Number(((n * (v.amount ?? 100)) / 100).toFixed(2));
   const tokens: Record<string, string | number> = {
     ...v,
@@ -118,22 +118,27 @@ export function describeSettings(base: string, v: Values) {
     flips: [36, 53, 70].map(pct).join(", "),
     radians: ((v.speed ?? 100) * 0.0018).toFixed(3),
   };
-  const text = base.replace(/{{(\w+)}}/g, (_, key: string) => {
-    if (!Object.hasOwn(tokens, key))
-      throw new Error("Unknown prompt token " + key);
-    return String(tokens[key]);
+  let template = base;
+  if (v.distance) {
+    const easing = ["linear", "quadratic ease-in", "quadratic ease-out"];
+    tokens.easing = easing[v.ease ?? 0];
+    template +=
+      " Map {{distance}}% of the viewport height to the complete animation with {{easing}} progress.";
+  }
+  return template.split(/{{(\w+)}}/g).map((part, index) => {
+    if (index % 2 === 0) return { text: part, dynamic: false };
+    if (!Object.hasOwn(tokens, part))
+      throw new Error("Unknown prompt token " + part);
+    return { text: String(tokens[part]), dynamic: true };
   });
-  if (!v.distance) return text;
-  const easing = ["linear", "quadratic ease-in", "quadratic ease-out"];
-  return (
-    text +
-    " Map " +
-    v.distance +
-    "% of the viewport height to the complete animation with " +
-    easing[v.ease ?? 0] +
-    " progress."
-  );
 }
+
+export function describeSettings(base: string, v: Values) {
+  return promptParts(base, v)
+    .map((part) => part.text)
+    .join("");
+}
+
 export function defaultPrompt(p: Pattern) {
   return describeSettings(
     p.prompt,

@@ -1,103 +1,26 @@
 ---
+import Document from "@/layouts/document-layout.astro";
 import { categoriesWithPatterns, categoryUrl } from "@/lib/catalog";
-import "@/styles/global.css";
-
 import Brand from "@/components/shared/brand.astro";
 import Header from "@/components/shared/site-header.astro";
-const { title, description } = Astro.props;
-const canonical = Astro.site
-  ? new URL(Astro.url.pathname, Astro.site)
-  : undefined;
+interface Props {
+  title: string;
+  description: string;
+}
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    {canonical && <link rel="canonical" href={canonical} />}
-    <link rel="icon" href="/uiverbs.svg" />
-    <script is:inline>
-      try {
-        document.documentElement.classList.toggle(
-          "dark",
-          localStorage.theme === "dark",
-        );
-      } catch {}
-    </script>
-  </head>
-  <body class="tracking-[-0.012em]">
-    <Header />
-    <main class="page-width">
-      <slot />
-    </main>
-    <footer class="page-width mt-18 flex flex-wrap items-center justify-between gap-5 border-t py-6.5 text-sm text-muted-foreground">
-      <Brand />
-      <div class="flex flex-wrap gap-3.5">
-        {categoriesWithPatterns.map((g) => (
-          <a href={categoryUrl(g.category)}>{g.name}</a>
-        ))}
-      </div>
-      <a href="#top">Back to top ↑</a>
-    </footer>
-    <div
-      id="toast"
-      class="fixed bottom-8 left-1/2 z-10 -translate-x-1/2 rounded-xl bg-foreground px-4.5 py-3 text-sm text-background empty:hidden"
-      role="status"
-    ></div>
-    <script>
-      const one = (s: string) => document.querySelector<HTMLElement>(s)!;
-      let timer: number;
-      function toast(text: string) {
-        one("#toast").textContent = text;
-        clearTimeout(timer);
-        timer = window.setTimeout(() => (one("#toast").textContent = ""), 2200);
-      }
-      let saved = new Set<string>();
-      try {
-        saved = new Set(JSON.parse(localStorage.savedPatterns || "[]"));
-      } catch {}
-      function refresh() {
-        document
-          .querySelectorAll<HTMLElement>("[data-save]")
-          .forEach((b) =>
-            b.setAttribute("aria-pressed", String(saved.has(b.dataset.save!))),
-          );
-      }
-      refresh();
-      document.querySelectorAll<HTMLButtonElement>("[data-save]").forEach(
-        (b) =>
-          (b.onclick = () => {
-            const id = b.dataset.save!;
-            if (saved.has(id)) saved.delete(id);
-            else saved.add(id);
-            refresh();
-            try {
-              localStorage.savedPatterns = JSON.stringify([...saved]);
-              toast(saved.has(id) ? "Pattern saved" : "Removed from saved");
-            } catch {
-              toast("Saved changes only last on this page");
-            }
-            document.dispatchEvent(new Event("savedchange"));
-          }),
-      );
-      document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach(
-        (b) =>
-          (b.onclick = async () => {
-            const text = b.dataset.copy!;
-            try {
-              await navigator.clipboard.writeText(text);
-              toast("Prompt copied");
-            } catch {
-              window.prompt("Copy this prompt", text);
-            }
-          }),
-      );
-    </script>
-  </body>
-</html>
+<Document {...Astro.props}>
+  <Header />
+  <main class="page-width">
+    <slot />
+  </main>
+  <footer class="page-width mt-18 flex flex-wrap items-center justify-between gap-5 border-t py-6.5 text-sm text-muted-foreground">
+    <Brand />
+    <div class="flex flex-wrap gap-3.5">
+      {categoriesWithPatterns.map((g) => (
+        <a href={categoryUrl(g.category)}>{g.name}</a>
+      ))}
+    </div>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</Document>

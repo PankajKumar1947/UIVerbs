@@ -5,21 +5,14 @@ import CustomizePanel from "./playground/customize-panel.astro";
 import PromptPanel from "./playground/prompt-panel.astro";
 import { settingsFor, defaultPrompt } from "@/lib/pattern-settings";
 import Gallery from "@/components/patterns/pattern-gallery.astro";
-import { patterns, groups, categoryUrl, type Pattern } from "@/lib/catalog";
-import { Bookmark, Share2, MonitorPlay, Terminal, Info } from "lucide-react";
+import { patterns, type Pattern } from "@/lib/catalog";
+import { Bookmark, Share2 } from "lucide-react";
 interface Props {
   p: Pattern;
 }
 const { p } = Astro.props;
 const settings = settingsFor(p.demo);
-const sections = [
-  { label: "Demo", href: "#demo", Icon: MonitorPlay },
-  { label: "Prompt", href: "#prompt", Icon: Terminal },
-  { label: "About", href: "#about", Icon: Info },
-];
-
 const prompt = defaultPrompt(p);
-const group = groups[p.category];
 const score = (q: typeof p) =>
   Number(q.category === p.category) * 2 +
   Number(q.subcategory === p.subcategory) * 3 +
@@ -33,15 +26,8 @@ const related = patterns
 <LibraryLayout
   title={p.name + " – Live Demo & AI Prompt | UIVerbs"}
   description={p.description}
+  pattern={p}
 >
-  <nav class="mb-6 flex flex-wrap gap-2.5 text-sm text-muted-foreground [&_a]:after:ml-2 [&_a]:after:opacity-45 [&_a]:after:content-['/']">
-    <a href="/patterns/">Explore</a>
-    <a href={categoryUrl(p.category)}>{group.name}</a>
-    <a href={categoryUrl(p.category, p.subcategory)}>
-      {group.subcategories[p.subcategory].name}
-    </a>
-    {p.name}
-  </nav>
   <div data-studio data-base={p.prompt}>
     <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
       <div>
@@ -69,26 +55,19 @@ const related = patterns
         </button>
       </div>
     </div>
-    <nav
-      aria-label="Pattern sections"
-      class="mb-5 flex flex-wrap items-center gap-2"
-    >
-      {sections.map(({ label, href, Icon }) => (
-        <a
-          class="inline-flex items-center gap-2 rounded-lg bg-muted px-3.5 py-2 text-sm font-medium hover:bg-brand/10 focus-visible:outline-2"
-          href={href}
-        >
-          <Icon size={16} aria-hidden="true" />
-          {label}
-        </a>
-      ))}
-    </nav>
-    <section id="demo" aria-label="Demo" tabindex="-1" class="scroll-mt-5">
-      <PreviewPanel p={p} />
-    </section>
-    <div class="mt-6 grid gap-5 min-[1100px]:grid-cols-[minmax(270px,0.85fr)_1.5fr]">
-      <CustomizePanel settings={settings} />
-      <PromptPanel prompt={prompt} />
+    <div class="grid gap-5 min-[1140px]:grid-cols-[minmax(0,1fr)_max(320px,35%)]">
+      <section
+        id="demo"
+        aria-label="Demo"
+        tabindex="-1"
+        class="flex min-w-0 flex-col"
+      >
+        <PreviewPanel p={p} />
+      </section>
+      <div class="flex min-w-0 flex-col gap-4">
+        <CustomizePanel settings={settings} />
+        <PromptPanel prompt={prompt} />
+      </div>
     </div>
   </div>
   <section

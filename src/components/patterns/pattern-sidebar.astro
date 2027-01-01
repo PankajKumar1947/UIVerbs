@@ -1,10 +1,12 @@
 ---
+import Search from "@/components/shared/search.astro";
 import {
   categoriesWithPatterns,
   reelPicks,
   categoryUrl,
   sections,
   patterns,
+  patternUrl,
 } from "@/lib/catalog";
 import {
   LayoutGrid,
@@ -15,7 +17,6 @@ import {
   Box,
   Palette,
   Layers,
-  PanelLeft,
   ChevronDown,
 } from "lucide-react";
 const icons: Record<string, typeof Layers> = {
@@ -25,27 +26,34 @@ const icons: Record<string, typeof Layers> = {
   styles: Palette,
 };
 const link =
-  "flex min-h-10 items-center gap-2.5 rounded-lg px-3 text-sm font-semibold hover:bg-muted aria-[current=page]:bg-brand/10 aria-[current=page]:text-brand aria-[current=page]:font-semibold";
+  "flex min-h-10 items-center gap-2.5 rounded-lg px-3 text-sm font-semibold hover:bg-muted aria-[current]:bg-brand/10 aria-[current]:text-brand aria-[current]:font-semibold";
+const detail = patterns.find((p) => patternUrl(p) === Astro.url.pathname);
 const active = (url: string) =>
-  Astro.url.pathname === url ? "page" : undefined;
+  Astro.url.pathname === url
+    ? "page"
+    : detail && url === categoryUrl(detail.category, detail.subcategory)
+      ? "location"
+      : undefined;
 ---
 
-<aside class="self-start [scrollbar-width:thin] [&_svg]:size-[17px] min-[801px]:sticky min-[801px]:top-4.5 min-[801px]:max-h-[calc(100vh-36px)] min-[801px]:overflow-auto min-[801px]:pr-5.5">
-  <button
-    id="browse"
-    class="peer flex h-11 w-full items-center gap-2.5 rounded-lg bg-muted px-3 text-sm font-medium min-[801px]:hidden"
-    aria-expanded="false"
-    aria-controls="library-nav"
-  >
-    <PanelLeft />
-    Browse categories
-    <ChevronDown className="ml-auto" />
-  </button>
+<button
+  id="nav-backdrop"
+  aria-label="Close navigation"
+  tabindex="-1"
+  class="fixed inset-0 top-[var(--bar)] z-20 hidden bg-black/40 max-[801px]:group-data-[open]/library:block"
+></button>
+<aside
+  id="pattern-rail"
+  class="sticky top-[var(--bar)] z-30 h-[calc(100dvh-var(--bar))] w-[var(--rail)] shrink-0 self-start overflow-y-auto overscroll-contain border-r bg-background px-4 pb-6 [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent] [&_svg]:size-[17px] max-[801px]:fixed max-[801px]:left-0 max-[801px]:hidden max-[801px]:w-[min(320px,88vw)] max-[801px]:group-data-[open]/library:block min-[801px]:group-data-[collapsed]/library:hidden"
+>
   <nav
     id="library-nav"
-    class="max-[801px]:py-2.5 max-[801px]:peer-aria-[expanded=false]:hidden [&_small]:ml-auto [&_small]:text-muted-foreground [&>div+div]:mt-3"
     aria-label="Pattern library"
+    class="[&_small]:ml-auto [&_small]:text-muted-foreground [&>div+div]:mt-3"
   >
+    <div class="sticky top-0 z-10 bg-background pt-5 pb-3">
+      <Search sidebar />
+    </div>
     <a class={link} href="/patterns/" aria-current={active("/patterns/")}>
       <LayoutGrid />
       All patterns<small>{patterns.length}</small>
@@ -67,40 +75,93 @@ const active = (url: string) =>
       const url = categoryUrl(group.category);
       return (
         <div>
-          <a class={link} href={url} aria-current={active(url)}>
-            <Icon />
-            {group.name}
-            <small>{group.items.length}</small>
-          </a>
-          {sections
-            .filter((s) => s.category === group.category && s.sub)
-            .map((s) => {
-              const href = categoryUrl(group.category, s.sub);
-              return (
-                <a
-                  class="flex min-h-8 items-center rounded-lg pl-10 text-sm text-muted-foreground hover:bg-muted aria-[current=page]:bg-brand/10 aria-[current=page]:text-brand aria-[current=page]:font-semibold"
-                  href={href}
-                  aria-current={active(href)}
-                >
-                  {s.name}
-                </a>
-              );
-            })}
+          <div class="flex items-center">
+            <a
+              class={link + " min-w-0 flex-1"}
+              href={url}
+              aria-current={active(url)}
+            >
+              <Icon />
+              {group.name}
+              <small>{group.items.length}</small>
+            </a>
+            <button
+              class="icon-action group size-8"
+              aria-label={`Toggle ${group.name}`}
+              aria-controls={`links-${group.category}`}
+              aria-expanded="true"
+              data-group-toggle
+            >
+              <ChevronDown className="transition-transform group-aria-[expanded=false]:-rotate-90" />
+            </button>
+          </div>
+          <div id={`links-${group.category}`}>
+            {sections
+              .filter((s) => s.category === group.category && s.sub)
+              .map((s) => {
+                const href = categoryUrl(group.category, s.sub);
+                return (
+                  <a
+                    class="ml-5 flex min-h-8 items-center border-l pl-5 text-sm aria-[current]:border-brand text-muted-foreground hover:bg-muted aria-[current]:bg-brand/10 aria-[current]:text-brand aria-[current]:font-semibold"
+                    href={href}
+                    aria-current={active(href)}
+                  >
+                    {s.name}
+                  </a>
+                );
+              })}
+          </div>
         </div>
       );
     })}
   </nav>
 </aside>
 <script>
+  const shell = document.getElementById("top")!;
   const toggle = document.getElementById("browse")!;
-  const close = () => toggle.setAttribute("aria-expanded", "false");
+  const rail = document.getElementById("pattern-rail")!;
+  const content = document.getElementById("library-content")!;
+  const mobile = matchMedia("(max-width: 800px)");
+  function setOpen(open: boolean) {
+    shell.toggleAttribute("data-open", mobile.matches && open);
+    shell.toggleAttribute("data-collapsed", !mobile.matches && !open);
+    content.inert = mobile.matches && open;
+    document.body.classList.toggle("overflow-hidden", content.inert);
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+  function dismiss() {
+    if (!shell.hasAttribute("data-open")) return;
+    setOpen(false);
+    toggle.focus();
+  }
+  setOpen(!mobile.matches);
+  mobile.addEventListener("change", () => setOpen(!mobile.matches));
   toggle.onclick = () =>
-    toggle.setAttribute(
-      "aria-expanded",
-      String(toggle.getAttribute("aria-expanded") !== "true"),
-    );
-  document.getElementById("library-nav")!.onclick = close;
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") close();
+    setOpen(toggle.getAttribute("aria-expanded") !== "true");
+  document.getElementById("nav-backdrop")!.onclick = dismiss;
+  document.getElementById("open-search")!.onclick = () => {
+    setOpen(true);
+    document.getElementById("sidebar-search")!.focus();
+  };
+  shell.addEventListener("click", (event) => {
+    if (event.target instanceof Element && event.target.closest("a")) dismiss();
   });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") dismiss();
+  });
+  rail
+    .querySelectorAll<HTMLButtonElement>("[data-group-toggle]")
+    .forEach((button) => {
+      const links = document.getElementById(
+        button.getAttribute("aria-controls")!,
+      )!;
+      button.onclick = () => {
+        links.hidden = !links.hidden;
+        button.setAttribute("aria-expanded", String(!links.hidden));
+      };
+    });
+  const active = rail.querySelector<HTMLElement>("[aria-current]");
+  if (active && active.offsetTop + active.offsetHeight > rail.clientHeight) {
+    rail.scrollTop = active.offsetTop - rail.clientHeight / 2;
+  }
 </script>

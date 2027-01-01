@@ -25,7 +25,7 @@ const devices = [
 
 <div
   data-preview
-  class="group/preview flex flex-col overflow-hidden rounded-2xl border bg-background shadow-xs data-[full=true]:fixed data-[full=true]:inset-0 data-[full=true]:z-50 data-[full=true]:rounded-none data-[full=true]:border-none"
+  class="group/preview flex flex-1 flex-col overflow-hidden rounded-2xl border bg-background shadow-xs data-[full=true]:fixed data-[full=true]:inset-0 data-[full=true]:z-50 data-[full=true]:rounded-none data-[full=true]:border-none"
 >
   <div class="relative flex h-14 shrink-0 items-center justify-between gap-1 px-3 sm:px-5">
     <span class="hidden items-center gap-2 text-sm font-semibold sm:flex">
@@ -68,7 +68,7 @@ const devices = [
       </button>
     </div>
   </div>
-  <div class="preview-space grid min-h-0 place-items-center overflow-hidden border-t bg-muted group-data-[full=true]/preview:flex-1">
+  <div class="preview-space grid min-h-0 flex-1 place-items-center overflow-hidden border-t bg-muted">
     <div data-view="Desktop" class="frame w-full">
       <Demo p={p} detail />
     </div>
