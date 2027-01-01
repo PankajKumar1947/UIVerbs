@@ -53,7 +53,7 @@
     "subcategories": {
       "buttons": {
         "name": "Buttons",
-        "intro": "Explore how buttons react before and after a press."
+        "intro": "Try hover, fill and completion feedback."
       },
       "cards": {
         "name": "Cards",

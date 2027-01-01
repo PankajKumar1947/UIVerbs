@@ -1,0 +1,27 @@
+{
+  "name": "Loading to Success",
+  "category": "components",
+  "subcategory": "buttons",
+  "aliases": [
+    "saving then checkmark"
+  ],
+  "tags": [
+    "buttons",
+    "click",
+    "loading",
+    "to",
+    "success"
+  ],
+  "description": "The button shows a busy label before collapsing into a check.",
+  "howItWorks": "Disable repeat submissions while the save state runs, then show confirmation and allow retry.",
+  "useCase": "Communicate an asynchronous save.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Click",
+    "props": {
+      "variant": "loading-to-success",
+      "family": "actions"
+    }
+  },
+  "prompt": "Create a responsive Loading to Success example. The button shows a busy label before collapsing into a check. Disable repeat submissions while the save state runs, then show confirmation and allow retry. Set the transition duration to {{duration}}ms. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}
