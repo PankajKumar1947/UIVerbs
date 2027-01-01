@@ -1,0 +1,26 @@
+{
+  "name": "Split Screen",
+  "category": "styles",
+  "subcategory": "layouts",
+  "aliases": [
+    "dual panels"
+  ],
+  "tags": [
+    "layouts",
+    "reorder",
+    "split",
+    "screen"
+  ],
+  "description": "Two equal panels divide the composition vertically.",
+  "howItWorks": "Change the canvas width and swap the panels.",
+  "useCase": "Compare two options side by side.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Reorder",
+    "props": {
+      "variant": "split-screen",
+      "family": "stylelayout"
+    }
+  },
+  "prompt": "Build a responsive Split Screen pattern. Two equal panels divide the composition vertically. Change the canvas width and swap the panels. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

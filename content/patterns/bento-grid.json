@@ -1,0 +1,26 @@
+{
+  "name": "Bento Grid",
+  "category": "styles",
+  "subcategory": "layouts",
+  "aliases": [
+    "bento boxes"
+  ],
+  "tags": [
+    "layouts",
+    "reorder",
+    "bento",
+    "grid"
+  ],
+  "description": "A dominant square anchors a cluster of smaller cells.",
+  "howItWorks": "Combine two dimensional spans and move a selected item to the front.",
+  "useCase": "Organize a product overview.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Reorder",
+    "props": {
+      "variant": "bento-grid",
+      "family": "stylelayout"
+    }
+  },
+  "prompt": "Build a responsive Bento Grid pattern. A dominant square anchors a cluster of smaller cells. Combine two dimensional spans and move a selected item to the front. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

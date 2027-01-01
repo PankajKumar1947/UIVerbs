@@ -1,5 +1,13 @@
 // Registered demo variants. Each JSON entry selects a family and a variant.
 export const families: Record<string, string[]> = {
+  stylelayout: [
+    "bento-grid",
+    "masonry",
+    "asymmetric-grid",
+    "editorial-grid",
+    "modular-grid",
+    "split-screen",
+  ],
   styletype: [
     "oversized-display",
     "variable-type",

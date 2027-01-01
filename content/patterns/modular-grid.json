@@ -1,0 +1,26 @@
+{
+  "name": "Modular Grid",
+  "category": "styles",
+  "subcategory": "layouts",
+  "aliases": [
+    "uniform tiles"
+  ],
+  "tags": [
+    "layouts",
+    "reorder",
+    "modular",
+    "grid"
+  ],
+  "description": "Six equal modules share a consistent gutter.",
+  "howItWorks": "Resize a three column grid and reorder its modules.",
+  "useCase": "Display comparable items.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Reorder",
+    "props": {
+      "variant": "modular-grid",
+      "family": "stylelayout"
+    }
+  },
+  "prompt": "Build a responsive Modular Grid pattern. Six equal modules share a consistent gutter. Resize a three column grid and reorder its modules. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

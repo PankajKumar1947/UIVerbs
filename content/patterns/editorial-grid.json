@@ -1,0 +1,26 @@
+{
+  "name": "Editorial Grid",
+  "category": "styles",
+  "subcategory": "layouts",
+  "aliases": [
+    "magazine layout"
+  ],
+  "tags": [
+    "layouts",
+    "reorder",
+    "editorial",
+    "grid"
+  ],
+  "description": "A broad lead story spans columns above three smaller stories.",
+  "howItWorks": "Adjust the spread width and swap the lead item.",
+  "useCase": "Establish a story hierarchy.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Reorder",
+    "props": {
+      "variant": "editorial-grid",
+      "family": "stylelayout"
+    }
+  },
+  "prompt": "Build a responsive Editorial Grid pattern. A broad lead story spans columns above three smaller stories. Adjust the spread width and swap the lead item. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}

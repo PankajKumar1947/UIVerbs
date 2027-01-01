@@ -1,0 +1,26 @@
+{
+  "name": "Asymmetric Grid",
+  "category": "styles",
+  "subcategory": "layouts",
+  "aliases": [
+    "uneven columns"
+  ],
+  "tags": [
+    "layouts",
+    "reorder",
+    "asymmetric",
+    "grid"
+  ],
+  "description": "A tall lead module sits beside unequal supporting rows.",
+  "howItWorks": "Vary the grid width and promote a supporting module.",
+  "useCase": "Direct attention to featured work.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Reorder",
+    "props": {
+      "variant": "asymmetric-grid",
+      "family": "stylelayout"
+    }
+  },
+  "prompt": "Build a responsive Asymmetric Grid pattern. A tall lead module sits beside unequal supporting rows. Vary the grid width and promote a supporting module. Set the initial intensity control to {{level}}%. Apply a {{hue}} degree hue rotation to the artwork. Support keyboard and touch input, preserve visible focus and respect reduced motion."
+}
