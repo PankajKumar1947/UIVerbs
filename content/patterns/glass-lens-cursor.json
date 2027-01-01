@@ -1,0 +1,31 @@
+{
+  "name": "Glass Lens Cursor",
+  "category": "animations",
+  "subcategory": "cursor",
+  "aliases": [
+    "magnifying cursor",
+    "liquid glass lens",
+    "zoom under pointer"
+  ],
+  "tags": [
+    "cursor",
+    "reels",
+    "instagram",
+    "motion",
+    "glass",
+    "lens",
+    "cursor"
+  ],
+  "description": "A refractive rim encloses a magnified patch of the print.",
+  "howItWorks": "Align a second enlarged copy to the pointer and clip it to a circular lens.",
+  "useCase": "Let shoppers inspect a print at a larger scale.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Move",
+    "props": {
+      "variant": "glass-lens-cursor",
+      "family": "lenses"
+    }
+  },
+  "prompt": "Build a responsive Glass Lens Cursor interaction. Keep the zoom origin locked to the point under the cursor. Use an inset highlight and soft contact shadow on the rim. Align a second enlarged copy to the pointer and clip it to a circular lens. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

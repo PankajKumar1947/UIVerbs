@@ -1,0 +1,30 @@
+{
+  "name": "Scribble Cursor",
+  "category": "animations",
+  "subcategory": "cursor",
+  "aliases": [
+    "draw path cursor",
+    "paint trail",
+    "ink trail"
+  ],
+  "tags": [
+    "cursor",
+    "reels",
+    "instagram",
+    "motion",
+    "scribble",
+    "cursor"
+  ],
+  "description": "A thick line traces the most recent pointer path.",
+  "howItWorks": "Join the latest points with rounded strokes and taper the tail as it fades.",
+  "useCase": "Turn a poster into an interactive sketch surface.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Draw",
+    "props": {
+      "variant": "scribble-cursor",
+      "family": "lenses"
+    }
+  },
+  "prompt": "Build a responsive Scribble Cursor interaction. Use a fixed SVG coordinate system and maintain a bounded list of points. Clear the stroke after the pointer rests. Join the latest points with rounded strokes and taper the tail as it fades. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

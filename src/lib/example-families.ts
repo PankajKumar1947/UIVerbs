@@ -1,5 +1,14 @@
 // Registered demo variants. Each JSON entry selects a family and a variant.
 export const families: Record<string, string[]> = {
+  lenses: [
+    "glass-lens-cursor",
+    "image-trail-cursor",
+    "blend-mode-cursor",
+    "cursor-mask-reveal",
+    "eyes-follow-cursor",
+    "scribble-cursor",
+    "dither-cursor",
+  ],
   exhibits: [
     "arc-gallery",
     "infinite-draggable-grid",

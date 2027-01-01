@@ -1,0 +1,31 @@
+{
+  "name": "Image Trail Cursor",
+  "category": "animations",
+  "subcategory": "cursor",
+  "aliases": [
+    "photos follow mouse",
+    "image hover stack",
+    "image trail"
+  ],
+  "tags": [
+    "cursor",
+    "reels",
+    "instagram",
+    "motion",
+    "image",
+    "trail",
+    "cursor"
+  ],
+  "description": "A moving pointer scatters a trail of overlapping mini posters.",
+  "howItWorks": "Stamp a rotated print after each movement threshold and fade older prints independently.",
+  "useCase": "Introduce a visual archive on a studio landing page.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Move",
+    "props": {
+      "variant": "image-trail-cursor",
+      "family": "lenses"
+    }
+  },
+  "prompt": "Build a responsive Image Trail Cursor interaction. Keep the six newest prints, alternating their angles. Animate each new print from a smaller scale and discard expired stamps. Stamp a rotated print after each movement threshold and fade older prints independently. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

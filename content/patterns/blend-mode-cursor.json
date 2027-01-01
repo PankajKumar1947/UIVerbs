@@ -1,0 +1,31 @@
+{
+  "name": "Blend Mode Cursor",
+  "category": "animations",
+  "subcategory": "cursor",
+  "aliases": [
+    "difference cursor",
+    "inverted circle",
+    "negative cursor"
+  ],
+  "tags": [
+    "cursor",
+    "reels",
+    "instagram",
+    "motion",
+    "blend",
+    "mode",
+    "cursor"
+  ],
+  "description": "A white disc reverses the colors of text and shapes beneath it.",
+  "howItWorks": "Use difference blending inside an isolated poster so the rest of the page remains untouched.",
+  "useCase": "Give a typographic landing page a playful focal point.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Move",
+    "props": {
+      "variant": "blend-mode-cursor",
+      "family": "lenses"
+    }
+  },
+  "prompt": "Build a responsive Blend Mode Cursor interaction. Layer a white circle above black type and a saturated graphic. Move it with a short ease and keep the native cursor visible. Use difference blending inside an isolated poster so the rest of the page remains untouched. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

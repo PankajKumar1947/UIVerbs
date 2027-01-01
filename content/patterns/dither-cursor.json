@@ -1,0 +1,30 @@
+{
+  "name": "Dither Cursor",
+  "category": "animations",
+  "subcategory": "cursor",
+  "aliases": [
+    "pixelated cursor",
+    "halftone spotlight",
+    "dot reveal"
+  ],
+  "tags": [
+    "cursor",
+    "reels",
+    "instagram",
+    "motion",
+    "dither",
+    "cursor"
+  ],
+  "description": "A field of halftone dots grows around the pointer.",
+  "howItWorks": "Scale each dot by its distance from the active point with alternating thresholds.",
+  "useCase": "Add a print texture that responds to movement.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Move",
+    "props": {
+      "variant": "dither-cursor",
+      "family": "lenses"
+    }
+  },
+  "prompt": "Build a responsive Dither Cursor interaction. Use a regular grid of circles and quantize distance into five sizes. Keep a faint baseline dot at the outer edge. Scale each dot by its distance from the active point with alternating thresholds. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

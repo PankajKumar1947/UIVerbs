@@ -1,0 +1,30 @@
+{
+  "name": "Eyes Follow Cursor",
+  "category": "animations",
+  "subcategory": "cursor",
+  "aliases": [
+    "googly eyes",
+    "tracking pupils"
+  ],
+  "tags": [
+    "cursor",
+    "reels",
+    "instagram",
+    "motion",
+    "eyes",
+    "follow",
+    "cursor"
+  ],
+  "description": "Two pupils follow the pointer without slipping outside the whites.",
+  "howItWorks": "Calculate a separate direction vector for each pupil and clamp its travel to the socket radius.",
+  "useCase": "Give a waiting page a responsive mascot.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Move",
+    "props": {
+      "variant": "eyes-follow-cursor",
+      "family": "lenses"
+    }
+  },
+  "prompt": "Build a responsive Eyes Follow Cursor interaction. Draw a pair of white eyes on a bright field. Normalize the vector from each eye center and limit travel to eight percent of the stage width. Calculate a separate direction vector for each pupil and clamp its travel to the socket radius. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Cursor Mask Reveal",
+  "category": "animations",
+  "subcategory": "cursor",
+  "aliases": [
+    "flashlight reveal",
+    "x ray cursor",
+    "two images cursor"
+  ],
+  "tags": [
+    "cursor",
+    "reels",
+    "instagram",
+    "motion",
+    "cursor",
+    "mask",
+    "reveal"
+  ],
+  "description": "A circular window reveals a second poster beneath the first.",
+  "howItWorks": "Keep the two full-size scenes registered while moving only the circular clipping mask.",
+  "useCase": "Compare two versions of a visual identity.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Move",
+    "props": {
+      "variant": "cursor-mask-reveal",
+      "family": "lenses"
+    }
+  },
+  "prompt": "Build a responsive Cursor Mask Reveal interaction. Overlay two contrasting covers. Apply a pointer-centered circular clip path to the top cover without translating it. Keep the two full-size scenes registered while moving only the circular clipping mask. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}
