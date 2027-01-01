@@ -30,3 +30,7 @@ Consult these guides before working on related tasks:
 - Build layouts, responsive states, spacing, typography, colors, dark mode and interactions with Tailwind utilities in the markup. Reuse existing theme tokens.
 - Keep `src/styles/global.css` for Tailwind and shadcn setup, theme tokens, base defaults and reusable utilities. Avoid separate page and component stylesheets. Use scoped styles only for effects that are awkward to express with utilities, such as layered gradients or complex animation geometry.
 - Run `pnpm build` after changes and check affected UI at desktop and mobile widths.
+
+## Git
+
+- Use Conventional Commits. Group each catalog subcategory’s demos, content and registration into one commit, for example `feat(animations/3d): add interactive 3D demos`. Avoid individual pattern commits.
