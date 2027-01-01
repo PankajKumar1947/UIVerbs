@@ -80,6 +80,23 @@ Use the phrases as search aliases. Keep one page per distinct behavior, even whe
 | Layouts | Bento Grid, Masonry, Asymmetric Grid, Editorial Grid, Modular Grid, Split Screen | Rearrange items and resize the preview. |
 | Design details | Color Palettes, Layered Shadows, Spacing Scale, Border Radius | Adjust one property across a sample interface. |
 
+## Reel Picks
+
+Tag an entry with `reels` to include it in [Reel Picks](/patterns/reels/). Keep each pattern in its original category so the collection shares its demo and canonical detail page. The order alternates between groups and implies no popularity ranking.
+
+| Group | Interactive patterns |
+| --- | --- |
+| animations/cursor | Blend Mode Cursor, Cursor Mask Reveal, Dither Cursor, Eyes Follow Cursor, Glass Lens Cursor, Image Trail Cursor, Scribble Cursor |
+| animations/scroll | Arc Scroll Transition, Image Accordion Scroll, Marquee Scroll Velocity, Perspective Grid Scroll, Pixel Dissolve Scroll, Scroll Mask Typography, Scroll Zoom Tunnel, Shutter Scroll Transition |
+| animations/text | 3D Tube Text, Block Out Text Reveal, Diagonal Text Reveal, Dither Text Reveal, Highlighter Text Reveal, RGB Glitch Text, Rolling Text, Wave Text |
+| components/buttons | Arrow Fill Button, Eye Follow Button, Liquid Glass Button, Pixelate Button, Split Pill Button, Wave Fill Button |
+| components/cards | Draggable Bento, Exploding Card, Glass Folder, Holographic Card, Lanyard ID Card, Shuffle Stack |
+| components/loaders | Counter Preloader, Dropping Cards Loader, Logo Stack Loader, Logo Zoom Preloader, Shutter Preloader, Terminal Preloader |
+| sections/portfolio | 3D Tunnel Gallery, Arc Gallery, Focus Reel, Infinite Draggable Grid, Radial Card Wheel, Rolodex Carousel |
+| styles/backgrounds | ASCII Wave, Dither Shader, Interactive Dot Grid, Interactive Wave Lines, Light Rays, Liquid Chrome, Silk Waves |
+
+The selection draws on the [Framer Marketplace](https://www.framer.com/marketplace/components/), [Osmo](https://www.osmo.supply/collection), [React Bits](https://www.reactbits.dev/get-started/index) and [Codrops gallery techniques](https://tympanus.net/codrops/2026/07/30/building-an-infinite-gsap-scroll-gallery-with-parallax-and-flip-transitions/). The previews use original code and vector prints.
+
 ## Combine patterns into complete demos
 
 Choose a section or component, a visual style, a primary behavior and a trigger. Add a secondary detail only when it helps explain the interaction. Each row below can become a prompt. Keep the prompt and demo behavior in sync.

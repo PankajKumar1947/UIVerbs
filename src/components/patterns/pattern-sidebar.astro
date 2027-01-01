@@ -1,12 +1,14 @@
 ---
 import {
   categoriesWithPatterns,
+  reelPicks,
   categoryUrl,
   sections,
   patterns,
 } from "@/lib/catalog";
 import {
   LayoutGrid,
+  Sparkles,
   Bookmark,
   Orbit,
   PanelsTopLeft,
@@ -47,6 +49,11 @@ const active = (url: string) =>
     <a class={link} href="/patterns/" aria-current={active("/patterns/")}>
       <LayoutGrid />
       All patterns<small>{patterns.length}</small>
+    </a>
+    <a class={link} href={reelPicks.url} aria-current={active(reelPicks.url)}>
+      <Sparkles />
+      {reelPicks.name}
+      <small>{reelPicks.items.length}</small>
     </a>
     <a class={link} href="/patterns/#saved">
       <Bookmark />

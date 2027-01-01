@@ -2,10 +2,10 @@
 import Shell from "@/layouts/base-layout.astro";
 import LandingHero from "@/components/home/landing-hero.astro";
 import Gallery from "@/components/patterns/pattern-gallery.astro";
-import { patterns, categoriesWithPatterns, categoryUrl } from "@/lib/catalog";
+import { reelPicks, categoriesWithPatterns, categoryUrl } from "@/lib/catalog";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
-const featured = patterns.filter((p) =>
-  ["magnetic-button", "text-scramble", "line-art"].includes(p.slug),
+const featured = reelPicks.items.filter((p) =>
+  ["arc-gallery", "liquid-chrome", "glass-folder"].includes(p.slug),
 );
 ---
 
@@ -17,13 +17,13 @@ const featured = patterns.filter((p) =>
   <section>
     <div class="flex items-center justify-between gap-2">
       <h2 class="text-[clamp(22px,2vw,30px)] font-[660] tracking-[-0.04em]">
-        Featured patterns
+        Reel Picks
       </h2>
       <a
         class="flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors hover:bg-muted"
-        href="/patterns/"
+        href={reelPicks.url}
       >
-        View all <ArrowRight size={17} />
+        View all {reelPicks.items.length} <ArrowRight size={17} />
       </a>
     </div>
     <Gallery featured items={featured} />

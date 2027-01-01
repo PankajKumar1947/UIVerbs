@@ -114,19 +114,45 @@ export function patternUrl(p: Pattern) {
   return categoryUrl(p.category, p.slug);
 }
 export const categoriesWithPatterns = sections.filter((s) => !s.sub);
+// Rotate through interaction types so visitors see a varied first screen.
+const queues = new Map<string, Pattern[]>();
+for (const pattern of patterns) {
+  if (!pattern.tags.includes("reels")) continue;
+  const key = pattern.category + "/" + pattern.subcategory;
+  const queue = queues.get(key) ?? [];
+  queue.push(pattern);
+  queues.set(key, queue);
+}
+const picks: Pattern[] = [];
+while (queues.size) {
+  for (const [key, queue] of queues) {
+    picks.push(queue.shift()!);
+    if (!queue.length) queues.delete(key);
+  }
+}
+export const reelPicks = {
+  name: "Reel Picks",
+  intro:
+    "Try the scroll reveals, kinetic type and interactive galleries you’ve seen in design reels.",
+  items: picks,
+  url: "/patterns/reels/",
+};
 export const libraryPages = [
   {
     name: "All patterns",
     intro: "Explore live UI demos and copy prompts for your next project.",
-    items: patterns,
+    items: [...picks, ...patterns.filter((p) => !p.tags.includes("reels"))],
     url: "/patterns/",
   },
+  reelPicks,
   ...sections.map((s) => ({
     ...s,
     name: s.sub
-      ? s.sub === "services"
-        ? "Service Sections"
-        : s.name + " " + groups[s.category].name
+      ? s.category === "styles" && s.sub !== "ui"
+        ? s.name
+        : s.sub === "services"
+          ? "Service Sections"
+          : s.name + " " + groups[s.category].name
       : s.name,
     url: categoryUrl(s.category, s.sub),
   })),
