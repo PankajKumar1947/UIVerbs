@@ -1,5 +1,6 @@
+import { Poster, titles } from "./poster";
 import { useState, useRef } from "react";
-import { type ExampleProps, colors } from "./types";
+import { type ExampleProps } from "./types";
 export default function Portfolio({ variant: v, duration }: ExampleProps) {
   const [filter, set] = useState(false),
     [i, preview] = useState(0),
@@ -7,13 +8,13 @@ export default function Portfolio({ variant: v, duration }: ExampleProps) {
     split = v.startsWith("split"),
     row = v.startsWith("horizontal"),
     ref = useRef<HTMLButtonElement | null>(null);
-  const names = ["Index", "Halo", "Flora", "Folds", "Wave"],
+  const names = titles.slice(0, 5),
     art = (k: number) => (
       <span
-        className="grid size-full place-items-center rounded-[2cqw] text-[12cqw] font-bold transition-colors"
-        style={{ background: colors[k], transitionDuration: duration + "ms" }}
+        className="block size-full overflow-hidden rounded-[1.5cqw] transition-transform hover:scale-95"
+        style={{ transitionDuration: duration + "ms" }}
       >
-        {["◩", "◉", "✿", "◈", "≋"][k]}
+        <Poster index={k} />
       </span>
     );
   return (
@@ -72,7 +73,7 @@ export default function Portfolio({ variant: v, duration }: ExampleProps) {
       </div>
       {detail !== null && (
         <div className="absolute inset-0 grid grid-rows-[1fr_auto] gap-[2cqw] bg-black p-[5cqw] pt-[13cqw]">
-          <div>{art(detail)}</div>
+          <div className="min-h-0">{art(detail)}</div>
           <button
             autoFocus
             className="text-white"

@@ -1,0 +1,31 @@
+{
+  "name": "Infinite Draggable Grid",
+  "category": "sections",
+  "subcategory": "portfolio",
+  "aliases": [
+    "infinite canvas",
+    "pan photos in all directions",
+    "infinite masonry"
+  ],
+  "tags": [
+    "portfolio",
+    "reels",
+    "instagram",
+    "motion",
+    "infinite",
+    "draggable",
+    "grid"
+  ],
+  "description": "An oversized contact sheet can be explored in any direction.",
+  "howItWorks": "Wrap coordinates on both axes and stagger alternate columns by half a tile.",
+  "useCase": "Let visitors explore a visual archive without pagination.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Drag",
+    "props": {
+      "variant": "infinite-draggable-grid",
+      "family": "exhibits"
+    }
+  },
+  "prompt": "Build a responsive Infinite Draggable Grid interaction. Make a seamless two-axis canvas of cropped prints. Capture the drag and preserve the offset after release. Wrap coordinates on both axes and stagger alternate columns by half a tile. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

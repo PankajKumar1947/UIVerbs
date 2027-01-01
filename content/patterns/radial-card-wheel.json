@@ -1,0 +1,31 @@
+{
+  "name": "Radial Card Wheel",
+  "category": "sections",
+  "subcategory": "portfolio",
+  "aliases": [
+    "circular card wheel",
+    "radial carousel",
+    "spinning photos"
+  ],
+  "tags": [
+    "portfolio",
+    "reels",
+    "instagram",
+    "motion",
+    "radial",
+    "card",
+    "wheel"
+  ],
+  "description": "Upright prints sweep around a circular track.",
+  "howItWorks": "Space eight prints around a center label and rotate their local axes with the track.",
+  "useCase": "Create an interactive poster index.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Drag",
+    "props": {
+      "variant": "radial-card-wheel",
+      "family": "exhibits"
+    }
+  },
+  "prompt": "Build a responsive Radial Card Wheel interaction. Distribute eight covers at 45 degree intervals. Keep the selected title fixed in the hub. Space eight prints around a center label and rotate their local axes with the track. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

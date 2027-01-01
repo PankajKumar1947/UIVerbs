@@ -1,0 +1,31 @@
+{
+  "name": "3D Tunnel Gallery",
+  "category": "sections",
+  "subcategory": "portfolio",
+  "aliases": [
+    "depth tiles",
+    "zoom through images",
+    "fly through a tunnel"
+  ],
+  "tags": [
+    "portfolio",
+    "reels",
+    "instagram",
+    "motion",
+    "3d",
+    "tunnel",
+    "gallery"
+  ],
+  "description": "Prints travel from a distant vanishing point past the viewer.",
+  "howItWorks": "Project each layer along a spiral and fade it near the center and outer edge.",
+  "useCase": "Present a sequence of campaign covers.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Drag",
+    "props": {
+      "variant": "3d-tunnel-gallery",
+      "family": "exhibits"
+    }
+  },
+  "prompt": "Build a responsive 3D Tunnel Gallery interaction. Use exponential scale as a depth cue. Advance the helix by one stop per gesture and wrap the far plane. Project each layer along a spiral and fade it near the center and outer edge. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Rolodex Carousel",
+  "category": "sections",
+  "subcategory": "portfolio",
+  "aliases": [
+    "flipping file cards",
+    "3d rolodex",
+    "index wheel"
+  ],
+  "tags": [
+    "portfolio",
+    "reels",
+    "instagram",
+    "motion",
+    "rolodex",
+    "carousel"
+  ],
+  "description": "Covers hinge forward like cards in a rotary file.",
+  "howItWorks": "Rotate prints around their bottom edge and expose a stepped stack behind the active one.",
+  "useCase": "Browse album sleeves on a desk.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Drag",
+    "props": {
+      "variant": "rolodex-carousel",
+      "family": "exhibits"
+    }
+  },
+  "prompt": "Build a responsive Rolodex Carousel interaction. Use a perspective stage and bottom hinge. Move the front cover out of view as the next tilts upright. Rotate prints around their bottom edge and expose a stepped stack behind the active one. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

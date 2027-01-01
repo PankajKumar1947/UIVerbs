@@ -1,0 +1,30 @@
+{
+  "name": "Arc Gallery",
+  "category": "sections",
+  "subcategory": "portfolio",
+  "aliases": [
+    "curved carousel",
+    "circular gallery",
+    "photos follow a curve"
+  ],
+  "tags": [
+    "portfolio",
+    "reels",
+    "instagram",
+    "motion",
+    "arc",
+    "gallery"
+  ],
+  "description": "A ribbon of exhibition posters bends into a shallow arc.",
+  "howItWorks": "Place the center print at the crest and rotate each neighbor along the tangent as the visitor drags.",
+  "useCase": "Give a print shop a browsable front window.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Drag",
+    "props": {
+      "variant": "arc-gallery",
+      "family": "exhibits"
+    }
+  },
+  "prompt": "Build a responsive Arc Gallery interaction. Arrange five visible covers on a continuous wheel with no end stops. Snap to one print on release. Place the center print at the crest and rotate each neighbor along the tangent as the visitor drags. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

@@ -1,3 +1,4 @@
+import Exhibits from "./exhibits";
 import StyleDetails from "./style-details";
 import StyleLayouts from "./style-layouts";
 import StyleTypography from "./style-typography";
@@ -25,6 +26,7 @@ import type { ExampleProps } from "./types";
 import { families } from "@/lib/example-families";
 import Text from "./text";
 const components: Record<string, ComponentType<ExampleProps>> = {
+  exhibits: Exhibits,
   styledetails: StyleDetails,
   stylelayout: StyleLayouts,
   styletype: StyleTypography,

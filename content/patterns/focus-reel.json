@@ -1,0 +1,30 @@
+{
+  "name": "Focus Reel",
+  "category": "sections",
+  "subcategory": "portfolio",
+  "aliases": [
+    "blur carousel",
+    "focus slider",
+    "filmstrip"
+  ],
+  "tags": [
+    "portfolio",
+    "reels",
+    "instagram",
+    "motion",
+    "focus",
+    "reel"
+  ],
+  "description": "The centered frame sharpens as its neighbors fall out of focus.",
+  "howItWorks": "Drive blur, opacity and scale from each frame’s distance to the center.",
+  "useCase": "Guide attention through an editorial selection.",
+  "demo": {
+    "component": "Example",
+    "instruction": "Drag",
+    "props": {
+      "variant": "focus-reel",
+      "family": "exhibits"
+    }
+  },
+  "prompt": "Build a responsive Focus Reel interaction. Make a horizontal filmstrip with a single crisp cover and progressively softer neighbors. Drive blur, opacity and scale from each frame’s distance to the center. Set the base transition time to {{duration}}ms. Apply {hue}° hue rotation to the scene. Keep controls keyboard accessible, include touch input and provide a reduced-motion state."
+}

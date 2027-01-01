@@ -1,5 +1,13 @@
 // Registered demo variants. Each JSON entry selects a family and a variant.
 export const families: Record<string, string[]> = {
+  exhibits: [
+    "arc-gallery",
+    "infinite-draggable-grid",
+    "3d-tunnel-gallery",
+    "rolodex-carousel",
+    "focus-reel",
+    "radial-card-wheel",
+  ],
   styledetails: [
     "color-palettes",
     "layered-shadows",
